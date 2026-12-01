@@ -4,6 +4,16 @@
 문서 사이트 Changelog 페이지가 이 파일을 그대로 보여 준다 — 항목은 한 줄로 쓰고, 섹션은 `Added` · `Changed` · `Fixed` · `Removed` · `BREAKING` 만 쓴다.
 하위호환을 깨는 변경은 `BREAKING` 에 마이그레이션 방법과 함께 적는다.
 
+## 1.1.0 — 2026-12-01
+
+### Added
+
+- 설치 한 줄로 끝난다: 컴포넌트를 import 하면 스타일(`style.css`)과 Pretendard 글꼴이 같이 들어온다 — `import '@its-mkt/its-ui/style.css'` 와 `index.html` 글꼴 링크가 없어도 된다 (이미 써 둔 import 는 그대로 둬도 된다)
+
+### Changed
+
+- `lucide-react` 를 peerDependencies 에서 dependencies 로 — `yarn add @its-mkt/its-ui` 만으로 아이콘까지 설치된다
+
 ## 1.0.1 — 2026-12-01
 
 ### Changed

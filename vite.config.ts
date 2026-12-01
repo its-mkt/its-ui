@@ -19,6 +19,8 @@ export default defineConfig({
       cssFileName: 'style',
     },
     rollupOptions: {
+      // 쓰는 쪽은 컴포넌트만 import 해도 스타일(글꼴 포함)이 같이 들어온다 — 'its-ui/style.css' 를 따로 부르지 않아도 된다
+      output: { banner: "import './style.css';" },
       external: [/^react($|\/)/, /^react-dom($|\/)/, /^lucide-react($|\/)/, /^radix-ui($|\/)/, /^@radix-ui\//],
     },
   },

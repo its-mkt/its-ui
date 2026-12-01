@@ -1,6 +1,6 @@
 /**
- * its-ui — 아이티스 사내 React 컴포넌트 라이브러리
- * 스타일은 따로 불러온다: import '@its-mkt/its-ui/style.css'
+ * its-ui - 아이티스 디자인 시스템 (사내 React 컴포넌트 라이브러리)
+ * 스타일은 이 파일을 import 하면 같이 들어온다 (빌드한 dist/index.js 첫 줄이 import './style.css')
  */
 import './styles/index.scss';
 

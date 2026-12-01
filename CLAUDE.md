@@ -1,6 +1,6 @@
 # its-ui 프로젝트 규칙
 
-사내 React 컴포넌트 라이브러리. 원본 디자인은 광고 인사이트(`C:\0.Project\ad-insight`, its-mkt/ad-insight).
+its-ui - 아이티스 디자인 시스템. 사내 React 컴포넌트 라이브러리이며, 부를 때는 이 이름을 쓴다. 원본 디자인은 광고 인사이트(`C:\0.Project\ad-insight`, its-mkt/ad-insight).
 
 ## 구조
 
@@ -26,7 +26,7 @@
 6. 색·크기는 숫자 대신 토큰(`var(--its-…)`). CSS 변수도 모두 `--its-` 로 시작한다 (사용자 지시 2026-12-01). 전역 태그 규칙은 `:where()` 로 감싼다.
    미디어 쿼리는 `mixins.down/up/between/mobile`, 터치 버튼은 `mixins.touch-target`
 7. 애니메이션은 `prefers-reduced-motion` 에서 끈다
-8. React·lucide-react 는 peerDependencies, radix-ui 는 dependencies. 번들에는 넣지 않는다 (`vite.config.ts` external)
+8. React 는 peerDependencies, lucide-react·radix-ui 는 dependencies (설치 한 줄로 끝나게, 1.1.0~). 번들에는 넣지 않는다 (`vite.config.ts` external). dist/index.js 첫 줄이 `import './style.css'` 라 쓰는 쪽은 스타일을 따로 부르지 않는다 (글꼴 Pretendard 도 style.css 의 @import)
 
 ## 버전·배포
 
@@ -38,7 +38,7 @@
   문서 사이트 Changelog 페이지가 이 파일을 그대로 읽으므로 형식(`## 버전 — 날짜` · `### Added/Changed/Fixed/Removed/BREAKING` · `- 한 줄`)을 지킨다. 문서 사이트만 바꾼 건 적지 않는다
 - 패키지 이름은 `@its-mkt/its-ui`, **공개 npm(npmjs.com)** 에 올린다 (사용자 결정 2026-12-01 — 다른 PC 에서 토큰 없이 설치만으로 쓰게. 1.0.0 은 GitHub Packages 에만 있고 1.0.1 부터 npm)
 - 릴리즈 = CHANGELOG `## 버전 — 날짜` · package.json version 을 맞춰 main 에 반영 → `v{version}` 태그 push → `.github/workflows/publish.yml` 이 태그·version·CHANGELOG 를 확인하고 빌드해 npm 에 올린다 (Secret `NPM_TOKEN` 필요, provenance 표시) (한 번 올린 버전은 바꿀 수 없다 — 고치려면 다음 patch)
-- 쓰는 쪽: `yarn add @its-mkt/its-ui --tilde` 한 줄 (토큰·.npmrc 없음). 공개 npm 은 72시간이 지나면 올린 버전을 지울 수 없으니 비밀값이 섞이지 않게 확인하고 올린다. 1.n.n 정책상 minor 에 BREAKING 이 들어갈 수 있어 범위는 `~` 로 안내한다
+- 쓰는 쪽: `yarn add @its-mkt/its-ui` 한 줄 (토큰·.npmrc·style.css import·글꼴 링크 모두 없음, 사용자 결정 2026-12-01). 공개 npm 은 72시간이 지나면 올린 버전을 지울 수 없으니 비밀값이 섞이지 않게 확인하고 올린다. 1.n.n 정책상 minor 에 BREAKING 이 들어갈 수 있어 올리기 전에 CHANGELOG 확인을 안내한다
 - 문서 사이트는 main 에 push 되면 GitHub Actions(`.github/workflows/docs.yml`)가 Pages 로 올린다
 - 개발 서버 포트 5000 (사용자 지정 2026-12-01, 전역 포트 규칙 표)
 

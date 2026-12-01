@@ -1,7 +1,7 @@
 {
   "name": "@its-mkt/its-ui",
-  "version": "1.0.1",
-  "description": "아이티스 사내 React 컴포넌트 라이브러리 — 광고 인사이트 디자인 규칙 기반",
+  "version": "1.1.0",
+  "description": "its-ui - 아이티스 디자인 시스템 (사내 React 컴포넌트 라이브러리, 광고 인사이트 디자인 규칙 기반)",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/its-mkt/its-ui.git"
@@ -43,11 +43,11 @@
     "prepublishOnly": "yarn typecheck && yarn build"
   },
   "peerDependencies": {
-    "lucide-react": ">=0.400.0",
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0"
   },
   "dependencies": {
+    "lucide-react": "^1.84.0",
     "radix-ui": "^1.8.1"
   },
   "devDependencies": {
@@ -55,7 +55,6 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
-    "lucide-react": "^1.84.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sass": "^1.108.2",
