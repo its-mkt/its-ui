@@ -5,19 +5,12 @@ import { Changelog } from './changelog';
 import { CLASS_MAP } from './classMap';
 
 const INSTALL = `
-# 1) 설치 — 토큰·설정 없이 바로 받는다. --tilde: 버전 범위를 ~ 로 (수정 버전만 자동, 아래 「버전 올리기」 참고)
-yarn add @its-mkt/its-ui --tilde
-# npm 이면: npm install @its-mkt/its-ui --save-prefix=~
-
-# 2) 함께 필요한 패키지 (쓰는 프로젝트에 없으면)
-yarn add react react-dom lucide-react
+yarn add @its-mkt/its-ui
+# npm 이면: npm install @its-mkt/its-ui
 `;
 
 const SETUP = `
-// main.tsx — 스타일은 앱에서 한 번만 불러온다
-import '@its-mkt/its-ui/style.css';
-
-// App.tsx — 토스트·표 머리글 설명 자리는 앱에 한 번만 둔다
+// App.tsx — 토스트·표 머리글 설명 자리는 앱에 한 번만 둔다 (쓸 때만)
 import { ToastHost, TipHost } from '@its-mkt/its-ui';
 
 export function App() {
@@ -29,11 +22,6 @@ export function App() {
     </>
   );
 }
-`;
-
-const FONT = `
-<!-- index.html <head> — 기본 글꼴 Pretendard -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 `;
 
 const USE = `
@@ -60,37 +48,34 @@ const UPDATE = `
 # 몇 버전 뒤처졌는지 보기
 yarn outdated @its-mkt/its-ui
 
-# 수정 버전(1.1.0 → 1.1.3)만 받기 — package.json 은 "~1.1.0" 처럼 ~ 로 둔다
-yarn upgrade @its-mkt/its-ui
-
-# 다음 minor(1.1 → 1.2)로 올리기 — Changelog 의 BREAKING 을 확인한 뒤
-yarn add @its-mkt/its-ui@~1.2.0   # 또는: yarn upgrade @its-mkt/its-ui --latest --tilde
+# 최신으로 올리기 — Changelog 의 BREAKING 을 확인한 뒤
+yarn upgrade @its-mkt/its-ui --latest
 `;
 
 const GettingStarted: React.FC = () => (
   <>
     <p className="doc-lead">
-      its-ui 는 <b>아이티스 광고 인사이트</b>의 디자인 규칙(색·글자·간격·각진 모서리)과 공용 컴포넌트를 다른 React 서비스에서도
+      its-ui 는 <b>아이티스 디자인 시스템</b>입니다. <b>아이티스 광고 인사이트</b>의 디자인 규칙(색·글자·간격·각진 모서리)과 공용 컴포넌트를 다른 React 서비스에서도
       쓸 수 있게 묶은 라이브러리입니다. 광고 인사이트에 없던 범용 UI 는 <b>Radix UI</b> 의 동작(키보드 조작·접근성) 위에 같은 디자인을
       입혀 더했습니다.
     </p>
     <Card name="doc-step" title="1. 설치">
       <CodeBlock code={INSTALL} />
       <Muted as="p">
-        공개 npm(npmjs.com)에 올려 두어 토큰이나 .npmrc 설정 없이 어느 PC 에서나 받습니다. 버전 목록은{' '}
+        이 한 줄이면 끝입니다 — 토큰·.npmrc 설정, style.css import, 글꼴 링크가 모두 필요 없습니다. 컴포넌트를 import 하면 스타일과 글꼴
+        (Pretendard)이 같이 들어오고, 아이콘(lucide-react)도 함께 설치됩니다. React 프로젝트(React 18 이상)면 됩니다. 버전 목록은{' '}
         <ExtLink href="https://www.npmjs.com/package/@its-mkt/its-ui">npm 패키지 페이지</ExtLink> 에서 봅니다.
       </Muted>
     </Card>
-    <Card name="doc-step" title="2. 스타일·글꼴·공용 자리">
-      <CodeBlock code={SETUP} />
-      <CodeBlock code={FONT} />
+    <Card name="doc-step" title="2. 사용">
+      <CodeBlock code={USE} />
       <Notice tone="warn">
-        style.css 에는 body 글꼴·표(table) 기본 모양 같은 전역 스타일도 들어 있습니다. 우선순위를 0(<code>:where()</code>)으로 두어 쓰는
+        자동으로 들어오는 스타일에는 body 글꼴·표(table) 기본 모양 같은 전역 스타일도 들어 있습니다. 우선순위를 0(<code>:where()</code>)으로 두어 쓰는
         쪽 CSS 가 언제나 이기지만, 덮지 않은 부분은 바뀌므로 다른 디자인 시스템을 쓰는 화면과 한 페이지에서 섞지 마세요.
       </Notice>
     </Card>
-    <Card name="doc-step" title="3. 사용">
-      <CodeBlock code={USE} />
+    <Card name="doc-step" title="토스트·표 머리글 설명을 쓸 때">
+      <CodeBlock code={SETUP} />
     </Card>
     <Card name="doc-step" title="SCSS 믹스인 (선택)">
       <CodeBlock code={SCSS} />
@@ -98,8 +83,8 @@ const GettingStarted: React.FC = () => (
     <Card name="doc-step" title="버전 올리기">
       <CodeBlock code={UPDATE} />
       <Muted as="p">
-        its-ui 는 2.0.0 없이 1.n.n 으로만 올리므로, 하위호환을 깨는 변경도 minor(1.1 → 1.2)에 들어갈 수 있습니다. 그래서 버전 범위는 <code>^</code> 대신{' '}
-        <code>~</code> 로 두어 수정 버전만 자동으로 받고, minor 는 <a href="#/changelog">Changelog</a> 의 BREAKING 항목을 확인한 뒤 직접 올리세요.
+        its-ui 는 2.0.0 없이 1.n.n 으로만 올리므로, 하위호환을 깨는 변경도 minor(1.1 → 1.2)에 들어갈 수 있습니다. 올리기 전에{' '}
+        <a href="#/changelog">Changelog</a> 의 BREAKING 항목을 확인하세요. 수정 버전만 자동으로 받고 싶으면 package.json 의 범위를 <code>~1.1.0</code> 처럼 <code>~</code> 로 둡니다.
       </Muted>
     </Card>
   </>

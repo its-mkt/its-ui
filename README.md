@@ -1,6 +1,6 @@
-# its-ui
+# its-ui - 아이티스 디자인 시스템
 
-아이티스 사내 React 컴포넌트 라이브러리. **아이티스 광고 인사이트**의 디자인 규칙(토큰·각진 모서리·조작부 크기)과 공용 컴포넌트를 다른 서비스에서도 쓰도록 묶었고, 광고 인사이트에 없던 범용 UI는 **Radix UI** 위에 같은 디자인을 입혀 더했다.
+아이티스 사내 디자인 시스템이자 React 컴포넌트 라이브러리. **아이티스 광고 인사이트**의 디자인 규칙(토큰·각진 모서리·조작부 크기)과 공용 컴포넌트를 다른 서비스에서도 쓰도록 묶었고, 광고 인사이트에 없던 범용 UI는 **Radix UI** 위에 같은 디자인을 입혀 더했다.
 
 - 문서 사이트: https://its.itket.com/its-ui/ (its-mkt 계정 Pages 도메인) (로컬: `yarn dev` → http://localhost:5000)
 - 패키지: https://www.npmjs.com/package/@its-mkt/its-ui (공개 npm — 토큰 없이 설치)
@@ -8,20 +8,13 @@
 
 ## 설치
 
-공개 npm(npmjs.com)에 올린다 — 토큰·`.npmrc` 설정 없이 어느 PC 에서나 받는다.
+공개 npm(npmjs.com)에 올린다. 설치는 한 줄이고, 토큰·`.npmrc`·style.css import·글꼴 링크가 필요 없다 (컴포넌트를 import 하면 스타일과 Pretendard 글꼴이 같이 들어오고, lucide-react 도 함께 설치된다).
 
 ```bash
-yarn add @its-mkt/its-ui --tilde   # 버전 범위를 ~ 로 (수정 버전만 자동)
-yarn add react react-dom lucide-react   # 쓰는 프로젝트에 없으면
+yarn add @its-mkt/its-ui
 ```
 
-버전 범위는 `^` 대신 `~` 로 둔다 — 2.0.0 없이 1.n.n 으로만 올려서 minor 에 하위호환을 깨는 변경이 들어갈 수 있다. minor 는 CHANGELOG 의 BREAKING 을 보고 직접 올린다.
-
 ```tsx
-// main.tsx
-import '@its-mkt/its-ui/style.css';
-
-// App.tsx
 import { Button, Card, ToastHost, TipHost, showToast } from '@its-mkt/its-ui';
 
 <Card name="demo" title="예시">
@@ -31,7 +24,7 @@ import { Button, Card, ToastHost, TipHost, showToast } from '@its-mkt/its-ui';
 <TipHost />    {/* data-tip 툴팁 자리, 앱에 한 번 */}
 ```
 
-글꼴은 Pretendard 를 쓴다 (`index.html` 에 CDN 링크 — 문서 사이트 「시작하기」 참고).
+2.0.0 없이 1.n.n 으로만 올려서 minor 에 하위호환을 깨는 변경이 들어갈 수 있다 — 올리기 전에 CHANGELOG 의 BREAKING 을 본다.
 SCSS 믹스인(반응형 기준 폭·터치 영역)은 `@use '@its-mkt/its-ui/scss/mixins';`.
 
 ## 들어 있는 것
