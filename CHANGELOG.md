@@ -4,6 +4,32 @@
 문서 사이트 Changelog 페이지가 이 파일을 그대로 보여 준다 — 항목은 한 줄로 쓰고, 섹션은 `Added` · `Changed` · `Fixed` · `Removed` · `BREAKING` 만 쓴다.
 하위호환을 깨는 변경은 `BREAKING` 에 마이그레이션 방법과 함께 적는다.
 
+## 1.2.0 — 2026-12-01
+
+### Added
+
+- `Modal` `description`(제목 아래 설명 · aria-describedby) · `size`(`md` 기본 · `lg` 34rem 왼쪽 정렬 · `full` 화면 가장자리 1.25rem 만 남김) · 타입 `ModalSize` · 클래스 `.its-modal-description` `.its-modal-lg` `.its-modal-full`
+- `ActionMenu` 항목에 `description`(흐린 둘째 줄) · `href`(링크, 다른 사이트면 새 창) · `items`(한 단계 하위 메뉴), `label` 에 요소도 받기 · 구분선 `{ type: separator, key }` · 묶음 제목 `{ type: label, key, label }` · 트리거 바꾸기 `trigger` · 타입 `ActionMenuEntry` `ActionMenuLeafEntry` `ActionMenuSeparator` `ActionMenuLabel`
+- `Dropdown` 옵션 묶음 — `options` 에 `{ group, options }` 를 섞으면 고를 수 없는 묶음 제목 + 구분선을 그리고 키보드는 제목을 건너뛴다 · 타입 `DropdownGroup` `DropdownItem`
+- `StatusBadge` `Chip` `Card` 가 ref 와 나머지 HTML 속성(tabIndex·aria-*·title 등)을 넘긴다 — Radix `asChild`·툴팁 기준 요소로 쓸 수 있다. `Card` `as`(`div` · `section` · `article`)
+- `AppBrand` 가 ref 를 홈 링크(a)로 넘기고 `linkProps`(aria-disabled·title 등)를 받는다
+- `Notice` `role`(`alert` · `status` · `note` · `none`, 기본은 예전과 같음) · `tone="info"`(강조색 옅은 바탕)
+- `Tip` — Radix Tooltip 기반 설명 툴팁(`content` ReactNode · `side` · `align` · `delay` · 키보드 포커스·Esc · 화면 가장자리 피하기). 말줄임 전용인 `Tooltip` 에 위치 계산·충돌 처리를 직접 넣는 대신 Radix 에 맡기려고 따로 뒀다 (`Tooltip` 의 기본 동작은 그대로)
+- `Tooltip` `content` 에 요소도 받기 · `delay` · 키보드 포커스로도 뜨고 Esc 로 닫힘
+- `Pagination` `aria-label` · `disabled`
+- `SortableTh` 칸 안에 정렬 버튼(`.its-th-sort-btn`)을 둬 Tab → Enter·Space 로 정렬한다 (칸 어디를 눌러도 정렬되는 건 그대로)
+- 차트(광고 인사이트에서 옮김): `MultiChart`(기간별 꺾은선·그룹형 막대·원형 전환, 계열 평균 점선, 기간 칸 툴팁) · `RowBarsChart`(줄마다 비중 share · 크기 compare) · `KpiCard` `KpiSection` `KpiSubValue` `KpiDetailItems` `KpiPlaceholder`(지표 카드, 증감 방향으로 물드는 바탕, `href` 링크 카드) · 도우미 `useElementWidth` `niceMax` `axisLabel` `measureSvgText`. 광고 데이터에 묶인 부분(화면 이동 ViewId·견적 문구)은 빼고 `href`·`tip` 으로 바꿈
+- 검색 창(광고 인사이트에서 옮김): `SearchDialog`(Radix Dialog, 위쪽에 뜨는 카드 · 입력칸에서 ↓ ↑ 로 결과 줄 이동 · `scope` 단계 선택 줄 · `aside` 최근 검색어 칸 · `footer`) · `SearchHint` `SearchSummary` `SearchResults` `SearchGroup` `SearchGroupAction` `SearchItem` `SearchItemAction` `SearchMore` · 단축키 `useSearchHotkey`(Ctrl·⌘+K) · 최근 검색어 `useRecentSearches`(localStorage) · 클래스 `.its-search-dialog*`. 광고 데이터 검색·단계 목록은 빼고 결과는 children 으로 받음
+
+### Changed
+
+- `TipHost` 가 차트 기간 칸(`.its-chart-slice`) 위에서는 툴팁을 숨기지 않는다 (MultiChart 가 같은 자리를 직접 채운다)
+- `Modal` 을 Radix Dialog 로 다시 만듦 — 포털로 body 끝에 그리고, 포커스를 창 안에 가두고, 닫으면 연 버튼으로 포커스를 돌려준다. props·클래스(`.its-modal-backdrop` > `.its-card.its-modal`)·가운데 모양은 같다 (카드는 바탕 안에 그대로 둔다). 제목 h2 에 `.its-modal-title` 클래스
+- `ActionMenu` 를 Radix DropdownMenu 로 다시 만듦 — ↑↓·Home·End 이동, 화면 가장자리 피하기. 메뉴(`.its-action-menu-pop`)는 body 끝(포털)에 그리고 스크롤해도 버튼을 따라간다(예전엔 닫힘). props·클래스·confirmLabel 두 번 누르기는 같다. `item.onSelect` 는 링크·하위 메뉴 항목을 위해 생략할 수 있게 됨
+- `Dropdown` 을 Modal·ConfirmDialog 같은 Radix 창 안에서 열고 Esc 를 누르면 목록만 닫힌다 (창은 열린 채)
+- `Avatar` 사진을 불러오지 못하면 이니셜로 바꿔 그린다
+- 카드 안 제목·문단 규칙(`.its-card h3` · `.its-card p`)과 창 안 `h2`·`p` 규칙을 `:where()` 로 감싸 우선순위를 태그 하나(0,0,1)로 낮춤 — 카드·창 안에 넣은 쓰는 쪽 마크업의 클래스 규칙(`.foo__title { margin: 0 }`)이 이긴다. 광고 인사이트가 카드 안 중첩 h3·p 에 이 모양을 쓰므로 범위(모든 자손)는 그대로 두고 우선순위만 낮췄다. 쓰는 쪽에 `p { … }` 같은 태그 규칙이 its-ui 뒤에 있으면 이제 그쪽이 이긴다
+
 ## 1.1.0 — 2026-12-01
 
 ### Added

@@ -1,6 +1,6 @@
 import React from 'react';
 import raw from '../CHANGELOG.md?raw';
-import { Card, ExtLink } from '../src';
+import { Accordion, Card, ExtLink, Muted } from '../src';
 
 /** CHANGELOG.md 의 버전 하나 */
 interface Release {
@@ -56,28 +56,59 @@ const Inline: React.FC<{ text: string }> = ({ text }) => {
 
 const RELEASES = parse(raw);
 
+/** 버전 하나의 설명 · 섹션 목록 */
+const ReleaseBody: React.FC<{ release: Release }> = ({ release: r }) => (
+  <>
+    {r.note.map((n, i) => (
+      <p key={i} className="doc-release-note">
+        <Inline text={n} />
+      </p>
+    ))}
+    {r.sections.map((s) => (
+      <section key={s.name} className="doc-release-sec">
+        <h4 className={`doc-release-tag ${s.name.toLowerCase()}`}>{s.name}</h4>
+        <ul>
+          {s.items.map((it, i) => (
+            <li key={i}>
+              <Inline text={it} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </>
+);
+
+/** 배포된 가장 최근 버전 (Unreleased 는 아직 배포 전이라 빼고 센다) */
+const LATEST = RELEASES.find((r) => r.version !== 'Unreleased')?.version;
+
+/** 버전마다 접는다 — 배포된 가장 최근 버전만 펼쳐 두고, 접힌 줄에는 섹션별 건수를 보인다 */
 export const Changelog: React.FC = () => (
   <>
-    {RELEASES.map((r) => (
-      <Card key={r.version} name="doc-release" title={r.version === 'Unreleased' ? 'Unreleased' : `v${r.version}`} subtitle={r.date}>
-        {r.note.map((n, i) => (
-          <p key={i} className="doc-release-note">
-            <Inline text={n} />
-          </p>
-        ))}
-        {r.sections.map((s) => (
-          <section key={s.name} className="doc-release-sec">
-            <h4 className={`doc-release-tag ${s.name.toLowerCase()}`}>{s.name}</h4>
-            <ul>
-              {s.items.map((it, i) => (
-                <li key={i}>
-                  <Inline text={it} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </Card>
-    ))}
+    <Muted as="p" className="doc-release-links">
+      커밋 단위 변경은 <ExtLink href="https://github.com/its-mkt/its-ui/commits/main">GitHub 커밋 기록</ExtLink>, 버전 태그는{' '}
+      <ExtLink href="https://github.com/its-mkt/its-ui/tags">GitHub 태그</ExtLink>, 올라간 패키지는{' '}
+      <ExtLink href="https://www.npmjs.com/package/@its-mkt/its-ui?activeTab=versions">npm 버전 목록</ExtLink> 에서 봅니다.
+    </Muted>
+    <Card name="doc-release">
+      <Accordion
+        type="multiple"
+        className="doc-release-list"
+        defaultValue={LATEST ? [LATEST] : []}
+        items={RELEASES.map((r) => ({
+          value: r.version,
+          title: (
+            <>
+              <span className="doc-release-ver">{r.version === 'Unreleased' ? 'Unreleased' : `v${r.version}`}</span>
+              {r.version === LATEST && <span className="doc-release-latest">최신</span>}
+              {r.version === 'Unreleased' && <span className="doc-release-pending">배포 전</span>}
+              <span className="doc-release-sum">{r.sections.map((s) => `${s.name} ${s.items.length}`).join(' · ')}</span>
+            </>
+          ),
+          meta: r.date,
+          content: <ReleaseBody release={r} />,
+        }))}
+      />
+    </Card>
   </>
 );

@@ -61,18 +61,63 @@ a.its-btn {
     }
   }
 
-  h2 {
+  // Radix 가 창을 열 때 포커스할 요소가 없으면 카드 자체에 포커스한다 — 카드 둘레 테두리는 그리지 않는다
+  &:focus {
+    outline: none;
+  }
+
+  // 넓은 창 (size="lg") — 입력 칸·목록이 많은 창. 글자는 왼쪽 정렬
+  &.its-modal-lg {
+    max-width: 34rem;
+    padding: 1.5rem;
+    text-align: left;
+  }
+
+  // 화면을 거의 다 덮는 창 (size="full") — 미리보기·편집기.
+  // translate(-50%) 가운데 맞춤은 창 크기가 홀수 px 이면 소수점 위치가 돼 테두리·스크롤바가 1px 어긋나므로 사방 여백(정수)으로 놓는다
+  &.its-modal-full {
+    position: fixed;
+    inset: 1.25rem;
+    width: auto;
+    max-width: 90rem;
+    margin: 0 auto;
+    overflow: auto;
+    padding: 1.5rem;
+    text-align: left;
+
+    @include mixins.mobile {
+      inset: 0.5rem;
+    }
+  }
+}
+
+// 창 안 제목·문단 — 제목(.its-modal-title)·설명(.its-modal-description)은 컴포넌트 클래스로 정하고,
+// 직접 그린 h2·p(광고 인사이트 로그인 창 등)도 예전 모양을 유지하되 :where() 로 우선순위를 낮춰(h2·p 0,0,1 · 클래스 0,1,0)
+// children 에 넣은 쓰는 쪽 마크업의 클래스 규칙이 늘 이기게 한다
+:where(.its-card.its-modal) {
+  h2,
+  .its-modal-title {
     margin: 0 0 0.5rem;
     font-size: 1.25rem;
     font-weight: 700;
     color: var(--its-ink);
   }
 
-  p {
+  p,
+  .its-modal-description {
     margin: 0 0 1.25rem;
     font-size: 0.875rem;
     color: var(--its-sub);
     line-height: 1.5;
+  }
+}
+
+// 넓은 창·꽉 찬 창 제목 — 오른쪽에 닫기 버튼 자리를 비우고 조금 작게
+:where(.its-card.its-modal.its-modal-lg, .its-card.its-modal.its-modal-full) {
+  h2,
+  .its-modal-title {
+    margin-right: 2rem;
+    font-size: 1.125rem;
   }
 }
 
@@ -850,5 +895,320 @@ p.its-text {
       width: var(--its-icon-#{$size});
       height: var(--its-icon-#{$size});
     }
+  }
+}
+
+/* ── 설명 툴팁 (Tip) — Radix Tooltip. 모양은 말줄임 툴팁(.its-tooltip)과 같고, 위치는 Radix 가 정한다 ── */
+.its-tip-content {
+  z-index: var(--its-z-tip);
+  max-width: 20rem;
+  padding: 0.5rem 0.75rem;
+  font-size: var(--its-fs-xs);
+  line-height: 1.55;
+  background: var(--its-ink);
+  color: var(--its-bg);
+  border-radius: 0.25rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  animation: its-tip-in 0.1s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes its-tip-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── 검색 창 (SearchDialog) — 광고 인사이트 .search-dialog 와 같은 모양. 바탕은 Modal 과 같고 카드만 위쪽에 띄운다 ── */
+.its-modal-backdrop.its-search-backdrop {
+  align-items: flex-start;
+  padding-top: 12vh;
+
+  @include mixins.mobile {
+    padding: 0.5rem;
+  }
+}
+
+.its-card.its-search-dialog {
+  width: 100%;
+  max-width: 46rem;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 76vh;
+  /* 드롭다운 목록이 창 밖으로 펼쳐질 수 있어야 해서 잘라내지 않는다 (안쪽 목록은 각자 스크롤) */
+  overflow: visible;
+  border: 1px solid var(--its-line2);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), 0 1px 4px rgba(0, 0, 0, 0.1);
+
+  &.has-history {
+    max-width: 56rem;
+  }
+
+  @include mixins.mobile {
+    max-height: calc(100dvh - 1rem);
+  }
+
+  .its-search-dialog-form {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--its-line);
+    color: var(--its-sub);
+    flex-shrink: 0;
+  }
+
+  .its-search-dialog-input {
+    flex: 1;
+    min-width: 0;
+    height: auto;
+    border: 0;
+    background: transparent;
+    color: var(--its-ink);
+    font-size: var(--its-fs-md);
+    padding: 0.25rem;
+    outline: none;
+    box-shadow: none;
+
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+  }
+
+  .its-search-dialog-close {
+    display: inline-flex;
+    padding: 0.25rem;
+    border: 0;
+    background: transparent;
+    color: var(--its-sub);
+    cursor: pointer;
+    @include mixins.touch-target;
+  }
+
+  /* 단계 선택 줄 — SegmentedControl · Dropdown 을 나란히. 드롭다운은 남는 폭을 나눠 갖는다 */
+  .its-search-dialog-scope {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--its-line);
+    background: var(--its-bg);
+    color: var(--its-sub);
+    font-size: var(--its-fs-xs);
+    flex-shrink: 0;
+    flex-wrap: wrap;
+
+    > .its-segmented {
+      flex-shrink: 0;
+    }
+
+    > .its-dropdown {
+      flex: 1 1 0;
+      min-width: 6rem;
+
+      .its-dropdown-trigger {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+  }
+
+  .its-search-dialog-hint,
+  .its-search-dialog-summary {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    font-size: var(--its-fs-sm);
+    color: var(--its-sub);
+  }
+
+  .its-search-dialog-summary {
+    border-bottom: 1px solid var(--its-line);
+    flex-shrink: 0;
+
+    b {
+      color: var(--its-ink);
+    }
+  }
+
+  .its-search-dialog-body {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+
+    @include mixins.mobile {
+      flex-direction: column;
+      overflow-y: auto;
+    }
+  }
+
+  .its-search-dialog-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .its-search-dialog-history {
+    width: 16rem;
+    flex-shrink: 0;
+    overflow-y: auto;
+    padding: 0.25rem 0 0.5rem;
+    border-left: 1px solid var(--its-line);
+
+    @include mixins.mobile {
+      width: auto;
+      border-left: 0;
+      border-top: 1px solid var(--its-line);
+    }
+  }
+
+  .its-search-dialog-results {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0.25rem 0 0.5rem;
+  }
+
+  .its-search-dialog-group h3 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0.625rem 1rem 0.25rem;
+    font-size: var(--its-fs-xs);
+    font-weight: 600;
+    color: var(--its-sub);
+
+    span {
+      color: var(--its-ink2);
+    }
+  }
+
+  .its-search-dialog-recent-clear {
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--its-sub);
+    font: inherit;
+    font-weight: 400;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--its-ink);
+      text-decoration: underline;
+    }
+  }
+
+  .its-search-dialog-row {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 0;
+    background: transparent;
+    color: var(--its-ink);
+    font: inherit;
+    font-size: var(--its-fs-sm);
+    text-align: left;
+    cursor: pointer;
+
+    > svg {
+      flex-shrink: 0;
+      color: var(--its-sub);
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: var(--its-line);
+      outline: none;
+    }
+  }
+
+  .its-search-dialog-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .its-search-dialog-meta {
+    flex-shrink: 0;
+    max-width: 60%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-left: 0.5rem;
+    font-size: var(--its-fs-xs);
+    color: var(--its-sub);
+  }
+
+  .its-search-dialog-recent-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    .its-search-dialog-row {
+      padding-right: 4rem;
+    }
+  }
+
+  .its-search-dialog-recent-actions {
+    position: absolute;
+    right: 0.5rem;
+    display: inline-flex;
+    gap: 0.125rem;
+  }
+
+  .its-search-dialog-recent-action {
+    display: inline-flex;
+    padding: 0.25rem;
+    border: 0;
+    background: transparent;
+    color: var(--its-sub);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--its-ink);
+    }
+
+    &.on {
+      color: var(--its-acctx);
+
+      svg {
+        fill: currentColor;
+      }
+    }
+  }
+
+  .its-search-dialog-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.625rem 1rem;
+    border: 0;
+    border-top: 1px solid var(--its-line);
+    background: transparent;
+    color: var(--its-acctx);
+    font: inherit;
+    font-size: var(--its-fs-sm);
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
   }
 }

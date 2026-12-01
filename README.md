@@ -42,10 +42,11 @@ SCSS 믹스인(반응형 기준 폭·터치 영역)은 `@use '@its-mkt/its-ui/sc
 | Buttons | CopyButton | 신규 |
 | Forms | TextInput · Dropdown · SegmentedControl · MonthPicker · DatePicker | 광고 인사이트 |
 | Forms | Field · Textarea · Checkbox · RadioGroup · Switch | Radix |
-| Overlay | Modal · Tooltip · TipHost · ActionMenu | 광고 인사이트 |
-| Overlay | ConfirmDialog · Popover | Radix |
-| Data Display | StatusBadge · Chip · Avatar · Legend/LegendItem/CompareLegend · 표(Th · SortableTh · SortIcon · NumTd · TotalRow · EmptyRow) | 광고 인사이트 |
+| Overlay | Modal · Tooltip · TipHost · ActionMenu · SearchDialog | 광고 인사이트 |
+| Overlay | ConfirmDialog · Popover · Tip | Radix |
+| Data Display | StatusBadge · Chip · Avatar · 표(Th · SortableTh · SortIcon · NumTd · TotalRow · EmptyRow) | 광고 인사이트 |
 | Data Display | Delta | 신규 |
+| Charts | MultiChart · RowBarsChart · KpiCard/KpiSection · Legend/LegendItem/CompareLegend | 광고 인사이트 |
 | Feedback | Notice · showToast/ToastHost · EmptyState · Skel 계열 | 광고 인사이트 |
 | Feedback | Progress | Radix |
 | Feedback | Spinner | 신규 |

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Blocks, FolderGit2, Moon, Sun } from 'lucide-react';
+import { Blocks, Moon, Sun } from 'lucide-react';
 import {
   AnchorNav,
   Card,
@@ -7,7 +7,6 @@ import {
   AppHeader,
   AppShell,
   AppSidebar,
-  ButtonLink,
   HeaderNav,
   NavItem,
   NavSection,
@@ -17,6 +16,7 @@ import {
 } from '../src';
 import pkg from '../package.json';
 import { componentEntries } from './components';
+import { DocSearch } from './DocSearch';
 import { guideEntries } from './guide';
 import type { DocEntry } from './lib';
 
@@ -37,8 +37,8 @@ const readTheme = (): Theme => {
 /** 헤더 GNB 에 두는 안내 문서 (Guide · Changelog 그룹) — 나머지(컴포넌트)는 사이드바에 두고, GNB 에는 'Components' 한 칸으로 묶는다 */
 const isGnbEntry = (e: DocEntry) => e.group === 'Guide' || e.group === 'Changelog';
 
-/** 사이드바 묶음 순서 — 앱 뼈대 → 화면 안 배치 → 이동 → 누르기 → 입력 → 겹쳐 뜨는 것 → 보여 주기 → 알림 → 글자·아이콘. 여기 없는 묶음은 맨 뒤 */
-const GROUP_ORDER = ['App Shell', 'Layout', 'Navigation', 'Buttons', 'Forms', 'Overlay', 'Data Display', 'Feedback', 'Typography & Icons'];
+/** 사이드바 묶음 순서 — 앱 뼈대 → 화면 안 배치 → 이동 → 누르기 → 입력 → 겹쳐 뜨는 것 → 보여 주기 → 차트 → 알림 → 글자·아이콘. 여기 없는 묶음은 맨 뒤 */
+const GROUP_ORDER = ['App Shell', 'Layout', 'Navigation', 'Buttons', 'Forms', 'Overlay', 'Data Display', 'Charts', 'Feedback', 'Typography & Icons'];
 const groupRank = (g: string) => (GROUP_ORDER.indexOf(g) + 1 || GROUP_ORDER.length + 1);
 
 /** 주소 #/버튼id → 항목 id */
@@ -122,7 +122,7 @@ export const App: React.FC = () => {
     document.title = `${entry.title} · its-ui`;
   }, [entry]);
 
-  // 문서 사이트도 패키지의 AppShell(문서형)로 그린다 — 헤더: 로고 · 안내 문서 GNB · 테마 · GitHub / 사이드바: 컴포넌트 메뉴
+  // 문서 사이트도 패키지의 AppShell(문서형)로 그린다 — 헤더: 로고 · 안내 문서 GNB · 검색 · 테마 (GitHub 링크는 Getting Started 맨 아래 '저장소') / 사이드바: 컴포넌트 메뉴
   const header = (
     <AppHeader
       brand={
@@ -146,6 +146,7 @@ export const App: React.FC = () => {
       }
       actions={
         <>
+          <DocSearch entries={entries} />
           <SegmentedControl<Theme>
             iconOnly
             options={[
@@ -155,7 +156,6 @@ export const App: React.FC = () => {
             value={theme}
             onChange={pickTheme}
           />
-          <ButtonLink href="https://github.com/its-mkt/its-ui" icon={FolderGit2} iconOnly aria-label="GitHub 저장소" />
         </>
       }
     />
@@ -180,7 +180,7 @@ export const App: React.FC = () => {
   );
 
   return (
-    <AppShell layout="header-first" header={header} sidebar={sidebar} aside={<AnchorNav className="doc-toc" root=".doc-main" headingSelector="h3:not(.doc-preview h3), h4.doc-demo-title" refreshKey={entry.id} />}>
+    <AppShell layout="header-first" header={header} sidebar={sidebar} aside={<AnchorNav className="doc-toc" root=".doc-main" headingSelector="h3:not(.doc-preview h3, .its-accordion-head), h4.doc-demo-title" refreshKey={entry.id} />}>
       <div className="doc-main">
         <div className="doc-head">
           <h1>{entry.title}</h1>
