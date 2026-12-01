@@ -207,8 +207,11 @@ export interface AppBrandProps {
   href?: string;
   /** 심볼·워드마크를 눌렀을 때 (화면 안 이동) */
   onClick?: React.MouseEventHandler<HTMLAnchorElement>;
+  /** 홈 링크(a)에 덧붙일 속성 — aria-disabled · title · aria-current 등 (href·onClick 을 줄 때만 그린다) */
+  linkProps?: Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href' | 'onClick' | 'className' | 'children'>;
   /** 크기 — md(기본): 헤더 심볼 28px·워드마크 20px · sm: 사이드바 심볼 20px·워드마크 14px */
   size?: 'md' | 'sm';
+  /** 덧붙일 클래스 */
   className?: string;
 }
 
@@ -217,29 +220,33 @@ const isComponent = (v: unknown): v is LucideIcon =>
 
 /**
  * 로고 — 심볼 + [워드마크 · 버전 같은 작은 글자] 묶음.
- * 홈 링크는 워드마크에 걸고 영역을 심볼까지 넓힌다 (meta 에 링크를 넣어도 링크가 겹치지 않게)
+ * 홈 링크는 워드마크에 걸고 영역을 심볼까지 넓힌다 (meta 에 링크를 넣어도 링크가 겹치지 않게).
+ * ref 는 홈 링크(a)로 넘긴다 — Radix Tooltip 기준 요소·포커스 옮기기용 (링크가 없으면 null)
  */
-export const AppBrand: React.FC<AppBrandProps> = ({ icon, name, meta, href, onClick, size = 'md', className }) => {
-  const Icon = isIconName(icon) ? icons[icon] : isComponent(icon) ? icon : null;
-  const nameEl = <b className="its-app-brand-name">{name}</b>;
-  return (
-    <div className={`its-app-brand${size === 'sm' ? ' sm' : ''}${className ? ` ${className}` : ''}`}>
-      <span className="its-app-brand-home">
-        {Icon ? <Icon className="its-app-brand-icon" aria-hidden="true" /> : icon != null && <span className="its-app-brand-icon">{icon as React.ReactNode}</span>}
-        <span className="its-app-brand-text">
-          {href != null || onClick ? (
-            <a className="its-app-brand-link" href={href ?? '#'} onClick={onClick}>
-              {nameEl}
-            </a>
-          ) : (
-            nameEl
-          )}
-          {meta != null && <span className="its-app-brand-meta">{meta}</span>}
+export const AppBrand = React.forwardRef<HTMLAnchorElement, AppBrandProps>(
+  ({ icon, name, meta, href, onClick, linkProps, size = 'md', className }, ref) => {
+    const Icon = isIconName(icon) ? icons[icon] : isComponent(icon) ? icon : null;
+    const nameEl = <b className="its-app-brand-name">{name}</b>;
+    return (
+      <div className={`its-app-brand${size === 'sm' ? ' sm' : ''}${className ? ` ${className}` : ''}`}>
+        <span className="its-app-brand-home">
+          {Icon ? <Icon className="its-app-brand-icon" aria-hidden="true" /> : icon != null && <span className="its-app-brand-icon">{icon as React.ReactNode}</span>}
+          <span className="its-app-brand-text">
+            {href != null || onClick ? (
+              <a {...linkProps} ref={ref} className="its-app-brand-link" href={href ?? '#'} onClick={onClick}>
+                {nameEl}
+              </a>
+            ) : (
+              nameEl
+            )}
+            {meta != null && <span className="its-app-brand-meta">{meta}</span>}
+          </span>
         </span>
-      </span>
-    </div>
-  );
-};
+      </div>
+    );
+  }
+);
+AppBrand.displayName = 'AppBrand';
 
 /* ───────── 사이드바 (AppSidebar · NavSection · NavItem) ───────── */
 

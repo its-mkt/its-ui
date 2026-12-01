@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { icons } from './Icon';
 
 export interface DropdownOption<T extends string | number> {
@@ -10,8 +10,22 @@ export interface DropdownOption<T extends string | number> {
   disabled?: boolean;
 }
 
-export interface DropdownProps<T extends string | number> {
+/** 옵션 묶음 — 목록에 고를 수 없는 묶음 제목과 구분선을 그리고 그 아래에 options 를 둔다 */
+export interface DropdownGroup<T extends string | number> {
+  /** 묶음 제목 (고를 수 없음) */
+  group: string;
+  /** 묶음 안 옵션 */
   options: DropdownOption<T>[];
+}
+
+/** 목록 한 칸 — 옵션 또는 옵션 묶음 */
+export type DropdownItem<T extends string | number> = DropdownOption<T> | DropdownGroup<T>;
+
+const isGroup = <T extends string | number>(o: DropdownItem<T>): o is DropdownGroup<T> => 'group' in o && Array.isArray((o as DropdownGroup<T>).options);
+
+export interface DropdownProps<T extends string | number> {
+  /** 고를 옵션 — { group, options } 묶음을 섞어 넣으면 묶음 제목·구분선이 생긴다 */
+  options: DropdownItem<T>[];
   value: T;
   onChange: (value: T) => void;
   /** 무엇을 고르는 목록인지 (스크린 리더) */
@@ -29,9 +43,12 @@ export interface DropdownProps<T extends string | number> {
   fixedMenu?: boolean;
 }
 
-/** 대시보드 톤에 맞춘 드롭다운 (기본 select 의 OS 목록 대신). 바깥 클릭·Esc 로 닫고 ↑↓·Home·End·Enter 로 고른다 */
+/**
+ * 대시보드 톤에 맞춘 드롭다운 (기본 select 의 OS 목록 대신). 바깥 클릭·Esc 로 닫고 ↑↓·Home·End·Enter 로 고른다.
+ * 옵션 묶음({ group, options })을 넣으면 묶음 제목은 건너뛰고 옵션만 오간다. Modal 같은 Radix 창 안에서 Esc 는 목록만 닫는다
+ */
 export function Dropdown<T extends string | number>({
-  options,
+  options: items,
   value,
   onChange,
   'aria-label': ariaLabelProp,
@@ -51,6 +68,8 @@ export function Dropdown<T extends string | number>({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const listId = useId();
+  // 키보드 이동·선택은 묶음을 펼친 옵션 목록 기준 (묶음 제목은 칸이 아니다)
+  const options = useMemo(() => items.flatMap((o) => (isGroup(o) ? o.options : [o])), [items]);
 
   const selectedIdx = options.findIndex((o) => o.value === value);
   const selected = options[selectedIdx];
@@ -108,6 +127,23 @@ export function Dropdown<T extends string | number>({
     };
   }, [open, fixedMenu]);
 
+  // Esc 는 목록만 닫는다 — Radix Dialog(Modal·ConfirmDialog 등)의 DismissableLayer 는 document 에 capture 단계로
+  // keydown 을 듣기 때문에, React 의 onKeyDown(Capture) 에서 stopPropagation 해도 이미 늦다 (React 는 root 에서 듣고,
+  // capture 는 window → document → … 순서라 document 리스너가 먼저 돈다). 그래서 목록이 열려 있는 동안만 그보다 앞인
+  // window capture 에서 이 드롭다운 안에서 난 Esc 를 받아 전파를 끊고 목록을 닫는다 (창은 열린 채로 남는다)
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || !rootRef.current?.contains(e.target as Node)) return;
+      e.stopPropagation();
+      e.preventDefault();
+      setOpen(false);
+      triggerRef.current?.focus({ preventScroll: true });
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [open]);
+
   // 키보드로 옮긴 항목이 목록 밖이면 보이게 스크롤
   useEffect(() => {
     if (!open || active < 0) return;
@@ -146,9 +182,54 @@ export function Dropdown<T extends string | number>({
     else if (e.key === 'Home') setActive(step(-1, 1));
     else if (e.key === 'End') setActive(step(options.length, -1));
     else if (e.key === 'Enter' || e.key === ' ') pick(active);
-    else if (e.key === 'Escape' || e.key === 'Tab') close();
+    else if (e.key === 'Escape' || e.key === 'Tab') close(); // Esc 는 보통 위 window 리스너가 먼저 처리한다
     else return;
     e.preventDefault();
+  };
+
+  const renderOption = (o: DropdownOption<T>, i: number) => (
+    <div
+      key={String(o.value)}
+      id={`${listId}-${i}`}
+      data-idx={i}
+      role="option"
+      aria-selected={o.value === value}
+      aria-disabled={o.disabled || undefined}
+      title={o.title}
+      className={`its-dropdown-opt${o.value === value ? ' on' : ''}${i === active ? ' active' : ''}${o.disabled ? ' disabled' : ''}`}
+      onMouseEnter={() => !o.disabled && setActive(i)}
+      onClick={() => pick(i)}
+    >
+      <span>
+        {o.label}
+        {o.hint != null && <span className="its-dropdown-opt-hint">{o.hint}</span>}
+      </span>
+      {o.value === value && <icons.check className="its-dropdown-check" strokeWidth={2.5} aria-hidden="true" />}
+    </div>
+  );
+
+  // 묶음은 구분선 + 고를 수 없는 제목 + role="group" 으로 감싼 옵션. 묶음 뒤에 낱 옵션이 오면 구분선을 하나 더 넣는다
+  const renderItems = () => {
+    let idx = 0;
+    return items.map((o, n) => {
+      const sep = n > 0 && (isGroup(o) || isGroup(items[n - 1])) ? <div className="its-dropdown-separator" role="presentation" /> : null;
+      if (!isGroup(o)) {
+        const el = renderOption(o, idx++);
+        return sep ? <React.Fragment key={`opt-${String(o.value)}`}>{sep}{el}</React.Fragment> : el;
+      }
+      const headId = `${listId}-g${n}`;
+      return (
+        <React.Fragment key={`group-${n}-${o.group}`}>
+          {sep}
+          <div role="group" aria-labelledby={headId}>
+            <div className="its-dropdown-group" id={headId} role="presentation">
+              {o.group}
+            </div>
+            {o.options.map((opt) => renderOption(opt, idx++))}
+          </div>
+        </React.Fragment>
+      );
+    });
   };
 
   return (
@@ -189,28 +270,7 @@ export function Dropdown<T extends string | number>({
           aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
           onKeyDown={onListKey}
         >
-          {options.map((o, i) => (
-            <div
-              key={String(o.value)}
-              id={`${listId}-${i}`}
-              data-idx={i}
-              role="option"
-              aria-selected={o.value === value}
-              aria-disabled={o.disabled || undefined}
-              title={o.title}
-              className={`its-dropdown-opt${o.value === value ? ' on' : ''}${i === active ? ' active' : ''}${o.disabled ? ' disabled' : ''}`}
-              onMouseEnter={() => !o.disabled && setActive(i)}
-              onClick={() => pick(i)}
-            >
-              <span>
-                {o.label}
-                {o.hint != null && <span className="its-dropdown-opt-hint">{o.hint}</span>}
-              </span>
-              {o.value === value && (
-                <icons.check className="its-dropdown-check" strokeWidth={2.5} aria-hidden="true" />
-              )}
-            </div>
-          ))}
+          {renderItems()}
         </div>
       )}
     </div>
