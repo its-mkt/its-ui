@@ -4,6 +4,12 @@
 문서 사이트 Changelog 페이지가 이 파일을 그대로 보여 준다 — 항목은 한 줄로 쓰고, 섹션은 `Added` · `Changed` · `Fixed` · `Removed` · `BREAKING` 만 쓴다.
 하위호환을 깨는 변경은 `BREAKING` 에 마이그레이션 방법과 함께 적는다.
 
+## 1.0.1 — 2026-12-01
+
+### Changed
+
+- 공개 npm(npmjs.com)에 올린다 — 토큰·`.npmrc` 없이 `yarn add @its-mkt/its-ui` 한 줄로 받는다 (1.0.0 은 GitHub Packages 에만 있다. 1.0.0 을 그쪽에서 받았다면 프로젝트 `.npmrc` 의 `@its-mkt:registry=…` 줄을 지우고 다시 설치한다)
+
 ## 1.0.0 — 2026-12-01
 
 첫 버전. 광고 인사이트의 디자인 규칙·공용 컴포넌트를 옮기고, 없던 범용 UI 는 Radix UI 를 바탕으로 더했다. 아래 Changed·Removed 는 광고 인사이트 원본과 달라진 점이다.

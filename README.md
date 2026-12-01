@@ -3,19 +3,12 @@
 아이티스 사내 React 컴포넌트 라이브러리. **아이티스 광고 인사이트**의 디자인 규칙(토큰·각진 모서리·조작부 크기)과 공용 컴포넌트를 다른 서비스에서도 쓰도록 묶었고, 광고 인사이트에 없던 범용 UI는 **Radix UI** 위에 같은 디자인을 입혀 더했다.
 
 - 문서 사이트: https://its.itket.com/its-ui/ (its-mkt 계정 Pages 도메인) (로컬: `yarn dev` → http://localhost:5000)
-- 패키지: https://github.com/users/its-mkt/packages/npm/package/its-ui (버전 목록·설치 명령)
+- 패키지: https://www.npmjs.com/package/@its-mkt/its-ui (공개 npm — 토큰 없이 설치)
 - React 전용 (React 18 이상)
 
 ## 설치
 
-**GitHub Packages**(its-mkt 계정)에 올린다 — npmjs.com 에는 올리지 않는다. 받을 때 GitHub 계정의 `read:packages` 토큰(classic)이 필요하다.
-
-```ini
-# 쓰는 프로젝트의 .npmrc (커밋해도 됨)
-@its-mkt:registry=https://npm.pkg.github.com
-# 내 PC 의 ~/.npmrc (토큰은 커밋하지 않는다)
-//npm.pkg.github.com/:_authToken=ghp_내토큰
-```
+공개 npm(npmjs.com)에 올린다 — 토큰·`.npmrc` 설정 없이 어느 PC 에서나 받는다.
 
 ```bash
 yarn add @its-mkt/its-ui --tilde   # 버전 범위를 ~ 로 (수정 버전만 자동)
