@@ -1,0 +1,124 @@
+// 디자인 토큰 — 광고 인사이트(ad-insight) src/styles/_variables.scss 에서 가져온 값을 바탕으로, 공용 패키지에 맞게 정리했다.
+// 라이트 기본 + data-theme='dark' + OS 다크 설정. 다크 값은 아래 믹스인 한 곳에만 적는다.
+// 특정 서비스에 묶인 토큰(매체 이름 색·광고 지표 표 열 너비 등)은 넣지 않는다 — 쓰는 쪽에서 범용 토큰에 별칭으로 잇는다 (CHANGELOG 참고)
+// 대비: 글자는 4.5:1, 조작부 테두리·초점 링은 3:1 이상 (라이트·다크 모두)
+
+:root {
+  /* ── 바탕·글자·선 ── */
+  --its-bg: #f4f6f9;
+  --its-side: #fff;
+  --its-card: #fff;
+  --its-ink: #1b2230;
+  --its-ink2: #394255;
+  --its-sub: #586174;
+  --its-line: #e4e8ee; // 구분선·표 줄 (장식)
+  --its-line2: #cfd5de; // 입력칸·드롭다운 테두리
+  --its-line3: #858d9c; // 체크박스·라디오·스위치처럼 테두리로 모양을 알아봐야 하는 조작부 (3:1)
+  --its-skel-hi: #f3f5f8; // 스켈레톤 위를 지나가는 밝은 띠
+
+  /* ── 강조 ── */
+  --its-acc: #2d5fd1; // 강조 바탕·테두리·초점 링
+  --its-acctx: #2d5fd1; // 강조색 글자 (선택된 탭·링크) — 다크에서는 바탕용 --its-acc 보다 밝다
+  --its-accbg: #e6edfb;
+  --its-accink: #2449a8; // 강조 옅은 바탕(--its-accbg) 위 글자
+  --its-on-acc: #fff; // 강조 바탕(--its-acc) 위 글자·아이콘
+
+  /* ── 상태 ── */
+  --its-ok: #13803a;
+  --its-okbg: #f2faf5;
+  --its-okink: #166534; // 성공 바탕(--its-okbg) 위 글자
+  --its-warn: #7a4a00;
+  --its-warnbg: #fbeccb;
+  --its-err: #c62a37; // 입력 검증 오류·삭제
+  --its-errbg: #f9eaeb;
+  --its-up: #c62a37; // 증가 ▲ (빨강)
+  --its-down: #1d68cd; // 감소 ▼ (파랑)
+
+  /* ── 차트 색 — 계열을 나눌 때만. 버튼·안내 색으로 쓰지 않는다 ── */
+  --its-chart-1: #0e8fae;
+  --its-chart-2: #2e9162;
+  --its-chart-3: #7b5cb8;
+  --its-chart-4: #d99b00;
+  --its-chart-5: #c9573f;
+  --its-chart-6: #b84e82;
+  --its-chart-7: #c98a1a;
+  --its-chart-8: #8f97a8; // 나머지·기타
+  --its-bar: #2d5fd1; // 기간 비교 — 이번 기간 (Legend)
+  --its-bar2: #b7c6ee; // 기간 비교 — 비교 기간
+
+  /* ── 크기 (테마와 상관없음) ── */
+  // 글자 크기 — 광고 인사이트에서 많이 쓰는 값 순서대로 (xs 105곳 · sm 68곳). 본문은 sm
+  --its-fs-2xs: 0.625rem; // 뱃지 안 아주 작은 글자
+  --its-fs-xs: 0.75rem; // 보조 설명·표 머리글·작은 버튼
+  --its-fs-sm: 0.875rem; // 본문 (body 기본)
+  --its-fs-md: 1rem; // 카드 제목·강조 문장
+  --its-fs-lg: 1.125rem;
+  --its-fs-xl: 1.25rem; // 구역 제목
+  --its-fs-2xl: 1.5rem; // 화면 제목·큰 숫자
+  // 아이콘 크기 (Icon size) — 글자 크기와 짝: xs 는 --its-fs-xs 글자 옆, md 는 본문 옆
+  --its-icon-xs: 0.75rem;
+  --its-icon-sm: 0.875rem;
+  --its-icon-md: 1rem;
+  --its-icon-lg: 1.25rem;
+  --its-badge-h: 1.5rem; // 뱃지 공통 높이 (.badge-sm 이 1.25rem 으로 바꾼다)
+  --its-th: 4rem; // 앱 헤더 높이 — 토스트가 바로 아래에 뜬다. 쓰는 쪽 헤더 높이에 맞춰 덮어쓴다
+  --its-side-w: 13.75rem; // 앱 사이드바 폭 (AppSidebar) — 광고 인사이트와 같다
+
+  /* ── 겹침 순서 (z-index) — 낮은 것부터. 화면 맨 위에 붙어 뜨는 것(Portal)일수록 높다 ── */
+  --its-z-header: 20; // 앱 헤더 (AppHeader) — 펼친 목록보다 아래
+  --its-z-raised: 30; // 같은 화면 안에서 살짝 띄우는 것 (펼친 목록 등)
+  --its-z-drawer: 45; // 휴대폰 사이드바 서랍 — 바탕(scrim)은 -1, 창보다 아래
+  --its-z-modal: 50; // 창(Modal·ConfirmDialog) 바탕 — 카드는 +1
+  --its-z-pop: 60; // 팝오버·메뉴 — 창 안에서 열어도 창 위에 보인다
+  --its-z-toast: 70;
+  --its-z-tip: 9000; // 툴팁은 무엇보다 위
+
+  color-scheme: light;
+}
+
+@mixin dark-tokens {
+  --its-bg: #12151b;
+  --its-side: #171b22;
+  --its-card: #1b2029;
+  --its-ink: #eef1f6;
+  --its-ink2: #cdd3de;
+  --its-sub: #9aa3b2;
+  --its-line: #283040;
+  --its-line2: #374156;
+  --its-line3: #6a7590;
+  --its-skel-hi: #343d50;
+  --its-acc: #4169d4; // 흰 글자 5:1 (#4a74dc 는 4.35:1 로 모자랐다)
+  --its-acctx: #7ea1ee; // 카드 위 6.4:1
+  --its-accbg: #1f2a44;
+  --its-accink: #a8c0f5;
+  --its-ok: #3ecf5f;
+  --its-okbg: #13241b;
+  --its-okink: #86efac;
+  --its-warn: #f0c060;
+  --its-warnbg: #3a2f14;
+  --its-err: #ff6369;
+  --its-errbg: #32272f;
+  --its-up: #ff6369;
+  --its-down: #5b8bf7;
+  --its-chart-1: #3cbcdc;
+  --its-chart-2: #3cc477;
+  --its-chart-3: #a98af0;
+  --its-chart-4: #f2c12e;
+  --its-chart-5: #ee7a5f;
+  --its-chart-6: #e07aaa;
+  --its-chart-7: #e0a53c;
+  --its-chart-8: #6a7585;
+  --its-bar: #7ea1ee;
+  --its-bar2: #2b3a5e;
+  color-scheme: dark;
+}
+
+:root[data-theme='dark'] {
+  @include dark-tokens;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include dark-tokens;
+  }
+}

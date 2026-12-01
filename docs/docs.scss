@@ -1,0 +1,431 @@
+@use '../src/styles/mixins';
+// 문서 사이트 전용 스타일 — 패키지(style.css)에는 들어가지 않는다.
+// 헤더·사이드바·서랍은 패키지의 AppShell(header-first)을 그대로 쓴다
+
+// 휴대폰 서랍에만 보이는 안내 문서 메뉴 — 넓은 화면에서는 헤더 GNB 에 있다
+.doc-drawer-only {
+  display: none;
+
+  @include mixins.mobile {
+    display: block;
+  }
+}
+
+// 이 페이지 목차 — AppShell 오른쪽 열(aside)에 들어간다 (붙어 따라오기·xl 이하 숨김은 셸이 맡는다)
+.doc-toc {
+  width: 13rem;
+  padding: 2rem 1.25rem 2rem 0;
+}
+
+.doc-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+.doc-summary {
+  margin: 0.75rem 0 1.5rem;
+  color: var(--its-sub);
+}
+
+.doc-lead {
+  margin: 0 0 1.5rem;
+  max-width: 48rem;
+  line-height: 1.7;
+  color: var(--its-ink2);
+}
+
+.doc-usage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--its-card);
+  font-size: 0.875rem;
+
+  b {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-size: 0.75rem;
+    color: var(--its-ink2);
+  }
+
+  li {
+    color: var(--its-ink2);
+  }
+}
+
+.doc-demo {
+  margin-bottom: 1rem;
+  background: var(--its-card);
+  border: 1px solid var(--its-line2); // 아래 코드 칸 바탕이 페이지 바탕과 비슷해 묶음 경계를 긋는다 (--its-line 은 바탕 위에서 거의 안 보임)
+}
+
+.doc-demo-title {
+  margin: 0;
+  padding: 0.875rem 1.25rem 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.doc-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1.25rem;
+
+  // 카드를 보여 주는 예시는 화면 바탕 위에 둔다
+  &.plain {
+    background: var(--its-bg);
+    margin: 0.75rem;
+    padding: 1rem;
+
+    > .its-card {
+      flex: 1;
+      margin: 0;
+    }
+  }
+}
+
+.doc-code {
+  position: relative;
+  border-top: 1px solid var(--its-line);
+
+  pre {
+    margin: 0;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    background: color-mix(in srgb, var(--its-bg) 60%, var(--its-card));
+  }
+
+  code {
+    display: block;
+    padding: 0;
+    background: none;
+    border: 0;
+    font-family: 'D2Coding', 'Consolas', ui-monospace, monospace;
+    font-size: 0.75rem;
+    line-height: 1.7;
+    white-space: pre;
+    word-break: normal;
+    color: var(--its-ink2);
+  }
+
+  .doc-copy {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    border: 1px solid var(--its-line2);
+  }
+}
+
+// 카드 안 코드 블록 (시작하기)
+.its-card .doc-code {
+  margin: 0 -1.25rem 0.75rem;
+}
+
+// 제목 바로 아래 코드 칸 — 제목~구분선 여백을 제목 위 여백(카드 안쪽 1.25rem)과 같게. h3 아래 여백과 겹쳐(collapse) 큰 쪽만 남는다
+.its-card h3 + .doc-code {
+  margin-top: 1.25rem;
+}
+
+// 컴포넌트 목록 페이지 — 이름 + 한 줄 설명 칸을 화면 폭에 맞춰 늘어놓는다
+.doc-component-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.5rem;
+}
+
+.doc-component-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--its-line);
+  color: var(--its-ink);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+
+  strong {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  span {
+    font-size: 0.75rem;
+    color: var(--its-sub);
+  }
+
+  &:hover {
+    border-color: var(--its-acc);
+    background: var(--its-accbg);
+  }
+}
+
+.doc-props-tbl {
+  min-width: 40rem;
+
+  td:first-child {
+    white-space: nowrap;
+  }
+
+  .doc-type {
+    color: var(--its-accink);
+  }
+}
+
+.doc-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.75rem 1rem;
+}
+
+.doc-swatch {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+
+  > span:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  small {
+    font-size: 0.75rem;
+  }
+}
+
+.doc-chip {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--its-line);
+}
+
+.doc-val {
+  color: var(--its-sub);
+  font-family: ui-monospace, monospace;
+}
+
+.doc-list li + li {
+  margin-top: 0.5rem;
+}
+
+.doc-list {
+  line-height: 1.6;
+}
+
+// 제목 아래 컴포넌트 이름 줄
+.doc-api {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.625rem;
+
+  code {
+    padding: 0.125rem 0.5rem;
+    background: var(--its-card);
+    border: 1px solid var(--its-line);
+    font-size: 0.75rem;
+    color: var(--its-ink2);
+  }
+}
+
+// Changelog (CHANGELOG.md 를 그대로 보여 준다)
+.its-card-doc-release {
+  // 컴포넌트 이름이 단어 중간에서 끊기지 않게 (기본 code 는 break-all)
+  li code {
+    word-break: normal;
+    white-space: nowrap;
+  }
+
+  .doc-release-note {
+    margin: 0 0 1rem;
+    color: var(--its-ink2);
+  }
+
+  ul {
+    line-height: 1.7;
+  }
+}
+
+.doc-release-sec + .doc-release-sec {
+  margin-top: 1.25rem;
+}
+
+// 섹션 이름 — 종류마다 상태 색 (Added 초록 · Changed 강조 · Fixed 회색 · Removed/BREAKING 빨강)
+.doc-release-tag {
+  display: inline-flex;
+  align-items: center;
+  height: var(--its-badge-h);
+  margin: 0 0 0.5rem;
+  padding: 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--its-line);
+  color: var(--its-ink2);
+
+  &.added {
+    background: color-mix(in srgb, var(--its-ok) 16%, transparent);
+    color: var(--its-ok);
+  }
+
+  &.changed {
+    background: var(--its-accbg);
+    color: var(--its-accink);
+  }
+
+  &.removed,
+  &.breaking {
+    background: color-mix(in srgb, var(--its-err) 12%, transparent);
+    color: var(--its-err);
+  }
+}
+
+// 옛 클래스 이름 대응표 — 길어서 접어 둔다
+.doc-class-map {
+  margin-top: 0.75rem;
+
+  summary {
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--its-accink);
+  }
+
+  table {
+    margin-top: 0.5rem;
+  }
+}
+
+// AppShell 예시 — 문서 안 작은 상자 안에 셸을 하나 더 그린다 (화면 높이·고정 위치 대신 상자 크기로)
+.doc-shell-demo {
+  flex: 1;
+  overflow: hidden;
+  border: 1px solid var(--its-line);
+  background: var(--its-bg);
+
+  .its-shell {
+    min-height: 20rem;
+  }
+
+  // 예시 헤더는 상자 안에서만 위에 있으면 된다 — 문서 헤더(같은 --its-z-header)보다 낮춰 스크롤할 때 그 위로 올라오지 않게
+  .its-app-header {
+    position: relative;
+    z-index: 1;
+  }
+
+  .its-app-sidebar {
+    position: relative;
+    top: 0;
+    height: auto;
+
+    // 휴대폰에서는 실제 서랍처럼 화면에 고정해 연다
+    @include mixins.mobile {
+      position: fixed;
+    }
+  }
+
+  .its-shell-main {
+    padding: 1.25rem;
+  }
+}
+
+// AppSidebar 단독 예시 — 셸이 없어 서랍을 열 수 없으니 휴대폰에서도 펼친 채로 보인다
+.doc-sidebar-demo {
+  flex: none;
+
+  .its-app-sidebar {
+    width: var(--its-side-w);
+
+    @include mixins.mobile {
+      position: relative;
+      z-index: auto;
+      width: 100%;
+      padding: 1rem 0.75rem;
+      transform: none;
+      visibility: visible;
+    }
+  }
+
+  .its-app-sidebar-close {
+    display: none;
+  }
+}
+
+// AnchorNav 예시 — 목차와 본문을 나란히
+.doc-anchor-demo {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 1.5rem;
+
+  p {
+    margin: 0 0 0.75rem;
+  }
+}
+
+// Icon 문서 — 공용 세트 목록 (누르면 이름 복사)
+.doc-icon-group {
+  flex-basis: 100%; // 예시 상자(flex) 안에서 한 줄을 다 쓴다
+}
+
+.doc-icon-group-title {
+  margin: 0.5rem 0 0.5rem;
+  font-size: var(--its-fs-xs);
+  font-weight: 600;
+  color: var(--its-sub);
+}
+
+.doc-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.doc-icon-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.875rem 0.5rem 0.625rem;
+  border: 1px solid var(--its-line);
+  background: var(--its-card);
+  color: var(--its-ink);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--its-line2);
+    background: var(--its-bg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--its-acc);
+    outline-offset: 1px;
+  }
+
+  .its-icon {
+    margin-bottom: 0.25rem;
+  }
+}
+
+.doc-icon-name {
+  font-size: var(--its-fs-xs);
+  font-weight: 600;
+}
+
+.doc-icon-lucide {
+  font-size: var(--its-fs-2xs);
+  color: var(--its-sub);
+}

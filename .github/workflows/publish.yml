@@ -1,0 +1,45 @@
+name: Publish @its-mkt/its-ui to GitHub Packages
+
+# v1.0.0 같은 버전 태그를 push 하면 빌드해서 GitHub Packages 에 올린다.
+# 태그 이름과 package.json version 이 다르면 올리지 않는다 (CHANGELOG·version 을 맞춘 뒤 태그를 단다)
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+          registry-url: https://npm.pkg.github.com
+          scope: '@its-mkt'
+      - name: Check tag matches package.json version
+        run: |
+          PKG="v$(node -p "require('./package.json').version")"
+          if [ "$PKG" != "${GITHUB_REF_NAME}" ]; then
+            echo "태그(${GITHUB_REF_NAME})와 package.json version(${PKG})이 다릅니다." >&2
+            exit 1
+          fi
+      - name: Check CHANGELOG has this version
+        run: |
+          VER="$(node -p "require('./package.json').version")"
+          grep -q "^## ${VER} — " CHANGELOG.md || { echo "CHANGELOG.md 에 '## ${VER} — 날짜' 가 없습니다." >&2; exit 1; }
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+      # prepublishOnly 가 typecheck · build 를 돌린다 (dist/ 를 만들어 올린다)
+      - name: Publish
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

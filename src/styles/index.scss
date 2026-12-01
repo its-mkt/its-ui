@@ -1,0 +1,8 @@
+// its-ui 전체 스타일 — 빌드하면 dist/style.css 가 된다
+// 토큰 → 전역 기본 → 광고 인사이트에서 가져온 컴포넌트 → its-ui 에서 새로 만든 컴포넌트 순서
+@use 'tokens';
+@use 'base';
+@use 'components';
+@use 'ui';
+@use 'pickers';
+@use 'shell';

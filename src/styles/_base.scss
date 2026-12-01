@@ -1,0 +1,151 @@
+// 전역 기본 스타일 — 글꼴·박스 크기·포커스·표 기본 모양. style.css 에 함께 들어간다
+// 태그에 거는 규칙은 모두 :where() 로 감싸 우선순위를 0 으로 둔다 — 쓰는 쪽 CSS 가 어느 순서로 불려도 이긴다
+// (그래도 전역이라 다른 디자인 시스템과 한 페이지에서 섞으면, 쓰는 쪽이 덮지 않은 body·표 모양은 바뀐다)
+
+:where(html) {
+  font-size: 100%; // 브라우저 글자 크기 설정을 따른다 (기본 16px)
+}
+
+:where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+
+:where(body) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  margin: 0;
+  background: var(--its-bg);
+  color: var(--its-ink);
+  font: 0.875rem/1.5 'Pretendard Variable', 'Pretendard', 'Malgun Gothic', system-ui, sans-serif;
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(button, input, select, textarea, pre, code) {
+  font-family: inherit;
+}
+
+:where(:focus-visible) {
+  outline: 2px solid var(--its-acc);
+  outline-offset: 2px;
+}
+
+.its-muted {
+  color: var(--its-sub);
+}
+
+:where(ul, ol) {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+:where(li + li) {
+  margin-top: 0.25rem;
+}
+
+:where(code) {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  background: var(--its-card);
+  border: 1px solid transparent;
+  border-radius: 0;
+  padding: 0 0.25rem;
+  word-break: break-all;
+}
+
+// Lucide 아이콘을 글자 사이에 둘 때 기준선에 맞춘다 (flex 안에서는 무시됨)
+:where(svg.lucide) {
+  vertical-align: -0.125em;
+  flex-shrink: 0;
+}
+
+// 화면에는 숨기고 스크린 리더에만 읽히는 글자
+.its-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ── 표 기본 ── */
+:where(table) {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(th, td) {
+  padding: 0.5rem 0.5rem;
+  border-bottom: 1px solid var(--its-line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+:where(th) {
+  color: var(--its-sub);
+  font-weight: 500;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+:where(thead th) {
+  background: var(--its-bg);
+  color: var(--its-ink2);
+  font-weight: 600;
+}
+
+:where(tr:last-child td, tr:last-child th) {
+  border-bottom: 0;
+}
+
+// 숫자 칸 (NumTd) — 오른쪽 정렬
+td.its-num,
+th.its-num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+// 가운데 정렬 칸
+td.its-center,
+th.its-center {
+  text-align: center;
+  white-space: nowrap;
+}
+
+// 표의 가운데 정렬 칸 안 상태 뱃지는 같은 폭으로 — 위아래 행의 뱃지 가장자리가 맞는다
+td.its-center .its-status {
+  min-width: 6.5rem;
+}
+
+// 합계 줄 (TotalRow)
+tr.its-total-row td {
+  background: var(--its-accbg);
+  color: var(--its-accink);
+  font-weight: 600;
+}
+
+// 보조 줄·흐린 칸
+.its-sub {
+  font-size: 0.75rem;
+  color: var(--its-sub);
+}
+
+// 아직 오지 않은 기간 칸
+th.its-future,
+td.its-future {
+  opacity: 0.3;
+}
+
+// 행 호버 강조 — table.its-table-hover 에만 (합계·펼친 줄 제외)
+table.its-table-hover tbody tr:not(.its-total-row):not(.open):hover td {
+  background: color-mix(in srgb, var(--its-ink) 2.5%, transparent);
+}
+
+// 넓은 표를 가로 스크롤로 감싸기 (Card tableWrap)
+.its-table-wrap {
+  overflow: auto;
+}

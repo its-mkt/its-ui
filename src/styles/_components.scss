@@ -1,0 +1,1056 @@
+@use 'mixins';
+// 컴포넌트 스타일 — 광고 인사이트(ad-insight)에서 가져온 규칙. DOM 구조·모양은 원본과 같게 두고,
+// 클래스 이름만 its- 접두사로 바꿨다 (옛 이름 대응표: docs/classMap.ts). 새로 만든 컴포넌트는 _ui.scss
+
+/* ── 버튼 (Button · ButtonLink) ── */
+.its-btn {
+  // 카드 위에서도 버튼 모양이 보이게 입력칸과 같은 테두리 (광고 인사이트 원본은 투명 테두리 — 회색 바탕 위 전용이었다)
+  border: 1px solid var(--its-line2);
+  background: var(--its-card);
+  color: var(--its-ink);
+  border-radius: 0;
+  padding: 0 0.75rem;
+  height: 2rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: none;
+
+  &:hover {
+    border-color: var(--its-acc);
+    background: var(--its-accbg);
+    color: var(--its-accink);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  // 강조 버튼 (Button variant="primary")
+  &.acc {
+    border-color: var(--its-acc);
+    background: var(--its-acc);
+    color: var(--its-on-acc);
+    font-weight: 600;
+
+    &:hover:not(:disabled) {
+      border-color: color-mix(in srgb, var(--its-acc) 88%, #000);
+      background: color-mix(in srgb, var(--its-acc) 88%, #000);
+      color: var(--its-on-acc);
+    }
+  }
+
+  &.its-btn-sm {
+    font-size: 0.875rem;
+  }
+
+  &.its-btn-xs {
+    height: 1.75rem;
+    padding: 0 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  // 아이콘 + 글자
+  &.its-btn-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+  }
+
+  &.ic {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+
+    svg {
+      width: 1rem;
+      height: 1rem;
+      flex: none;
+    }
+  }
+
+  @include mixins.touch-target;
+}
+
+// 새로 고침처럼 받는 동안 아이콘을 돌리는 버튼 (Button icon + className="is-spinning")
+.its-btn.is-spinning svg {
+  animation: its-btn-spin 0.9s linear infinite;
+}
+
+@keyframes its-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .its-btn.is-spinning svg {
+    animation: none;
+  }
+}
+
+// 밑줄 글자 버튼 (Button variant="link")
+.its-link-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--its-accink);
+  padding: 0;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  vertical-align: baseline;
+}
+
+/* ── 카드 (Card) ── */
+.its-card {
+  background: var(--its-card);
+  border: 1px solid transparent;
+  border-radius: 0;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  box-shadow: none;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+
+    // 제목 · 설명(.its-muted)은 왼쪽에 gap 간격으로 붙이고, 탭 같은 조작부만 오른쪽 끝으로 보낸다
+    > .its-segmented,
+    > .its-card-tools {
+      margin-left: auto;
+    }
+
+    .its-muted {
+      font-size: 0.75rem;
+      font-weight: 400;
+    }
+
+    &:not(:first-child) {
+      margin-top: 1.25rem;
+    }
+  }
+
+  p {
+    margin: 0.75rem 0 0;
+  }
+
+  &.its-table-wrap {
+    padding: 1.25rem;
+  }
+
+  &.warn {
+    border-color: transparent;
+    background: var(--its-warnbg);
+
+    h3 {
+      color: var(--its-warn);
+    }
+  }
+
+  .its-chip,
+  code {
+    background: var(--its-bg);
+  }
+
+  .its-chip.accent {
+    background: var(--its-accbg);
+  }
+}
+
+/* ── 구간 선택 (SegmentedControl) ── */
+span.its-segmented,
+.its-segmented {
+  display: inline-flex;
+  gap: 0.25rem;
+  background: var(--its-card);
+  border: 1px solid var(--its-line);
+  border-radius: 0;
+  padding: 0.25rem;
+  box-shadow: none;
+
+  // 모바일: 크기는 데스크톱 그대로(누르는 영역은 버튼의 touch-target 이 44px 로 넓힌다).
+  // 항목이 많아 넘치면 가로 스크롤 대신 줄을 바꾼다 — 스크롤 영역은 넓힌 누르는 영역을 잘라 버린다
+  // 표 칸 안(계정 관리 승인 단계 등)은 줄을 바꾸지 않는다 — 표가 가로로 스크롤되므로 칸을 조금 넘어도 된다
+  // 줄이 꺾일 때 줄 간격을 (44px − 버튼 24px) 로 벌려, 위아래 줄 버튼의 넓힌 누르는 영역이 겹치지 않게 한다 (한 줄이면 영향 없음)
+  @include mixins.mobile {
+    flex-wrap: wrap;
+    row-gap: 1.25rem;
+    max-width: 100%;
+
+    td & {
+      flex-wrap: nowrap;
+      max-width: none;
+    }
+  }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 0;
+    background: none;
+    color: var(--its-sub);
+    padding: 0 0.75rem;
+    height: 1.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover:not(.on):not(:disabled) {
+      color: var(--its-ink);
+      background: var(--its-bg);
+    }
+
+    // 준비 중 등으로 고를 수 없는 항목
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    &.on {
+      background: var(--its-acc);
+      color: var(--its-on-acc);
+      font-weight: 600;
+      border-color: color-mix(in srgb, var(--its-acc) 40%, transparent);
+      box-shadow: none;
+
+      .its-tab-count {
+        background: rgba(255, 255, 255, 0.25);
+        color: var(--its-on-acc);
+      }
+    }
+
+    @include mixins.touch-target($axis: y);
+  }
+}
+
+:root[data-theme='dark'] span.its-segmented,
+:root[data-theme='dark'] .its-segmented {
+  background: var(--its-side);
+}
+
+.its-segmented-mini {
+  padding: 0.25rem;
+  gap: 0.25rem;
+
+  button {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.625rem;
+    font-weight: 500;
+
+    .its-tab-count {
+      height: 1rem;
+      font-size: 0.625rem;
+      padding: 0 0.25rem;
+    }
+  }
+}
+
+/* ── 말줄임 툴팁 (Tooltip) ── */
+.its-tooltip {
+  position: fixed;
+  z-index: var(--its-z-tip);
+  max-width: 28rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  background: var(--its-ink);
+  color: var(--its-bg);
+  border-radius: 0.25rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+  white-space: normal;
+  word-break: break-all;
+  transform: translateY(calc(-100% - 0.5rem));
+  animation: its-tooltip-in 0.1s ease;
+}
+
+@keyframes its-tooltip-in {
+  from { opacity: 0; transform: translateY(calc(-100% - 0.25rem)); }
+  to   { opacity: 1; transform: translateY(calc(-100% - 0.5rem)); }
+}
+
+/* ── 드롭다운 (Dropdown) — .its-segmented 와 같은 각진 테두리·높이 ── */
+.its-dropdown {
+  position: relative;
+  display: inline-flex;
+
+  .its-dropdown-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    height: 2rem;
+    padding: 0 0.5rem 0 0.75rem;
+    border: 1px solid var(--its-line);
+    border-radius: 0;
+    background: var(--its-card);
+    color: var(--its-ink);
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+
+    &:hover {
+      border-color: var(--its-line2);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--its-acc);
+      outline-offset: 1px;
+    }
+
+    @include mixins.touch-target;
+  }
+
+  .its-dropdown-chev {
+    width: 0.75rem;
+    height: 0.75rem;
+    flex-shrink: 0;
+    color: var(--its-sub);
+    transition: transform 0.15s ease;
+  }
+
+  &.open {
+    .its-dropdown-trigger {
+      border-color: var(--its-acc);
+    }
+
+    .its-dropdown-chev {
+      transform: rotate(180deg);
+      color: var(--its-acctx);
+    }
+  }
+
+  .its-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    left: 0;
+    z-index: var(--its-z-raised);
+    min-width: 100%; // 트리거 폭 이상, 긴 텍스트는 자동 확장
+    max-height: min(20rem, 60vh); // 넘치면 세로 스크롤
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 0.25rem;
+    background: var(--its-card);
+    border: 1px solid var(--its-line2);
+    border-radius: 0;
+    outline: none;
+  }
+
+  .its-dropdown-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    height: 2rem;
+    padding: 0 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--its-ink2);
+    white-space: nowrap;
+    cursor: pointer;
+
+    &.active {
+      background: var(--its-bg);
+      color: var(--its-ink);
+    }
+
+    &.on {
+      color: var(--its-acctx);
+      font-weight: 600;
+    }
+
+    &.disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+  }
+
+  // 라벨 뒤 보조 표시 (하위 카테고리 개수 등)
+  .its-dropdown-opt-hint {
+    margin-left: 0.25rem;
+    color: var(--its-sub);
+    font-weight: 400;
+  }
+
+  .its-dropdown-check {
+    width: 0.75rem;
+    height: 0.75rem;
+    flex-shrink: 0;
+  }
+}
+
+:root[data-theme='dark'] .its-dropdown {
+  .its-dropdown-trigger,
+  .its-dropdown-menu {
+    background: var(--its-side);
+  }
+}
+
+// 선택할 항목이 없는 드롭다운
+.its-dropdown.disabled .its-dropdown-trigger {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── 표 머리글 설명·정렬 (Th · SortableTh) ── */
+th .its-th-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+th .its-th-tip-icon {
+  width: 0.75rem;
+  height: 0.75rem;
+  flex-shrink: 0;
+  color: var(--its-sub);
+}
+
+th.its-sortable,
+th.its-num.its-sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+
+  .its-th-sort-inner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem;
+  }
+
+  &.its-center .its-th-sort-inner {
+    justify-content: center;
+  }
+
+  .its-th-sort-icon {
+    width: 0.75rem !important;
+    height: 0.75rem !important;
+    display: inline-block !important;
+    vertical-align: middle;
+    flex-shrink: 0;
+    stroke-width: 2;
+    transition: opacity 0.15s ease, color 0.15s ease;
+
+    &.inactive {
+      opacity: 0.35;
+    }
+
+    &.active {
+      color: var(--its-acctx);
+      stroke-width: 2.5;
+    }
+  }
+
+  &:hover {
+    color: var(--its-ink);
+
+    .its-th-sort-icon.inactive {
+      opacity: 0.75;
+    }
+  }
+
+  &.sorted {
+    color: var(--its-acctx);
+    font-weight: 700;
+  }
+}
+
+/* ── 공용 툴팁 (TipHost) ── */
+.its-tip {
+  position: fixed;
+  pointer-events: none;
+  background: var(--its-ink);
+  color: var(--its-card);
+  border: 1px solid transparent;
+  border-radius: 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  box-shadow: none;
+  white-space: nowrap;
+  z-index: var(--its-z-tip);
+  opacity: 0;
+  transition: opacity 0.08s;
+
+  b {
+    display: block;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  span {
+    color: var(--its-line2);
+  }
+
+  // 표 머리글 설명: 제목 한 줄 + 줄바꿈되는 설명
+  &.desc {
+    white-space: normal;
+    word-break: keep-all; // 띄어쓰기에서만 줄을 바꾼다 (아이티켓·zbyhp 가 가운뎃점에서 끊기지 않게)
+    max-width: 18rem;
+
+    span {
+      display: block;
+      color: var(--its-card);
+      font-weight: 600;
+    }
+
+    b {
+      margin-top: 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--its-line2);
+      white-space: pre-line; // 설명 안의 줄바꿈(\n)을 살린다
+    }
+  }
+}
+
+/* ── 상태 뱃지 (StatusBadge) ── */
+.its-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--its-badge-h); // 다른 뱃지(.pill 등)와 같은 높이
+  padding: 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: 0;
+  border: 1px solid transparent;
+  line-height: 1;
+
+  &.ok {
+    background: color-mix(in srgb, var(--its-ok) 16%, transparent);
+    color: var(--its-ok);
+    border-color: color-mix(in srgb, var(--its-ok) 25%, transparent);
+  }
+
+  &.warn {
+    background: var(--its-warnbg);
+    color: var(--its-warn);
+    border-color: color-mix(in srgb, var(--its-warn) 25%, transparent);
+  }
+
+  &.error {
+    background: var(--its-errbg);
+    color: var(--its-err);
+    border-color: color-mix(in srgb, var(--its-err) 25%, transparent);
+  }
+
+  &.neutral {
+    background: var(--its-line);
+    color: var(--its-sub);
+    border-color: color-mix(in srgb, var(--its-sub) 25%, transparent);
+  }
+}
+
+// 작은 뱃지 — 뱃지 높이(--its-badge-h)를 쓰는 뱃지에 붙인다 (컴포넌트는 size="sm")
+.its-badge-sm {
+  --its-badge-h: 1.25rem;
+}
+
+/* ── 빈 상태 (EmptyState) ── */
+.its-empty {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: var(--its-ink2);
+  font-size: 0.875rem;
+  line-height: 1.5;
+
+  small {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--its-sub);
+  }
+
+  .its-empty-action {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+}
+
+/* ── 페이지 번호 (Pagination) ── */
+.its-pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  justify-content: center;
+
+  .its-pagination-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 0.5rem;
+    border: 1px solid var(--its-line2);
+    background: var(--its-bg);
+    color: var(--its-ink2);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+    &:hover:not(:disabled):not(.active) {
+      background: var(--its-accbg);
+      border-color: var(--its-acc);
+      color: var(--its-acctx);
+    }
+
+    &.active {
+      background: var(--its-acc);
+      border-color: var(--its-acc);
+      color: var(--its-on-acc);
+      font-weight: 700;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--its-acc);
+      outline-offset: 1px;
+    }
+
+    &.its-pagination-arrow {
+      color: var(--its-ink2);
+    }
+
+    @include mixins.touch-target($axis: y);
+  }
+
+  .its-pagination-ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    font-size: 0.875rem;
+    color: var(--its-sub);
+    user-select: none;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* ── 안내 박스 (Notice) ── */
+.its-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid;
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  &.ok {
+    background: var(--its-okbg);
+    color: var(--its-okink);
+    border-color: color-mix(in srgb, var(--its-ok) 35%, transparent);
+  }
+
+  &.warn {
+    background: var(--its-warnbg);
+    color: var(--its-warn);
+    border-color: color-mix(in srgb, var(--its-warn) 35%, transparent);
+  }
+
+  &.error {
+    background: var(--its-errbg);
+    color: var(--its-err);
+    border-color: color-mix(in srgb, var(--its-err) 35%, transparent);
+  }
+}
+
+/* ── 토스트 (Toast) — 결과를 헤더 바로 아래 가운데에 잠깐 띄운다 (--its-th: 헤더 높이) ── */
+.its-toast-host {
+  position: fixed;
+  top: calc(var(--its-th) + 0.75rem);
+  left: 50%;
+  z-index: var(--its-z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.its-toast {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 36rem;
+  padding: 0.625rem 0.5rem 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  pointer-events: auto;
+  animation: its-toast-in 0.2s ease-out;
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  &.ok {
+    background: var(--its-okbg);
+    color: var(--its-okink);
+    border-color: color-mix(in srgb, var(--its-ok) 35%, transparent);
+  }
+
+  &.warn {
+    background: var(--its-warnbg);
+    color: var(--its-warn);
+    border-color: color-mix(in srgb, var(--its-warn) 35%, transparent);
+  }
+
+  &.error {
+    background: var(--its-errbg);
+    color: var(--its-err);
+    border-color: color-mix(in srgb, var(--its-err) 40%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.its-toast-msg {
+  flex: 1;
+  line-height: 1.4;
+}
+
+.its-toast-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+}
+
+@keyframes its-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── 입력칸 (TextInput) ── */
+.its-input {
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: normal;
+  border: 1px solid var(--its-line2);
+  border-radius: 0;
+  background: var(--its-card);
+  color: var(--its-ink);
+
+  &:focus {
+    outline: none;
+    border-color: var(--its-acc);
+  }
+
+  &::placeholder {
+    color: var(--its-sub);
+  }
+}
+
+/* ── 건수 배지 (TabButton count) ── */
+.its-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--its-bg);
+  color: var(--its-sub);
+  padding: 0 0.5rem;
+  border-radius: 0;
+  line-height: 1;
+  transition: background-color 0.12s, color 0.12s;
+}
+
+/* ── 스켈레톤 (SkelBar 등) — 회색 면 위로 밝은 띠가 지나간다 ── */
+.its-skeleton {
+  display: block;
+  width: 100%;
+  height: 1rem;
+  @include mixins.skel-shimmer;
+}
+
+@keyframes its-skeleton-shimmer {
+  from {
+    background-position: -100vw 0;
+  }
+  to {
+    background-position: 100vw 0;
+  }
+}
+
+.its-skeleton-list {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  > .its-skeleton {
+    flex: none;
+  }
+}
+
+.its-skeleton-list-track {
+  flex: 1;
+  min-width: 0;
+}
+
+.its-skeleton-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.its-skeleton-table {
+  display: flex;
+  flex-direction: column;
+}
+
+.its-skeleton-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--its-line);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.its-skeleton-inline {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.its-skeleton-tr td {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+/* ── 할 일 메뉴 (ActionMenu) — 메뉴는 화면 기준으로 띄운다 ── */
+.its-action-menu {
+  display: inline-flex;
+
+  .its-action-menu-btn.on {
+    color: var(--its-acctx);
+    border-color: var(--its-acc);
+  }
+}
+
+.its-action-menu-pop {
+  z-index: var(--its-z-pop);
+  min-width: 6rem; // 글자 길이만큼만 — 짧은 메뉴(승인·삭제)는 좁게
+  padding: 0.25rem;
+  background: var(--its-card);
+  border: 1px solid var(--its-line2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.its-action-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--its-ink2);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+
+  svg {
+    flex: none;
+    color: var(--its-sub);
+  }
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    background: var(--its-bg);
+    color: var(--its-ink);
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  // 삭제 — 붉은색(--its-err)으로만 구분한다 (나누는 줄 없음). 한 번 누르면 채운 배경으로 바뀌어 한 번 더 누르게 한다
+  &.danger {
+    color: var(--its-err);
+
+    svg {
+      color: currentColor;
+    }
+
+    &:hover:not(:disabled) {
+      background: var(--its-errbg);
+      color: var(--its-err);
+    }
+  }
+
+  &.armed {
+    background: var(--its-errbg);
+    font-weight: 700;
+  }
+}
+
+/* ── 밑줄 탭 바 (TabBar · TabButton) ── */
+.its-tabs {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0 0 1rem;
+  border-bottom: 1px solid var(--its-line);
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--its-sub);
+    cursor: pointer;
+    transition: color 0.12s, border-color 0.12s;
+    white-space: nowrap;
+
+    &:hover:not(.on):not(:disabled) {
+      color: var(--its-ink);
+      border-bottom-color: var(--its-line2);
+    }
+
+    // 결과가 없어 누를 수 없는 탭 — 옅게 보이고, 손 모양 커서·호버 효과를 끈다
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    &.on {
+      color: var(--its-acctx);
+      font-weight: 600;
+      border-bottom-color: var(--its-acc);
+
+      .its-tab-count {
+        background: var(--its-accbg);
+        color: var(--its-accink);
+      }
+    }
+  }
+}
+
+/* ── 이름표 (Chip) ── */
+.its-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--its-line);
+  border-radius: 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  background: var(--its-card);
+  min-width: 0;
+
+  &::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--its-acc);
+    flex: none;
+  }
+
+  &.accent {
+    background: var(--its-accbg);
+    border-color: color-mix(in srgb, var(--its-acc) 25%, transparent);
+    color: var(--its-accink);
+    font-weight: 600;
+  }
+}
+
+/* ── 빈 표 안내 (EmptyRow) — 넓은 표에서도 문구가 보이는 폭 안에 남게 ── */
+.its-card:has(td > .its-empty) {
+  container-type: inline-size;
+}
+
+td > .its-empty {
+  position: sticky;
+  left: 0;
+  max-width: calc(100cqi - 1rem); // 칸 좌우 여백(0.5rem×2)만큼 뺀다
+  box-sizing: border-box;
+}
+
+

@@ -1,0 +1,474 @@
+@use 'mixins';
+// 범용 조작부 — 광고 인사이트(ad-insight)에서 가져온 MoreButton · Legend · MonthPicker · DatePicker 규칙.
+// 모양은 원본 그대로, 클래스 이름만 its- 규칙으로 바꿨다 (옛 이름 ↔ 새 이름은 docs/classMap.ts)
+
+// 월 선택 화살표·달력 버튼 공통 — 옅은 바탕 + 테두리, 마우스를 올리면 강조색 (포커스 테두리는 _base 의 :focus-visible)
+@mixin picker-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--its-line2);
+  background: var(--its-bg);
+  color: var(--its-ink2);
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background: var(--its-accbg);
+    border-color: var(--its-acc);
+    color: var(--its-acctx);
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline-offset: 1px; // 붙어 있는 옆 버튼에 가리지 않게 _base 보다 조금 바깥
+  }
+}
+
+/* ── 범례 (Legend · LegendItem · CompareLegend) — 광고 인사이트 _charts.scss ── */
+.its-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  font-size: 0.75rem;
+  color: var(--its-sub);
+  margin-top: auto;
+  padding-top: 0.75rem;
+  flex-wrap: wrap;
+
+  i {
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 0;
+    margin-right: 0.25rem;
+    vertical-align: -0.0625rem;
+
+    &.cur  { background: var(--its-bar); }
+    &.prev { background: var(--its-bar2); }
+  }
+}
+
+.its-legend-note {
+  color: var(--its-sub);
+  font-size: 0.75rem;
+  margin-left: auto;
+}
+
+/* ── 더보기 (MoreButton · ShowMoreButton) — 광고 인사이트 _views.scss ── */
+// 표 아래 더보기 버튼 줄 — 가운데 정렬
+.its-more-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem 0 0.25rem;
+}
+
+// 공용 더보기 버튼 (MoreButton) — 탭 바 '더보기'와 같은 크기·색·화살표
+.its-more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: none;
+  border: none;
+  color: var(--its-sub);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.12s;
+
+  &:hover {
+    color: var(--its-ink);
+  }
+
+  svg {
+    width: 0.75rem;
+    height: 0.75rem;
+    flex-shrink: 0;
+    transition: transform 0.12s;
+
+    &.open {
+      transform: rotate(180deg);
+    }
+  }
+
+  @include mixins.touch-target;
+}
+
+/* ── 기준월 선택 (common/MonthPicker): [‹] [연도 ⌄ │ 월 ⌄] [›] [달력] ── */
+// 대시보드 전체 숫자를 바꾸는 조작부. 연·월 선택칸은 강조색 테두리로 가장 눈에 띄게,
+// 화살표는 4px 떨어진 보조 버튼, 뒤에 이어 붙는 조작(일·기간 달력)은 기능이 달라 8px 떨어뜨린다.
+.its-month-picker {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0.25rem;
+  height: 2rem;
+
+  .its-month-picker-step {
+    @include picker-btn;
+    width: 2rem;
+    padding: 0;
+
+    // 세로만 넓힌다 — 가로로 넓히면 4px 옆 연·월 선택칸을 덮는다
+    @include mixins.touch-target($axis: y);
+
+    svg {
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+
+  // 일·기간 선택 달력 — 기능이 달라 8px 떨어뜨려 이어 붙인다
+  .its-date-picker {
+    margin-left: 0.25rem; // gap 4px + 4px = 8px
+  }
+
+  // 연·월 선택칸: 바(카드색)와 다른 바탕 + 강조색 테두리 (다크에서 --its-line2 는 바탕 대비 1.6:1 로 묻힘)
+  .its-month-picker-box {
+    display: inline-flex;
+    align-items: stretch;
+    border: 1px solid var(--its-acc);
+    background: var(--its-bg);
+
+    > .its-dropdown + .its-dropdown {
+      border-left: 1px solid var(--its-line2);
+    }
+  }
+
+  // 크기·여백은 다크 테마 선택자에 묶지 않는다 — 우선순위가 올라가 휴대폰 여백 축소(_views.scss period-nav-bar)를 이겨 버린다
+  .its-dropdown .its-dropdown-trigger {
+    height: 100%;
+    padding: 0 0.5rem 0 0.75rem;
+    border: 0;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  // 다크 테마의 .its-dropdown-trigger 배경(--its-side)보다 우선해 선택칸 바탕을 그대로 보이게 한다
+  .its-dropdown .its-dropdown-trigger,
+  :root[data-theme='dark'] & .its-dropdown .its-dropdown-trigger {
+    background: transparent;
+
+    &:hover:not(:disabled) {
+      background: var(--its-accbg);
+    }
+  }
+
+  .its-dropdown.open .its-dropdown-trigger,
+  :root[data-theme='dark'] & .its-dropdown.open .its-dropdown-trigger {
+    background: var(--its-accbg);
+    color: var(--its-acctx);
+  }
+
+  .its-month-picker-year .its-dropdown-trigger {
+    min-width: 5.75rem;
+  }
+
+  // 목록이 버튼 폭을 그대로 쓰므로, 가장 긴 항목(10월 + ✓)이 들어갈 만큼은 둔다
+  .its-month-picker-month .its-dropdown-trigger {
+    min-width: 4.5rem;
+  }
+
+  .its-dropdown-opt {
+    font-size: 0.875rem;
+  }
+
+  .its-month-picker-month .its-dropdown-menu {
+    max-height: none;
+  }
+}
+
+
+/* ── 일·기간 선택 (DatePicker): [📅 일·기간] + 패널(왼쪽 빠른 기간 목록 · 오른쪽 달력) ── */
+// 월 선택(.its-month-picker)과 같은 높이·각진 모서리·강조색 테두리 규칙. 고른 범위가 있으면 강조색으로 채워 월 단위가 아님을 드러낸다.
+.its-date-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  height: 2rem;
+
+  .its-date-picker-trigger {
+    @include picker-btn;
+    @include mixins.touch-target;
+    gap: 0.5rem;
+    min-width: 2rem; // 아이콘만 있을 때는 정사각형
+    padding: 0 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+
+    svg {
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+    }
+  }
+
+  &.open .its-date-picker-trigger,
+  &.on .its-date-picker-trigger {
+    border-color: var(--its-acc);
+    background: var(--its-accbg);
+    color: var(--its-acctx);
+  }
+
+  .its-date-picker-panel {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    left: 0;
+    z-index: var(--its-z-pop); // 달력 팝업
+    display: flex;
+    background: var(--its-card);
+    border: 1px solid var(--its-line2);
+    border-radius: 0;
+    color: var(--its-ink);
+
+    // 휴대폰 폭: 빠른 기간 목록을 달력 위 가로 줄로
+    @include mixins.mobile {
+      flex-direction: column;
+    }
+  }
+
+  // 왼쪽 빠른 기간 목록
+  .its-date-picker-presets {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    width: 7.5rem;
+    padding: 0.75rem 0.5rem;
+    border-right: 1px solid var(--its-line);
+
+    @include mixins.mobile {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      width: auto;
+      border-right: 0;
+      border-bottom: 1px solid var(--its-line);
+    }
+  }
+
+  .its-date-picker-preset {
+    height: 2rem;
+    padding: 0 0.5rem;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--its-ink2);
+    font: inherit;
+    font-size: 0.875rem;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+
+    &:hover:not(:disabled) {
+      background: var(--its-bg);
+    }
+
+    &.on {
+      background: var(--its-accbg);
+      color: var(--its-acctx);
+      font-weight: 600;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+
+    // 휴대폰 폭: 테두리 있는 칩
+    @include mixins.mobile {
+      height: 1.75rem;
+      border-color: var(--its-line2);
+      font-size: 0.75rem;
+
+      &.on {
+        border-color: var(--its-acc);
+      }
+    }
+  }
+
+  // 오른쪽 달력
+  .its-date-picker-calendar {
+    width: 17.5rem;
+    padding: 0.75rem;
+  }
+
+  // 화면 오른쪽 밖으로 나가면 버튼 오른쪽 끝에 맞춘다 (DatePicker 가 재서 붙인다)
+  .its-date-picker-panel.end {
+    left: auto;
+    right: 0;
+  }
+
+  .its-date-picker-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+
+  .its-date-picker-title {
+    display: inline-flex;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+
+    // 제목처럼 보이는 연·월 — 테두리 없이, 누르면 목록이 열린다
+    .its-dropdown-trigger {
+      height: 1.75rem;
+      padding: 0 0.25rem 0 0.5rem;
+      gap: 0.25rem;
+      border-color: transparent;
+      background: transparent;
+      font-size: 0.9375rem;
+      font-weight: 700;
+
+      &:hover {
+        border-color: transparent;
+        background: var(--its-bg);
+      }
+    }
+  }
+
+  .its-date-picker-nav,
+  .its-date-picker-confirm {
+    @include picker-btn;
+  }
+
+  .its-date-picker-nav {
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+
+    svg {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
+  }
+
+  .its-date-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    row-gap: 0.25rem;
+  }
+
+  .its-date-picker-weekday {
+    height: 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--its-sub);
+  }
+
+  .its-date-picker-day {
+    position: relative;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--its-ink);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:hover:not(:disabled):not(.in) {
+      background: var(--its-bg);
+      border-color: var(--its-line2);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--its-acc);
+      outline-offset: -2px;
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    // 요일 색은 증감 색 규칙과 같은 붉은·푸른 계열 토큰
+    &.sun {
+      color: var(--its-up);
+    }
+
+    &.sat {
+      color: var(--its-down);
+    }
+
+    // 오늘 — 밑줄 표시 (선택과 겹쳐도 보이게 글자 아래 막대)
+    &.today::after {
+      content: '';
+      position: absolute;
+      left: 30%;
+      right: 30%;
+      bottom: 0.25rem;
+      height: 2px;
+      background: currentColor;
+    }
+
+    // 범위 안 — 옅은 강조 띠
+    &.in {
+      background: var(--its-accbg);
+      color: var(--its-accink);
+    }
+
+    // 시작·끝 — 강조색 채움
+    &.start,
+    &.end {
+      background: var(--its-acc);
+      border-color: var(--its-acc);
+      color: var(--its-on-acc);
+      font-weight: 700;
+    }
+  }
+
+  // 안내 글자 + [적용] 한 줄
+  .its-date-picker-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .its-date-picker-summary {
+    min-width: 0;
+    font-size: 0.75rem;
+    color: var(--its-sub);
+  }
+
+  .its-date-picker-confirm {
+    flex-shrink: 0;
+    height: 1.75rem;
+    padding: 0 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  // 확인 — 강조색 채움 (적용하는 단 하나의 버튼)
+  .its-date-picker-confirm {
+    border-color: var(--its-acc);
+    background: var(--its-acc);
+    color: var(--its-on-acc);
+
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--its-acc) 85%, #000);
+      border-color: color-mix(in srgb, var(--its-acc) 85%, #000);
+      color: var(--its-on-acc);
+    }
+  }
+}

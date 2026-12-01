@@ -1,0 +1,64 @@
+{
+  "name": "@its-mkt/its-ui",
+  "version": "1.0.0",
+  "description": "아이티스 사내 React 컴포넌트 라이브러리 — 광고 인사이트 디자인 규칙 기반",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/its-mkt/its-ui.git"
+  },
+  "homepage": "https://its.itket.com/its-ui/",
+  "license": "UNLICENSED",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "type": "module",
+  "packageManager": "yarn@1.22.22",
+  "sideEffects": [
+    "**/*.css",
+    "**/*.scss"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./scss/*": "./src/styles/*"
+  },
+  "files": [
+    "dist",
+    "src/styles"
+  ],
+  "scripts": {
+    "dev": "vite --config vite.docs.config.ts",
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "build:docs": "vite build --config vite.docs.config.ts",
+    "preview:docs": "vite preview --config vite.docs.config.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit --noUnusedLocals",
+    "icon-map": "node build/iconMap.mjs",
+    "prepublishOnly": "yarn typecheck && yarn build"
+  },
+  "peerDependencies": {
+    "lucide-react": ">=0.400.0",
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "dependencies": {
+    "radix-ui": "^1.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "lucide-react": "^1.84.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sass": "^1.108.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  }
+}
