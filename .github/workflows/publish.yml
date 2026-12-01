@@ -1,14 +1,15 @@
-name: Publish @its-mkt/its-ui to GitHub Packages
+name: Publish @its-mkt/its-ui to npm
 
-# v1.0.0 같은 버전 태그를 push 하면 빌드해서 GitHub Packages 에 올린다.
-# 태그 이름과 package.json version 이 다르면 올리지 않는다 (CHANGELOG·version 을 맞춘 뒤 태그를 단다)
+# v1.0.1 같은 버전 태그를 push 하면 빌드해서 공개 npm(npmjs.com)에 올린다 — 받는 쪽은 토큰 없이 설치한다.
+# 태그 이름과 package.json version 이 다르거나 CHANGELOG 에 그 버전이 없으면 올리지 않는다.
+# 필요한 Secret: NPM_TOKEN (npmjs.com 배포 토큰 — 저장소 Settings → Secrets and variables → Actions)
 on:
   push:
     tags: ['v*.*.*']
 
 permissions:
   contents: read
-  packages: write
+  id-token: write # npm provenance — 이 저장소의 이 워크플로가 만든 패키지임을 npm 페이지에 표시한다
 
 concurrency:
   group: publish
@@ -23,8 +24,7 @@ jobs:
         with:
           node-version: 22
           cache: yarn
-          registry-url: https://npm.pkg.github.com
-          scope: '@its-mkt'
+          registry-url: https://registry.npmjs.org
       - name: Check tag matches package.json version
         run: |
           PKG="v$(node -p "require('./package.json').version")"
@@ -40,6 +40,6 @@ jobs:
         run: yarn install --frozen-lockfile
       # prepublishOnly 가 typecheck · build 를 돌린다 (dist/ 를 만들어 올린다)
       - name: Publish
-        run: npm publish
+        run: npm publish --provenance --access public
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

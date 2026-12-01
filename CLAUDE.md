@@ -36,9 +36,9 @@
   - 하위호환을 깨면 CHANGELOG `BREAKING` 에 **마이그레이션 방법**을 적는다 (major 를 안 올리므로 쓰는 쪽은 minor 를 올릴 때 BREAKING 을 확인해야 한다)
 - 패키지(src/)를 바꿀 때마다 `CHANGELOG.md` 맨 위 `## Unreleased` 에 한 줄씩 적고, 릴리즈할 때 `## 1.1.0 — 날짜` 처럼 바꾸고 `package.json` version 도 맞춘다.
   문서 사이트 Changelog 페이지가 이 파일을 그대로 읽으므로 형식(`## 버전 — 날짜` · `### Added/Changed/Fixed/Removed/BREAKING` · `- 한 줄`)을 지킨다. 문서 사이트만 바꾼 건 적지 않는다
-- 패키지 이름은 `@its-mkt/its-ui`, 사내 **GitHub Packages** 에 올린다 (공개 npm 아님, 사용자 결정 2026-12-01 — 여러 직원이 오래 쓰므로 유지보수 기준)
-- 릴리즈 = CHANGELOG `## 버전 — 날짜` · package.json version 을 맞춰 main 에 반영 → `v{version}` 태그 push → `.github/workflows/publish.yml` 이 태그·version·CHANGELOG 를 확인하고 빌드해 올린다 (한 번 올린 버전은 바꿀 수 없다 — 고치려면 다음 patch)
-- 쓰는 쪽: `.npmrc` 에 `@its-mkt:registry=https://npm.pkg.github.com` + 내 PC `~/.npmrc` 에 `read:packages` 토큰, `yarn add @its-mkt/its-ui --tilde`. 1.n.n 정책상 minor 에 BREAKING 이 들어갈 수 있어 범위는 `~` 로 안내한다
+- 패키지 이름은 `@its-mkt/its-ui`, **공개 npm(npmjs.com)** 에 올린다 (사용자 결정 2026-12-01 — 다른 PC 에서 토큰 없이 설치만으로 쓰게. 1.0.0 은 GitHub Packages 에만 있고 1.0.1 부터 npm)
+- 릴리즈 = CHANGELOG `## 버전 — 날짜` · package.json version 을 맞춰 main 에 반영 → `v{version}` 태그 push → `.github/workflows/publish.yml` 이 태그·version·CHANGELOG 를 확인하고 빌드해 npm 에 올린다 (Secret `NPM_TOKEN` 필요, provenance 표시) (한 번 올린 버전은 바꿀 수 없다 — 고치려면 다음 patch)
+- 쓰는 쪽: `yarn add @its-mkt/its-ui --tilde` 한 줄 (토큰·.npmrc 없음). 공개 npm 은 72시간이 지나면 올린 버전을 지울 수 없으니 비밀값이 섞이지 않게 확인하고 올린다. 1.n.n 정책상 minor 에 BREAKING 이 들어갈 수 있어 범위는 `~` 로 안내한다
 - 문서 사이트는 main 에 push 되면 GitHub Actions(`.github/workflows/docs.yml`)가 Pages 로 올린다
 - 개발 서버 포트 5000 (사용자 지정 2026-12-01, 전역 포트 규칙 표)
 

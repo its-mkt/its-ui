@@ -4,17 +4,10 @@ import { CodeBlock, type DocEntry } from './lib';
 import { Changelog } from './changelog';
 import { CLASS_MAP } from './classMap';
 
-const NPMRC = `
-# 쓰는 프로젝트 맨 위 .npmrc — @its-mkt 패키지는 GitHub Packages 에서 받는다 (이 파일은 커밋해도 된다)
-@its-mkt:registry=https://npm.pkg.github.com
-
-# 내 PC 의 ~/.npmrc (사용자 폴더) — 토큰은 프로젝트에 커밋하지 않는다
-//npm.pkg.github.com/:_authToken=ghp_내토큰
-`;
-
 const INSTALL = `
-# 1) 설치 — --tilde: 버전 범위를 ~ 로 적는다 (수정 버전만 자동, 아래 「버전 올리기」 참고)
+# 1) 설치 — 토큰·설정 없이 바로 받는다. --tilde: 버전 범위를 ~ 로 (수정 버전만 자동, 아래 「버전 올리기」 참고)
 yarn add @its-mkt/its-ui --tilde
+# npm 이면: npm install @its-mkt/its-ui --save-prefix=~
 
 # 2) 함께 필요한 패키지 (쓰는 프로젝트에 없으면)
 yarn add react react-dom lucide-react
@@ -81,27 +74,12 @@ const GettingStarted: React.FC = () => (
       쓸 수 있게 묶은 라이브러리입니다. 광고 인사이트에 없던 범용 UI 는 <b>Radix UI</b> 의 동작(키보드 조작·접근성) 위에 같은 디자인을
       입혀 더했습니다.
     </p>
-    <Card name="doc-step" title="0. 처음 한 번 — 받을 수 있게 설정">
-      <p>
-        its-ui 는 npmjs.com 이 아니라 <b>GitHub Packages</b>(its-mkt 계정)에 올립니다. 받으려면 GitHub 계정이 있어야 하고, PC 마다 한 번
-        읽기 토큰을 설정합니다.
-      </p>
-      <ol>
-        <li>
-          GitHub → Settings → Developer settings → Personal access tokens → <b>Tokens (classic)</b> 에서 <code>read:packages</code>{' '}
-          권한만 준 토큰을 만듭니다.
-        </li>
-        <li>아래처럼 쓰는 프로젝트의 <code>.npmrc</code> 와 내 PC 의 <code>~/.npmrc</code> 에 적습니다.</li>
-      </ol>
-      <CodeBlock code={NPMRC} />
-      <Muted as="p">
-        배포 서버·GitHub Actions 처럼 다른 곳에서 설치할 때도 같은 토큰을 환경 변수로 넣습니다 (its-mkt 계정 저장소의 Actions 는 기본
-        <code>GITHUB_TOKEN</code> 에 패키지 읽기 권한을 주면 됩니다). 올라간 버전 목록은{' '}
-        <ExtLink href="https://github.com/users/its-mkt/packages/npm/package/its-ui">패키지 페이지</ExtLink> 에서 봅니다.
-      </Muted>
-    </Card>
     <Card name="doc-step" title="1. 설치">
       <CodeBlock code={INSTALL} />
+      <Muted as="p">
+        공개 npm(npmjs.com)에 올려 두어 토큰이나 .npmrc 설정 없이 어느 PC 에서나 받습니다. 버전 목록은{' '}
+        <ExtLink href="https://www.npmjs.com/package/@its-mkt/its-ui">npm 패키지 페이지</ExtLink> 에서 봅니다.
+      </Muted>
     </Card>
     <Card name="doc-step" title="2. 스타일·글꼴·공용 자리">
       <CodeBlock code={SETUP} />

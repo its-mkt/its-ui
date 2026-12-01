@@ -1,6 +1,6 @@
 {
   "name": "@its-mkt/its-ui",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "아이티스 사내 React 컴포넌트 라이브러리 — 광고 인사이트 디자인 규칙 기반",
   "repository": {
     "type": "git",
@@ -9,7 +9,8 @@
   "homepage": "https://its.itket.com/its-ui/",
   "license": "UNLICENSED",
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   },
   "type": "module",
   "packageManager": "yarn@1.22.22",
