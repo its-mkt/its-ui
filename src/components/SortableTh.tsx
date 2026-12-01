@@ -16,7 +16,10 @@ export interface SortableThProps<K extends string>
   children: React.ReactNode;
 }
 
-/** 눌러서 정렬하는 표 머리칸. 정렬 중이면 sorted 클래스와 aria-sort 를 붙인다 */
+/**
+ * 눌러서 정렬하는 표 머리칸. 정렬 중이면 sorted 클래스와 aria-sort 를 붙인다.
+ * 칸 안에 버튼(.its-th-sort-btn)을 둬 Tab 으로 가서 Enter·Space 로도 정렬한다 (칸 어디를 눌러도 그대로 정렬)
+ */
 export function SortableTh<K extends string>({
   sortKey,
   activeKey,
@@ -45,10 +48,13 @@ export function SortableTh<K extends string>({
       aria-sort={active ? (order === 'desc' ? 'descending' : 'ascending') : 'none'}
       onClick={() => onSort(sortKey)}
     >
-      <span className="its-th-sort-inner">
-        <ThLabel tip={tipProps['data-tip']}>{children}</ThLabel>
-        <SortIcon active={active} order={order} />
-      </span>
+      {/* 버튼 누름은 칸(th)의 onClick 으로 올라가 한 번만 정렬한다 */}
+      <button type="button" className="its-th-sort-btn">
+        <span className="its-th-sort-inner">
+          <ThLabel tip={tipProps['data-tip']}>{children}</ThLabel>
+          <SortIcon active={active} order={order} />
+        </span>
+      </button>
     </th>
   );
 }

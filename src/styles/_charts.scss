@@ -1,0 +1,561 @@
+@use 'mixins';
+// 차트 — 광고 인사이트 _charts.scss(MultiChart · RowBarsChart) · _components.scss(KpiCard) 에서 가져온 규칙.
+// 모양은 원본 그대로, 클래스 이름만 its- 규칙으로 바꿨다 (옛 이름 ↔ 새 이름은 docs/classMap.ts)
+
+/* ── 추이 차트 (MultiChart) ── */
+.its-chart {
+  position: relative;
+
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+
+    // 축 글자 — 값·평균 글자처럼 fill 을 직접 준 글자(계열 색)는 덮지 않는다
+    text {
+      font-size: 0.75rem;
+
+      &:not([fill]) {
+        fill: var(--its-sub);
+      }
+    }
+
+    .its-chart-grid {
+      stroke: var(--its-line);
+    }
+  }
+}
+
+// 제목 줄 도구 사이 세로 구분선 (보기 전환 │ 차트 종류)
+.its-card-tool-separator {
+  display: inline-block;
+  width: 1px;
+  align-self: stretch;
+  background: var(--its-line);
+  margin: 0 0.25rem;
+}
+
+// 범례 칸에 마우스를 올리면 그 계열만 진하게 (MultiChart)
+.its-legend-item {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 0.15s, color 0.15s;
+  user-select: none;
+
+  &:hover {
+    opacity: 1;
+    color: var(--its-ink);
+  }
+}
+
+.its-chart-cursor {
+  stroke: var(--its-ink2);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+  pointer-events: none;
+}
+
+.its-chart-line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 0.15s, stroke-width 0.15s;
+}
+
+.its-chart-area {
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.its-chart-dot {
+  transition: r 0.15s, stroke-width 0.15s;
+  cursor: pointer;
+
+  &.on {
+    r: 5.5;
+    stroke-width: 3;
+  }
+}
+
+// 평균 점선 — 계열 색, 평소엔 흐리게, 범례에 마우스를 올린 계열은 진하게
+.its-chart-average {
+  pointer-events: none;
+  opacity: 0.6;
+  transition: opacity 0.15s;
+
+  line {
+    stroke-width: 1.25;
+    stroke-dasharray: 5 4;
+  }
+
+  text {
+    font-size: 0.625rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+  }
+
+  &.on {
+    opacity: 1;
+
+    line {
+      stroke-width: 1.75;
+    }
+  }
+}
+
+.its-chart-bar {
+  transition: opacity 0.15s;
+}
+
+.its-chart-slice {
+  fill: transparent;
+  cursor: pointer;
+
+  &:hover {
+    fill: color-mix(in srgb, var(--its-acc) 6%, transparent);
+  }
+}
+
+.its-chart-value {
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-anchor: middle;
+  pointer-events: none;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke fill;
+  stroke: var(--its-card);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 0.15s;
+}
+
+// 차트 툴팁 — TipHost(.its-tip) 자리에 그린다. 바탕이 본문과 반대(--its-ink)라 글자는 --its-card 기준
+.its-chart-tip {
+  min-width: 11rem;
+  --its-chart-tip-text: var(--its-card);
+  --its-chart-tip-text-sub: color-mix(in srgb, var(--its-card) 78%, var(--its-ink));
+}
+
+.its-chart-tip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--its-card) 30%, var(--its-ink));
+
+  // .its-tip 의 span·b 규칙(값 한 줄)을 덮는다
+  span {
+    color: var(--its-line2);
+  }
+
+  b {
+    display: inline;
+    font-size: 0.875rem;
+    color: var(--its-chart-tip-text);
+    font-weight: 700;
+  }
+}
+
+.its-chart-tip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.its-chart-tip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--its-chart-tip-text);
+
+    i {
+      width: 0.5rem;
+      height: 0.5rem;
+      display: inline-block;
+      flex: none;
+    }
+  }
+
+  b {
+    display: inline;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--its-chart-tip-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  small {
+    color: var(--its-chart-tip-text-sub);
+    font-weight: 400;
+    margin-left: 0.25rem;
+  }
+}
+
+// 원형(도넛) — 마우스를 올린 조각·범례 글자가 커진다
+.its-chart-pie-segment {
+  transition: stroke-width 0.18s ease;
+  cursor: pointer;
+}
+
+.its-chart-pie-label,
+.its-chart-pie-value {
+  transition: font-size 0.18s ease;
+}
+
+.its-chart-pie-legend-name,
+.its-chart-pie-legend-percent {
+  transition: font-size 0.18s ease, font-weight 0.18s ease;
+}
+
+/* ── 줄 막대 (RowBarsChart) ── */
+.its-row-bars-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  .its-legend {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .its-row-bars-chart-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .its-row-bars-chart-row {
+    display: grid;
+    grid-template-columns: minmax(6rem, 10rem) minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+
+    @include mixins.mobile {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.375rem;
+    }
+  }
+
+  .its-row-bars-chart-name {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--its-ink);
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      min-width: 0;
+    }
+
+    small {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--its-sub);
+    }
+  }
+
+  // share — 한 줄짜리 누적 막대, 칸이 넓으면 안에 비중 글자
+  .its-row-bars-chart-track {
+    display: flex;
+    height: 1.5rem;
+    overflow: hidden;
+    background: var(--its-line);
+  }
+
+  .its-row-bars-chart-segment {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2px;
+    height: 100%;
+
+    em {
+      font-size: 0.6875rem;
+      font-style: normal;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+    }
+  }
+
+  // compare — 계열마다 얇은 막대 한 줄 + 값
+  .its-row-bars-chart-pairs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .its-row-bars-chart-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 6.5rem;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .its-row-bars-chart-bar {
+    height: 0.625rem;
+    background: var(--its-bg);
+
+    span {
+      display: block;
+      height: 100%;
+    }
+  }
+
+  .its-row-bars-chart-value {
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: var(--its-ink2);
+  }
+}
+
+/* ── 지표 카드 (KpiCard · KpiSection) ── */
+.its-kpi-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+
+  @include mixins.down(xl) {
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  }
+
+  @include mixins.down(lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  // 4장짜리 묶음은 4열 또는 2열로만 — 자동 맞춤이면 태블릿 폭에서 3+1 로 갈라져 끝 카드가 외톨이가 된다
+  &:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    @include mixins.down(lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+// 증감 색 — 올라가면 빨강(.up) · 내려가면 파랑(.down) · 비교 값이 없거나 0% 면 회색(.flat).
+// 물드는 정도는 변수로 두고 다크에서만 진하게 바꾼다
+.its-kpi-card {
+  --its-kpi-tint: 6%;
+  --its-kpi-edge: 18%;
+  --its-kpi-edge-flat: 22%;
+  --its-kpi-edge-hover: 45%;
+  --its-kpi-tone: var(--its-sub);
+
+  background: var(--its-card);
+  border: 1px solid transparent;
+  border-radius: 0;
+  padding: 1rem;
+  box-shadow: none;
+  min-width: 0;
+  transition: background 0.2s, border-color 0.2s;
+
+  &.up {
+    --its-kpi-tone: var(--its-up);
+  }
+
+  &.down {
+    --its-kpi-tone: var(--its-down);
+  }
+
+  &.up,
+  &.down {
+    background: color-mix(in srgb, var(--its-kpi-tone) var(--its-kpi-tint), var(--its-card));
+    border-color: color-mix(in srgb, var(--its-kpi-tone) var(--its-kpi-edge), transparent);
+  }
+
+  &.flat {
+    background: color-mix(in srgb, var(--its-sub) var(--its-kpi-tint), var(--its-card));
+    border-color: color-mix(in srgb, var(--its-sub) var(--its-kpi-edge-flat), transparent);
+  }
+
+  @include mixins.down(lg) {
+    padding: 0.75rem;
+  }
+
+  .its-kpi-card-label {
+    color: var(--its-ink2);
+    font-size: 0.75rem;
+    font-weight: 500;
+
+    small {
+      font-size: 0.75rem;
+    }
+  }
+
+  // 값은 증감과 관계없이 항상 본문 색
+  .its-kpi-card-value {
+    color: var(--its-ink);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    margin: 0.25rem 0;
+    overflow-wrap: anywhere; // 이름이 길어도 카드 밖으로 넘치지 않게
+
+    // 큰 값 뒤에 덧붙인 보조 값(KpiSubValue)은 작고 흐리게
+    small.its-muted {
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    // 2열이 되는 폭에서는 큰 값만 줄인다 (24px → 20px)
+    @include mixins.down(lg) {
+      font-size: 1.25rem;
+    }
+  }
+
+  .its-kpi-card-delta {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--its-sub);
+
+    &.up {
+      color: var(--its-up);
+    }
+
+    &.down {
+      color: var(--its-down);
+    }
+
+    small {
+      font-weight: 400;
+      color: var(--its-sub);
+    }
+  }
+
+  // 증감 대신 쓰는 보조 줄 — 증감과 같은 크기·굵기
+  .its-kpi-card-sub {
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--its-ink2);
+  }
+
+  .its-kpi-card-detail {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--its-sub);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.125rem 0.375rem;
+
+    p {
+      margin: 0;
+    }
+
+    i {
+      font-style: normal;
+      opacity: 0.35;
+    }
+
+    b {
+      font-weight: 600;
+    }
+  }
+
+  // 누르면 다른 화면으로 가는 카드 — 마우스를 올리면 테두리만 지금 색 계열로 진해진다
+  &.link {
+    position: relative;
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+
+    .its-kpi-card-label {
+      padding-right: 1.25rem; // 오른쪽 위 화살표 자리
+    }
+
+    &:hover {
+      border-color: var(--its-line2);
+    }
+
+    &.up:hover,
+    &.down:hover {
+      border-color: color-mix(in srgb, var(--its-kpi-tone) var(--its-kpi-edge-hover), transparent);
+    }
+
+    &.flat:hover {
+      border-color: color-mix(in srgb, var(--its-sub) var(--its-kpi-edge-hover), transparent);
+    }
+  }
+
+  .its-kpi-card-link-icon {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 1rem;
+    height: 1rem;
+    color: var(--its-sub);
+  }
+}
+
+@mixin kpi-dark {
+  .its-kpi-card {
+    --its-kpi-tint: 9%;
+    --its-kpi-edge: 22%;
+    --its-kpi-edge-flat: 26%;
+    --its-kpi-edge-hover: 50%;
+  }
+}
+
+:root[data-theme='dark'] {
+  @include kpi-dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include kpi-dark;
+  }
+}
+
+/* ── 움직임 줄이기 ── */
+@media (prefers-reduced-motion: reduce) {
+  .its-legend-item,
+  .its-chart-line,
+  .its-chart-area,
+  .its-chart-dot,
+  .its-chart-average,
+  .its-chart-bar,
+  .its-chart-value,
+  .its-chart-pie-segment,
+  .its-chart-pie-label,
+  .its-chart-pie-value,
+  .its-chart-pie-legend-name,
+  .its-chart-pie-legend-percent,
+  .its-kpi-card {
+    transition: none;
+  }
+}

@@ -209,6 +209,8 @@ export const AppHeaderDoc: React.FC = () => {
           ['nav · navCentered', 'ReactNode · boolean', '메뉴 (HeaderNav) — lg 초과에서 정가운데, 휴대폰은 숨김', 'true'],
           ['actions', 'ReactNode', '오른쪽 끝 도구 (아이콘 버튼은 테두리 없이)'],
           ['AppBrand icon · name · meta · href · size', "IconName | LucideIcon | ReactNode · ReactNode · … · 'md' | 'sm'", '심볼 · 워드마크 · 버전 등 · 홈 주소 · 크기(헤더 md · 사이드바 sm)', "size 'md'"],
+          ['AppBrand linkProps', 'AnchorHTMLAttributes', '홈 링크(a)에 덧붙일 속성 — aria-disabled · title · aria-current 등 (href·onClick 이 있을 때)'],
+          ['AppBrand ref', 'Ref<HTMLAnchorElement>', '홈 링크로 넘긴다 — Tip 기준 요소·포커스 옮기기 (링크가 없으면 null)'],
           ['HeaderNav items · active', 'HeaderNavItem[] · string', '{ key, label, href?, onClick? } · 지금 화면 key'],
         ]}
       />

@@ -7,6 +7,25 @@ import './styles/index.scss';
 // ── 아이콘
 export { Icon, icons, type IconProps, type IconName, type IconRef, type IconSize } from './components/Icon';
 
+// ── 검색
+export {
+  SearchDialog,
+  SearchHint,
+  SearchSummary,
+  SearchResults,
+  SearchGroup,
+  SearchGroupAction,
+  SearchItem,
+  SearchItemAction,
+  SearchMore,
+  useSearchHotkey,
+  type SearchDialogProps,
+  type SearchGroupProps,
+  type SearchItemProps,
+  type SearchItemActionProps,
+} from './components/SearchDialog';
+export { useRecentSearches, type RecentSearches } from './hooks/useRecentSearches';
+
 // ── 버튼·링크
 export { Button, ButtonLink, type ButtonProps, type ButtonLinkProps, type ButtonStyleProps } from './components/Button';
 export { ExtLink, type ExtLinkProps } from './components/ExtLink';
@@ -35,7 +54,7 @@ export { AnchorNav, type AnchorNavProps, type AnchorNavItem } from './components
 
 // ── 틀·박스
 export { Card, type CardProps } from './components/Card';
-export { Modal, type ModalProps } from './components/Modal';
+export { Modal, type ModalProps, type ModalSize } from './components/Modal';
 export { ConfirmDialog, type ConfirmDialogProps } from './components/ConfirmDialog';
 export { Popover, type PopoverProps } from './components/Popover';
 export { Accordion, type AccordionProps, type AccordionItem } from './components/Accordion';
@@ -45,6 +64,7 @@ export { Separator, type SeparatorProps } from './components/Separator';
 export { Notice, type NoticeProps } from './components/Notice';
 export { showToast, dismissToast, ToastHost, type ToastTone, type ToastOptions } from './components/Toast';
 export { Tooltip, type TooltipProps } from './components/Tooltip';
+export { Tip, type TipProps } from './components/Tip';
 export { TipHost } from './components/TipHost';
 export { EmptyState, type EmptyStateProps } from './components/EmptyState';
 export { Progress, type ProgressProps } from './components/Progress';
@@ -65,11 +85,19 @@ export { Field, Textarea, type FieldProps, type FieldControlProps, type Textarea
 export { Checkbox, type CheckboxProps } from './components/Checkbox';
 export { RadioGroup, type RadioGroupProps, type RadioOption } from './components/RadioGroup';
 export { Switch, type SwitchProps } from './components/Switch';
-export { Dropdown, type DropdownProps, type DropdownOption } from './components/Dropdown';
+export { Dropdown, type DropdownProps, type DropdownOption, type DropdownGroup, type DropdownItem } from './components/Dropdown';
 export { SegmentedControl, type SegmentedControlProps, type SegmentOption } from './components/SegmentedControl';
 export { TabBar, TabButton, type TabBarProps, type TabButtonProps } from './components/TabButton';
 export { Pagination, type PaginationProps } from './components/Pagination';
-export { ActionMenu, type ActionMenuProps, type ActionMenuItem } from './components/ActionMenu';
+export {
+  ActionMenu,
+  type ActionMenuProps,
+  type ActionMenuItem,
+  type ActionMenuEntry,
+  type ActionMenuLeafEntry,
+  type ActionMenuSeparator,
+  type ActionMenuLabel,
+} from './components/ActionMenu';
 export { MoreButton, ShowMoreButton, LIST_LIMIT, type MoreButtonProps, type ShowMoreButtonProps } from './components/MoreButton';
 export { MonthPicker, type MonthPickerProps } from './components/MonthPicker';
 export { DatePicker, DEFAULT_DATE_PRESETS, type DatePickerProps, type DatePreset } from './components/DatePicker';
@@ -103,9 +131,16 @@ export { SortableTh, type SortableThProps } from './components/SortableTh';
 export { SortIcon, type SortIconProps } from './components/SortIcon';
 export { NumTd, TotalRow, EmptyRow, type NumTdProps, type TotalRowProps } from './components/TableRows';
 
+// ── 차트
+export { MultiChart, type MultiChartProps, type ChartSeries, type ChartType } from './components/MultiChart';
+export { RowBarsChart, type RowBarsChartProps, type RowBarsSeries, type RowBarsRow } from './components/RowBarsChart';
+export { KpiCard, KpiSection, KpiSubValue, KpiDetailItems, KpiPlaceholder, type KpiCardProps } from './components/KpiCard';
+
 // ── 훅·유틸
 export { useDismiss } from './hooks/useDismiss';
 export { useSort, type SortOrder } from './hooks/useSort';
+export { useElementWidth } from './hooks/useElementWidth';
 export { fmt } from './utils/format';
+export { niceMax, axisLabel, measureSvgText } from './utils/chart';
 export { BREAKPOINTS, PHONE_LANDSCAPE_HEIGHT, MOBILE_LAYOUT_QUERY } from './utils/constants';
 export { ym, prevM, nextM, clampMonth, toDayKey, fromDayKey, addDays, dayLabel, rangeLabel, rangeDays, type DayRange } from './utils/date';

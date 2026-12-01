@@ -87,6 +87,12 @@ const GettingStarted: React.FC = () => (
         <a href="#/changelog">Changelog</a> 의 BREAKING 항목을 확인하세요. 수정 버전만 자동으로 받고 싶으면 package.json 의 범위를 <code>~1.1.0</code> 처럼 <code>~</code> 로 둡니다.
       </Muted>
     </Card>
+    <Card name="doc-step" title="저장소">
+      <Muted as="p">
+        소스 코드·이슈는 <ExtLink href="https://github.com/its-mkt/its-ui">GitHub 저장소</ExtLink>, 올라간 버전 목록은{' '}
+        <ExtLink href="https://www.npmjs.com/package/@its-mkt/its-ui">npm 패키지 페이지</ExtLink> 에서 봅니다.
+      </Muted>
+    </Card>
   </>
 );
 

@@ -15,6 +15,8 @@ export const TipHost: React.FC = () => {
       const target = e.target as HTMLElement | null;
       const t = target?.closest?.('[data-tip]') as HTMLElement | null;
       if (!t || !t.dataset.tip) {
+        // 차트(MultiChart)가 기간 칸 위에서 같은 자리를 직접 채우는 중이면 건드리지 않는다
+        if (target?.closest?.('.its-chart-slice')) return;
         tip.classList.remove('desc');
         tip.style.opacity = '0';
         return;
