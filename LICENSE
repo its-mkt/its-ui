@@ -1,0 +1,15 @@
+Copyright (c) 2026 아이티스. All rights reserved.
+
+its-ui (@its-mkt/its-ui) 는 아이티스 사내 전용 소프트웨어입니다.
+
+패키지가 공개 npm 에 올라가 있는 것은 사내 서비스가 토큰 없이 설치하기 위해서이며,
+누구에게도 사용·복제·수정·배포할 권리를 주는 것이 아닙니다.
+아이티스와 아이티스가 허락한 프로젝트 밖에서 이 소프트웨어의 전부나 일부를
+쓰거나 복제·수정·배포할 수 없습니다.
+
+This software is proprietary and confidential to 아이티스 (ITS).
+It is published to the public npm registry only for installation convenience
+within ITS projects. No license, express or implied, is granted to use, copy,
+modify, or distribute this software outside ITS without prior written permission.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

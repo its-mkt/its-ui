@@ -5,6 +5,7 @@
 - 문서 사이트: https://its.itket.com/its-ui/ (its-mkt 계정 Pages 도메인) (로컬: `yarn dev` → http://localhost:5000)
 - 패키지: https://www.npmjs.com/package/@its-mkt/its-ui (공개 npm — 토큰 없이 설치)
 - React 전용 (React 18 이상)
+- 라이선스: **사내 전용** ([LICENSE](./LICENSE)). 설치 편의를 위해 공개 npm 에 있지만 아이티스 서비스에서만 쓴다
 
 ## 설치
 

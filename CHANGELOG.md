@@ -8,6 +8,7 @@
 
 ### Added
 
+- 패키지에 `LICENSE`(사내 전용, 아이티스 밖에서 쓰거나 복제·배포 금지)를 넣음. `package.json` license 는 그대로 `UNLICENSED`
 - `Tabs` — Radix Tabs 기반 탭 + 내용 패널(`items` · `value`/`defaultValue`/`onValueChange` · `aria-label` · `keepMounted`). 탭과 패널을 aria 로 잇고 ←→·Home·End 로 옮긴다. 탭 줄은 TabBar 와 같은 `.its-tabs`, 패널은 `.its-tabs-panel` · 타입 `TabsItem` (TabBar · TabButton 은 그대로)
 - `Slider` — Radix Slider 기반 값 고르기 막대(손잡이 하나·범위 `number[]` · `label` · `showValue` · `format` · `thumbLabels`). 클래스 `.its-slider*`
 - `Collapsible` — Radix Collapsible 기반 하나만 접고 펴기(`label` · `openLabel` · `trigger` 로 버튼 바꾸기 · `open`/`defaultOpen`). 클래스 `.its-collapsible*`
