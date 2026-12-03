@@ -18,7 +18,7 @@ import {
 } from '../src';
 import { Demo, PropsTable, Usage } from './lib';
 
-// 예시 데이터 — 화면에서 찾는 것들 (실제 서비스 데이터 아님)
+// 예시 데이터. 화면에서 찾는 것들 (실제 서비스 데이터 아님)
 const PRODUCTS = [
   { name: '무선 키보드', cat: '컴퓨터', price: 49000 },
   { name: '무선 마우스', cat: '컴퓨터', price: 29000 },
@@ -36,7 +36,7 @@ const ORDERS = [
 const PREVIEW = 3;
 const won = (n: number) => `${n.toLocaleString('ko-KR')}원`;
 
-/** 미리보기 — 입력하면 묶음별로 3개까지 보여 주고, Enter 로 결과 화면에 간다 */
+/** 미리보기. 입력하면 묶음별로 3개까지 보여 주고, Enter 로 결과 화면에 간다 */
 const SearchDemo: React.FC<{ full?: boolean }> = ({ full }) => {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -185,7 +185,7 @@ export const SearchDialogDoc: React.FC = () => (
   <>
     <Usage
       when={[
-        '화면 어디서든 빠르게 찾아 들어가는 검색 — 헤더 검색 버튼과 Ctrl+K 로 연다',
+        '화면 어디서든 빠르게 찾아 들어가는 검색. 헤더 검색 버튼과 Ctrl+K 로 연다',
         '입력하는 동안 결과를 묶음별로 몇 개씩 미리 보여 주고, Enter 로 결과 화면에 갈 때',
       ]}
       not={[
@@ -245,7 +245,7 @@ useSearchHotkey(() => setOpen(true));                  // Ctrl·⌘ + K
   <SearchResults>…</SearchResults>
 </SearchDialog>
 
-// 즐겨찾기 별 — on 이면 채워지고 aria-pressed 로 알린다
+// 즐겨찾기 별. on 이면 채워지고 aria-pressed 로 알린다
 <SearchItemAction on={isFav} aria-label="즐겨찾기" icon={<Icon name="favorite" size="sm" />} onClick={toggle} />`}
     >
       <SearchDemo full />
@@ -255,17 +255,17 @@ useSearchHotkey(() => setOpen(true));                  // Ctrl·⌘ + K
         ['open', 'boolean', '열려 있는지'],
         ['onClose', '() => void', '바탕·닫기 버튼·Esc 로 닫을 때'],
         ['query / onQueryChange', 'string / (q) => void', '입력한 검색어'],
-        ['onSubmit', '(q: string) => void', 'Enter — 앞뒤 공백을 뺀 검색어 (비어 있으면 부르지 않음)'],
+        ['onSubmit', '(q: string) => void', 'Enter. 앞뒤 공백을 뺀 검색어 (비어 있으면 부르지 않음)'],
         ['placeholder', 'string', '입력칸 안내 글', "'검색'"],
         ['scope', 'ReactNode', '입력칸 아래 단계 선택 줄 (SegmentedControl · Dropdown · Button)'],
-        ['aside', 'ReactNode', '오른쪽 칸 — 즐겨찾기·최근 검색어. 있으면 창이 56rem 으로 넓어진다 (휴대폰은 아래로)'],
-        ['footer', 'ReactNode', '맨 아래 줄 — SearchMore'],
+        ['aside', 'ReactNode', '오른쪽 칸. 즐겨찾기·최근 검색어. 있으면 창이 56rem 으로 넓어진다 (휴대폰은 아래로)'],
+        ['footer', 'ReactNode', '맨 아래 줄. SearchMore'],
         ['label', 'string', '창 이름 (스크린 리더)', "'검색'"],
         ['SearchGroup', 'title · count · action', '결과·최근 검색어 묶음. action 은 SearchGroupAction("전체 삭제")'],
         ['SearchItem', 'name · meta · icon · onSelect · actions', '결과 한 줄. ↓ ↑ 로 오가고 Enter 로 고른다. actions 는 SearchItemAction'],
-        ['SearchItemAction', 'icon · aria-label · on', '줄 오른쪽 작은 버튼 — 즐겨찾기 별(on)·삭제'],
-        ['useSearchHotkey', '(open, enabled?) => void', 'Ctrl·⌘ + K — 한글 입력 상태에서도 된다 (키 위치 KeyK)'],
-        ['useRecentSearches', '(key, max = 8) => { items, add, remove, clear }', '최근 검색어 — localStorage. 대소문자만 다른 검색어는 하나로'],
+        ['SearchItemAction', 'icon · aria-label · on', '줄 오른쪽 작은 버튼. 즐겨찾기 별(on)·삭제'],
+        ['useSearchHotkey', '(open, enabled?) => void', 'Ctrl·⌘ + K. 한글 입력 상태에서도 된다 (키 위치 KeyK)'],
+        ['useRecentSearches', '(key, max = 8) => { items, add, remove, clear }', '최근 검색어. localStorage. 대소문자만 다른 검색어는 하나로'],
       ]}
     />
   </>

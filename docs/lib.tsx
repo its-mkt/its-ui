@@ -5,7 +5,7 @@ import { Card, CopyButton, Muted } from '../src';
 export interface DocEntry {
   id: string;
   group: string;
-  /** 메뉴·페이지 제목 — 짧은 한국어 이름 */
+  /** 메뉴·페이지 제목. 짧은 한국어 이름 */
   title: string;
   /** 이 페이지에서 다루는 컴포넌트·함수 이름 (제목 아래에 보인다) */
   api?: string[];
@@ -28,7 +28,7 @@ export const CodeBlock: React.FC<{ code: string; lang?: string }> = ({ code }) =
 );
 
 /** 미리보기 + 코드 */
-export const Demo: React.FC<{ /** 예시 제목 — 오른쪽 목차에도 쓰인다 */ title: string; code: string; children: React.ReactNode; plain?: boolean }> = ({
+export const Demo: React.FC<{ /** 예시 제목. 오른쪽 목차에도 쓰인다 */ title: string; code: string; children: React.ReactNode; plain?: boolean }> = ({
   title,
   code,
   children,
@@ -41,7 +41,7 @@ export const Demo: React.FC<{ /** 예시 제목 — 오른쪽 목차에도 쓰�
   </div>
 );
 
-/** props 표 — [이름, 타입, 설명, 기본값] */
+/** props 표. [이름, 타입, 설명, 기본값] */
 export const PropsTable: React.FC<{ rows: [string, string, React.ReactNode, string?][] }> = ({ rows }) => (
   <Card name="doc-props" title="Props" tableWrap>
     <table className="doc-props-tbl">

@@ -40,7 +40,7 @@ const series: ChartSeries[] = [
   id="trend" title="월별 매출" unit="만원"
   labels={['6월', '7월', '8월', '9월', '10월', '11월']}
   series={series}
-  partialLast   // 11월은 진행 중 — 평균 점선 계산에서 뺀다
+  partialLast   // 11월은 진행 중. 평균 점선 계산에서 뺀다
 />
 <TipHost />    // 기간 칸 툴팁이 이 자리를 쓴다 (앱에 한 번)`}
     >
@@ -54,7 +54,7 @@ const series: ChartSeries[] = [
         ['id', 'string', '카드 클래스 its-card-chart-{id} · 차트 칸 id'],
         ['title', 'ReactNode', '카드 제목'],
         ['labels', 'string[]', '가로축 이름 (기간 등)'],
-        ['series', 'ChartSeries[]', '계열 — { k: 이름, c: 색 토큰 이름, v: labels 순서의 값 }'],
+        ['series', 'ChartSeries[]', '계열. { k: 이름, c: 색 토큰 이름, v: labels 순서의 값 }'],
         ['unit', 'string', '툴팁 값 뒤 · 범례 오른쪽 "단위: …"'],
         ['defaultType', "'line' | 'grouped' | 'donut'", '처음 보여 줄 종류', "'line'"],
         ['tools', 'ReactNode', '제목 오른쪽, 종류 버튼 앞 도구 (구분선으로 나뉜다)'],
@@ -79,7 +79,7 @@ const DEVICE_ROWS: RowBarsRow[] = [
 export const RowBarsChartDoc: React.FC = () => (
   <>
     <Usage
-      when={['표 한 줄 한 줄을 막대로 옮겨 계열 비중(share)이나 크기(compare)를 비교할 때', '건수·원·% 처럼 단위가 다른 지표를 한 그림에 둘 때 — 줄마다 따로 비교한다']}
+      when={['표 한 줄 한 줄을 막대로 옮겨 계열 비중(share)이나 크기(compare)를 비교할 때', '건수·원·% 처럼 단위가 다른 지표를 한 그림에 둘 때. 줄마다 따로 비교한다']}
       not={['기간 흐름 → MultiChart']}
     />
     <Demo
@@ -99,7 +99,7 @@ export const RowBarsChartDoc: React.FC = () => (
       </div>
     </Demo>
     <Demo
-      title="크기 비교 (compare) — 단위가 다른 줄"
+      title="단위가 다른 줄의 크기 비교 (compare)"
       code={`
 <RowBarsChart
   mode="compare"
@@ -117,7 +117,7 @@ export const RowBarsChartDoc: React.FC = () => (
     <PropsTable
       rows={[
         ['mode', "'share' | 'compare'", 'share: 줄마다 100% 누적 막대 · compare: 계열별 막대를 그 줄의 가장 큰 값에 맞춰'],
-        ['series', 'RowBarsSeries[]', '{ key, label, color(색 토큰 이름) } — 범례·막대 순서'],
+        ['series', 'RowBarsSeries[]', '{ key, label, color(색 토큰 이름) }. 범례·막대 순서'],
         ['rows', 'RowBarsRow[]', '{ key, label, values: { 계열 key: 값 | null }, format?, sub? }'],
         ['unit', 'string', '범례 오른쪽 "단위: …"'],
         ['valuesHidden', 'boolean', '값은 숨기고 비중만 (미리보기 등)', 'false'],
@@ -179,13 +179,13 @@ export const KpiCardDoc: React.FC = () => (
       rows={[
         ['label · value', 'ReactNode', '지표 이름 · 큰 값 (보조 값은 KpiSubValue)'],
         ['cur · prev', 'number | null', '증감을 낼 지금 값 · 비교 값'],
-        ['cmpLabel', 'string', '비교 대상 이름 — 주면 증감 줄, 낼 수 없으면 "– … 값 없음"'],
+        ['cmpLabel', 'string', '비교 대상 이름. 주면 증감 줄, 낼 수 없으면 "– … 값 없음"'],
         ['deltaUnit', "'pct' | 'pp'", 'pct: 비율 변화 · pp: 이미 % 인 값의 차이', "'pct'"],
         ['sub', 'ReactNode', '증감 줄 대신 쓰는 보조 줄 (cmpLabel 이 없을 때)'],
-        ['detail', 'ReactNode', '카드 아래 보조 줄 — 여러 값은 KpiDetailItems'],
+        ['detail', 'ReactNode', '카드 아래 보조 줄. 여러 값은 KpiDetailItems'],
         ['href · onClick', 'string · handler', '주면 카드 전체가 링크 (오른쪽 위 ↗)'],
         ['tip', 'string', '링크 카드 설명 "제목|설명" (TipHost)'],
-        ['KpiSection', '—', '카드 묶음 — 폭에 맞춰 여러 열, 4장이면 4열·2열'],
+        ['KpiSection', '', '카드 묶음. 폭에 맞춰 여러 열, 4장이면 4열·2열'],
         ['KpiPlaceholder · label · value · message', 'ReactNode', '데이터가 없을 때 자리 카드'],
       ]}
     />

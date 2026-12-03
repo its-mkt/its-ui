@@ -28,16 +28,21 @@ its-ui - 아이티스 디자인 시스템. 사내 React 컴포넌트 라이브�
 7. 애니메이션은 `prefers-reduced-motion` 에서 끈다
 8. React 는 peerDependencies, lucide-react·radix-ui 는 dependencies (설치 한 줄로 끝나게, 1.1.0~). 번들에는 넣지 않는다 (`vite.config.ts` external). dist/index.js 첫 줄이 `import './style.css'` 라 쓰는 쪽은 스타일을 따로 부르지 않는다 (글꼴 Pretendard 도 style.css 의 @import)
 
+## 문구
+
+- 사람이 읽는 글(문서 사이트 `docs/`·`CHANGELOG.md`·`README.md`·화면 문구)에는 긴 줄표 `—` 를 쓰지 않는다 (사용자 지시 2026-12-03).
+  마침표로 문장을 나누거나, 이름 뒤 설명은 쌍점(`각진 모서리: …`), 덧붙임은 괄호(`줄 메뉴 (수정·삭제)`)로 쓴다. 꼭 이어야 하면 일반 하이픈 `-` 를 쓴다 (예: CHANGELOG 머리 줄 `## 1.2.0 - 2026-12-01`)
+
 ## 버전·배포
 
 - 버전은 `package.json` version, `1.n.n` 으로만 관리한다 (사용자 지시 2026-12-01)
   - 첫 배포는 `1.0.0` (2026-12-01). 그 뒤로는 사용자가 요청하기 전에는 **2.0.0 으로 올리지 않는다**
   - 하위호환을 깨는 변경이나 기능 추가(`BREAKING` · `Added` · `Removed`)는 **minor** (1.0.0 → 1.1.0), 버그 수정·하위호환되는 수정(`Fixed` · `Changed`)만 있으면 **patch** (1.1.0 → 1.1.1)
   - 하위호환을 깨면 CHANGELOG `BREAKING` 에 **마이그레이션 방법**을 적는다 (major 를 안 올리므로 쓰는 쪽은 minor 를 올릴 때 BREAKING 을 확인해야 한다)
-- 패키지(src/)를 바꿀 때마다 `CHANGELOG.md` 맨 위 `## Unreleased` 에 한 줄씩 적고, 릴리즈할 때 `## 1.1.0 — 날짜` 처럼 바꾸고 `package.json` version 도 맞춘다.
-  문서 사이트 Changelog 페이지가 이 파일을 그대로 읽으므로 형식(`## 버전 — 날짜` · `### Added/Changed/Fixed/Removed/BREAKING` · `- 한 줄`)을 지킨다. 문서 사이트만 바꾼 건 적지 않는다
+- 패키지(src/)를 바꿀 때마다 `CHANGELOG.md` 맨 위 `## Unreleased` 에 한 줄씩 적고, 릴리즈할 때 `## 1.1.0 - 날짜` 처럼 바꾸고 `package.json` version 도 맞춘다.
+  문서 사이트 Changelog 페이지가 이 파일을 그대로 읽으므로 형식(`## 버전 - 날짜` · `### Added/Changed/Fixed/Removed/BREAKING` · `- 한 줄`)을 지킨다. 문서 사이트만 바꾼 건 적지 않는다
 - 패키지 이름은 `@its-mkt/its-ui`, **공개 npm(npmjs.com)** 에 올린다 (사용자 결정 2026-12-01 — 다른 PC 에서 토큰 없이 설치만으로 쓰게. 1.0.0 은 GitHub Packages 에만 있고 1.0.1 부터 npm)
-- 릴리즈 = CHANGELOG `## 버전 — 날짜` · package.json version 을 맞춰 main 에 반영 → `v{version}` 태그 push → `.github/workflows/publish.yml` 이 태그·version·CHANGELOG 를 확인하고 빌드해 npm 에 올린다 (Secret `NPM_TOKEN` 필요, provenance 표시) (한 번 올린 버전은 바꿀 수 없다 — 고치려면 다음 patch)
+- 릴리즈 = CHANGELOG `## 버전 - 날짜` · package.json version 을 맞춰 main 에 반영 → `v{version}` 태그 push → `.github/workflows/publish.yml` 이 태그·version·CHANGELOG 를 확인하고 빌드해 npm 에 올린다 (Secret `NPM_TOKEN` 필요, provenance 표시) (한 번 올린 버전은 바꿀 수 없다 — 고치려면 다음 patch)
 - 쓰는 쪽: `yarn add @its-mkt/its-ui` 한 줄 (토큰·.npmrc·style.css import·글꼴 링크 모두 없음, 사용자 결정 2026-12-01). 공개 npm 은 72시간이 지나면 올린 버전을 지울 수 없으니 비밀값이 섞이지 않게 확인하고 올린다. 1.n.n 정책상 minor 에 BREAKING 이 들어갈 수 있어 올리기 전에 CHANGELOG 확인을 안내한다
 - 문서 사이트는 main 에 push 되면 GitHub Actions(`.github/workflows/docs.yml`)가 Pages 로 올린다
 - 개발 서버 포트 5000 (사용자 지정 2026-12-01, 전역 포트 규칙 표)

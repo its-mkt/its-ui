@@ -3,7 +3,7 @@ import { BarChart3, Database, DollarSign, FileText, LayoutGrid } from 'lucide-re
 import { AppBrand, AppHeader, AppShell, AppSidebar, Avatar, Button, HeaderNav, NavItem, NavSection, Muted } from '../src';
 import { Demo, PropsTable, Usage } from './lib';
 
-/** 대시보드형 예시 — 메뉴가 많은 관리 화면처럼 사이드바가 위~아래, 헤더는 본문 위 */
+/** 대시보드형 예시. 메뉴가 많은 관리 화면처럼 사이드바가 위~아래, 헤더는 본문 위 */
 const DashboardSample: React.FC = () => {
   const [view, setView] = useState('overview');
   const items = [
@@ -48,7 +48,7 @@ const DashboardSample: React.FC = () => {
   );
 };
 
-/** 문서형 예시 — 헤더가 전체 폭, 가운데 메뉴 */
+/** 문서형 예시. 헤더가 전체 폭, 가운데 메뉴 */
 const DocsSample: React.FC = () => {
   const [tab, setTab] = useState('guide');
   return (
@@ -78,7 +78,7 @@ const DocsSample: React.FC = () => {
   );
 };
 
-/** AppShell 페이지 — 배치와 서랍. 헤더·사이드바 안쪽은 각 페이지(AppHeader · AppSidebar)에서 */
+/** AppShell 페이지. 배치와 서랍. 헤더·사이드바 안쪽은 각 페이지(AppHeader · AppSidebar)에서 */
 export const AppShellDoc: React.FC = () => (
   <>
     <Usage
@@ -87,7 +87,7 @@ export const AppShellDoc: React.FC = () => (
         'sidebar-first: 메뉴가 많은 대시보드 (관리자 화면) · header-first: 문서·안내 사이트 (이 문서 사이트)',
       ]}
       not={[
-        '헤더·사이드바는 따로 만든 AppHeader · AppSidebar 를 header · sidebar 에 넣습니다 — 셸은 자리 배치와 휴대폰 서랍만 맡습니다',
+        '헤더·사이드바는 따로 만든 AppHeader · AppSidebar 를 header · sidebar 에 넣습니다. 셸은 자리 배치와 휴대폰 서랍만 맡습니다',
         '로그인·검색·프로필 같은 기능은 셸에 없으니 AppHeader actions · AppSidebar footer 에 직접 넣습니다',
       ]}
     />
@@ -135,23 +135,23 @@ const { openDrawer, closeDrawer } = useAppShell();
       rows={[
         ['layout', "'sidebar-first' | 'header-first'", '대시보드형 · 문서형', "'sidebar-first'"],
         ['header', 'ReactNode', '헤더 (AppHeader)'],
-        ['sidebar', 'ReactNode', '사이드바 (AppSidebar) — 휴대폰에서는 서랍'],
-        ['aside', 'ReactNode', '본문 오른쪽 열 — xl 이하에서 숨김'],
+        ['sidebar', 'ReactNode', '사이드바 (AppSidebar). 휴대폰에서는 서랍'],
+        ['aside', 'ReactNode', '본문 오른쪽 열. xl 이하에서 숨김'],
         ['drawerOpen · onDrawerOpenChange', 'boolean · (open) => void', '서랍 열림 상태를 밖에서 다룰 때'],
-        ['mainId', 'string', '본문 요소 id — 셸을 둘 이상 둘 때 빈 문자열', "'main'"],
+        ['mainId', 'string', '본문 요소 id. 셸을 둘 이상 둘 때 빈 문자열', "'main'"],
         ['useAppShell()', '→ { layout, hasSidebar, drawerOpen, openDrawer, closeDrawer }', '서랍 상태 (셸 밖에서는 아무 일도 하지 않음)'],
       ]}
     />
   </>
 );
 
-/** AppHeader 페이지 — 헤더만 따로 */
+/** AppHeader 페이지. 헤더만 따로 */
 export const AppHeaderDoc: React.FC = () => {
   const [tab, setTab] = useState('guide');
   return (
     <>
       <Usage
-        when={['화면 맨 위 줄 — 로고·화면 제목·주 메뉴·오른쪽 도구(검색·테마·프로필)를 한 줄에 둘 때']}
+        when={['화면 맨 위 줄. 로고·화면 제목·주 메뉴·오른쪽 도구(검색·테마·프로필)를 한 줄에 둘 때']}
         not={['셸 없이 헤더만 써도 됩니다. 사이드바가 없으면 휴대폰 메뉴 버튼은 생기지 않습니다']}
       />
       <Demo
@@ -204,13 +204,13 @@ export const AppHeaderDoc: React.FC = () => {
       </Demo>
       <PropsTable
         rows={[
-          ['brand', 'ReactNode', '로고 (AppBrand) — 문서형에서 왼쪽'],
+          ['brand', 'ReactNode', '로고 (AppBrand). 문서형에서 왼쪽'],
           ['title · titlePrefix', 'ReactNode', '화면 제목 · 제목 앞 흐린 글자(서비스 이름 /)'],
-          ['nav · navCentered', 'ReactNode · boolean', '메뉴 (HeaderNav) — lg 초과에서 정가운데, 휴대폰은 숨김', 'true'],
+          ['nav · navCentered', 'ReactNode · boolean', '메뉴 (HeaderNav). lg 초과에서 정가운데, 휴대폰은 숨김', 'true'],
           ['actions', 'ReactNode', '오른쪽 끝 도구 (아이콘 버튼은 테두리 없이)'],
           ['AppBrand icon · name · meta · href · size', "IconName | LucideIcon | ReactNode · ReactNode · … · 'md' | 'sm'", '심볼 · 워드마크 · 버전 등 · 홈 주소 · 크기(헤더 md · 사이드바 sm)', "size 'md'"],
-          ['AppBrand linkProps', 'AnchorHTMLAttributes', '홈 링크(a)에 덧붙일 속성 — aria-disabled · title · aria-current 등 (href·onClick 이 있을 때)'],
-          ['AppBrand ref', 'Ref<HTMLAnchorElement>', '홈 링크로 넘긴다 — Tip 기준 요소·포커스 옮기기 (링크가 없으면 null)'],
+          ['AppBrand linkProps', 'AnchorHTMLAttributes', '홈 링크(a)에 덧붙일 속성. aria-disabled · title · aria-current 등 (href·onClick 이 있을 때)'],
+          ['AppBrand ref', 'Ref<HTMLAnchorElement>', '홈 링크로 넘긴다. Tip 기준 요소·포커스 옮기기 (링크가 없으면 null)'],
           ['HeaderNav items · active', 'HeaderNavItem[] · string', '{ key, label, href?, onClick? } · 지금 화면 key'],
         ]}
       />
@@ -218,13 +218,13 @@ export const AppHeaderDoc: React.FC = () => {
   );
 };
 
-/** AppSidebar 페이지 — 사이드바만 따로 */
+/** AppSidebar 페이지. 사이드바만 따로 */
 export const AppSidebarDoc: React.FC = () => {
   const [view, setView] = useState('overview');
   return (
     <>
       <Usage
-        when={['화면 왼쪽 메뉴 — 메뉴가 많아 묶음(NavSection)으로 나눠야 할 때']}
+        when={['화면 왼쪽 메뉴. 메뉴가 많아 묶음(NavSection)으로 나눠야 할 때']}
         not={['메뉴가 3~5개뿐이면 헤더 가운데 메뉴(HeaderNav)로 충분합니다', '휴대폰 서랍으로 열고 닫으려면 AppShell 의 sidebar 에 넣습니다']}
       />
       <Demo

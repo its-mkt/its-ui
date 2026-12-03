@@ -35,7 +35,7 @@ jobs:
       - name: Check CHANGELOG has this version
         run: |
           VER="$(node -p "require('./package.json').version")"
-          grep -q "^## ${VER} — " CHANGELOG.md || { echo "CHANGELOG.md 에 '## ${VER} — 날짜' 가 없습니다." >&2; exit 1; }
+          grep -Eq "^## ${VER} (-|—) " CHANGELOG.md || { echo "CHANGELOG.md 에 '## ${VER} - 날짜' 가 없습니다." >&2; exit 1; }
       - name: Install dependencies
         run: yarn install --frozen-lockfile
       # prepublishOnly 가 typecheck · build 를 돌린다 (dist/ 를 만들어 올린다)

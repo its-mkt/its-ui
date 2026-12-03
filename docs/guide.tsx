@@ -11,7 +11,7 @@ yarn add @its-mkt/its-ui
 `;
 
 const SETUP = `
-// App.tsx — 토스트·표 머리글 설명 자리는 앱에 한 번만 둔다 (쓸 때만)
+// App.tsx: 토스트·표 머리글 설명 자리는 앱에 한 번만 둔다 (쓸 때만)
 import { ToastHost, TipHost } from '@its-mkt/its-ui';
 
 export function App() {
@@ -49,7 +49,7 @@ const UPDATE = `
 # 몇 버전 뒤처졌는지 보기
 yarn outdated @its-mkt/its-ui
 
-# 최신으로 올리기 — Changelog 의 BREAKING 을 확인한 뒤
+# 최신으로 올리기 (Changelog 의 BREAKING 을 확인한 뒤)
 yarn upgrade @its-mkt/its-ui --latest
 `;
 
@@ -95,14 +95,14 @@ const GettingStarted: React.FC = () => (
         </tbody>
       </table>
       <Muted as="p">
-        브라우저: 최근 2년 안의 Chrome · Edge · Safari · Firefox (CSS <code>color-mix()</code> · <code>:has()</code> 를 씁니다 — Chrome 111 ·
+        브라우저: 최근 2년 안의 Chrome · Edge · Safari · Firefox (CSS <code>color-mix()</code> · <code>:has()</code> 를 씁니다. Chrome 111 ·
         Safari 16.4 · Firefox 121 이상). IE 는 지원하지 않습니다.
       </Muted>
     </Card>
     <Card name="doc-step" title="1. 설치 (React)">
       <CodeBlock code={INSTALL} />
       <Muted as="p">
-        이 한 줄이면 끝입니다 — 토큰·.npmrc 설정, style.css import, 글꼴 링크가 모두 필요 없습니다. 컴포넌트를 import 하면 스타일과 글꼴
+        이 한 줄이면 끝입니다. 토큰·.npmrc 설정, style.css import, 글꼴 링크가 모두 필요 없습니다. 컴포넌트를 import 하면 스타일과 글꼴
         (Pretendard)이 같이 들어오고, 아이콘(lucide-react)도 함께 설치됩니다. React 프로젝트(React 18 이상)면 됩니다. 버전 목록은{' '}
         <ExtLink href="https://www.npmjs.com/package/@its-mkt/its-ui">npm 패키지 페이지</ExtLink> 에서 봅니다.
       </Muted>
@@ -157,10 +157,10 @@ const TOKEN_GROUPS: { title: string; note?: string; tokens: Token[] }[] = [
     title: '강조',
     note: '바탕·테두리에는 --its-acc, 글자에는 --its-acctx 를 씁니다. 다크에서 --its-acc 를 글자로 쓰면 대비가 모자랍니다.',
     tokens: [
-      ['--its-acc', '포인트 인디고 — 주요 버튼 바탕·선택 테두리·초점 링'],
-      ['--its-acctx', '강조색 글자 — 선택된 탭·링크'],
+      ['--its-acc', '포인트 인디고. 주요 버튼 바탕·선택 테두리·초점 링'],
+      ['--its-acctx', '강조색 글자. 선택된 탭·링크'],
       ['--its-on-acc', '강조 바탕 위 글자·아이콘'],
-      ['--its-accbg', '강조 옅은 바탕 — 호버·합계 줄'],
+      ['--its-accbg', '강조 옅은 바탕. 호버·합계 줄'],
       ['--its-accink', '강조 옅은 바탕 위 글자'],
     ],
   },
@@ -190,8 +190,8 @@ const TOKEN_GROUPS: { title: string; note?: string; tokens: Token[] }[] = [
       ['--its-chart-6', '6번 계열'],
       ['--its-chart-7', '7번 계열'],
       ['--its-chart-8', '나머지·기타'],
-      ['--its-bar', '기간 비교 — 이번 기간'],
-      ['--its-bar2', '기간 비교 — 비교 기간'],
+      ['--its-bar', '기간 비교의 이번 기간'],
+      ['--its-bar2', '기간 비교의 비교 기간'],
     ],
   },
 ];
@@ -270,7 +270,7 @@ const Tokens: React.FC<{ themeKey: string }> = ({ themeKey }) => {
               {[
                 ['--its-z-raised', '30', '같은 화면 안에서 띄우는 것 (펼친 드롭다운 목록)'],
                 ['--its-z-modal', '50', 'Modal · ConfirmDialog 바탕 (카드는 +1)'],
-                ['--its-z-pop', '60', 'Popover · ActionMenu — 창 안에서 열어도 창 위에'],
+                ['--its-z-pop', '60', 'Popover · ActionMenu. 창 안에서 열어도 창 위에'],
                 ['--its-z-toast', '70', 'Toast'],
                 ['--its-z-tip', '9000', 'Tooltip · 머리글 설명'],
               ].map(([n, v, d]) => (
@@ -330,19 +330,19 @@ const Rules: React.FC = () => (
     <Card name="doc-rules" title="모양 원칙">
       <ul className="doc-list">
         <li>
-          <b>각진 모서리</b> — 카드·버튼·입력칸·뱃지 모두 <code>border-radius: 0</code>. 동그란 것은 아바타·라디오·스위치뿐입니다.
+          <b>각진 모서리</b>: 카드·버튼·입력칸·뱃지 모두 <code>border-radius: 0</code>. 동그란 것은 아바타·라디오·스위치뿐입니다.
         </li>
         <li>
-          <b>그림자 대신 면</b> — 카드는 그림자·테두리 없이 바탕색 차이로 나눕니다. 그림자는 화면 위에 뜨는 것(메뉴·팝오버·창·토스트)에만.
+          <b>그림자 대신 면</b>: 카드는 그림자·테두리 없이 바탕색 차이로 나눕니다. 그림자는 화면 위에 뜨는 것(메뉴·팝오버·창·토스트)에만.
         </li>
         <li>
-          <b>조작부 높이</b> — 버튼·드롭다운·입력칸 2rem(32px), 구간 선택 안 버튼 1.5rem. 터치 기기에서는 누르는 영역만 44px 로 넓힙니다.
+          <b>조작부 높이</b>: 버튼·드롭다운·입력칸 2rem(32px), 구간 선택 안 버튼 1.5rem. 터치 기기에서는 누르는 영역만 44px 로 넓힙니다.
         </li>
         <li>
-          <b>호버는 마우스에서만</b> — 빌드할 때 <code>:hover</code> 규칙을 <code>(hover: hover) and (pointer: fine)</code> 안으로 옮깁니다.
+          <b>호버는 마우스에서만</b>: 빌드할 때 <code>:hover</code> 규칙을 <code>(hover: hover) and (pointer: fine)</code> 안으로 옮깁니다.
         </li>
         <li>
-          <b>움직임 줄이기</b> — 모든 애니메이션은 <code>prefers-reduced-motion</code> 이면 꺼집니다.
+          <b>움직임 줄이기</b>: 모든 애니메이션은 <code>prefers-reduced-motion</code> 이면 꺼집니다.
         </li>
       </ul>
     </Card>
@@ -354,7 +354,7 @@ const Rules: React.FC = () => (
         </li>
         <li>
           부품은 하이픈으로 잇습니다 (<code>.its-dropdown-menu</code>, <code>.its-accordion-trigger</code>). 상태·모양을 바꾸는 수식 클래스는 짧게
-          그대로 둡니다 (<code>.on</code>, <code>.acc</code>, <code>.ok</code>, <code>.disabled</code> …) — 늘 <code>its-</code> 클래스와 함께만
+          그대로 둡니다 (<code>.on</code>, <code>.acc</code>, <code>.ok</code>, <code>.disabled</code> …). 늘 <code>its-</code> 클래스와 함께만
           씁니다.
         </li>
         <li>컴포넌트 모양을 조금 바꿀 때는 className 을 덧붙여 쓰는 쪽 SCSS 에서 덮어씁니다. 패키지 안 스타일을 직접 고치지 않습니다.</li>
@@ -389,7 +389,7 @@ const Rules: React.FC = () => (
     </Card>
     <Card name="doc-rules" title="글 쓰기">
       <ul className="doc-list">
-        <li>버튼 글자는 동사로 — "확인" 대신 "저장", "삭제", "승인".</li>
+        <li>버튼 글자는 동사로. "확인" 대신 "저장", "삭제", "승인".</li>
         <li>
           값이 없으면 <code>–</code> (NumTd 기본값). "0" 과 "없음" 을 구분합니다.
         </li>

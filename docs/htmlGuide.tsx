@@ -3,7 +3,7 @@ import { Card, ExtLink, Muted, Notice } from '../src';
 import { CodeBlock, Demo } from './lib';
 
 const LINK = `
-<!-- <head> 안에 한 줄 — 토큰·글꼴(Pretendard)·다크 모드가 같이 들어온다 -->
+<!-- <head> 안에 한 줄. 토큰·글꼴(Pretendard)·다크 모드가 같이 들어온다 -->
 <!-- 버전은 고정한다 (1.n.n 정책상 minor 에 하위호환을 깨는 변경이 들어갈 수 있다) -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@its-mkt/its-ui@1.2.0/dist/style.css">
 `;
@@ -14,7 +14,7 @@ const THEME = `
 `;
 
 const TOKENS = `
-/* 내 CSS 에서도 같은 색·크기를 쓴다 — 목록은 Design Tokens 페이지 */
+/* 내 CSS 에서도 같은 색·크기를 쓴다. 목록은 Design Tokens 페이지 */
 .my-box {
   background: var(--its-card);
   color: var(--its-ink);
@@ -47,7 +47,7 @@ const MODAL_JS = `
 
 const TABS_JS = `
 <script>
-  // 탭·구간 버튼 — 누른 버튼에 on 을 옮긴다 (보일 내용 바꾸기는 그 페이지에서)
+  // 탭·구간 버튼. 누른 버튼에 on 을 옮긴다 (보일 내용 바꾸기는 그 페이지에서)
   document.querySelectorAll('.its-tabs, .its-segmented').forEach((bar) =>
     bar.addEventListener('click', (e) => {
       const btn = e.target.closest('button');
@@ -61,7 +61,7 @@ const TABS_JS = `
 </script>
 `;
 
-/** 모양만 있는 컴포넌트 — 같은 HTML 을 코드와 미리보기에 함께 쓴다 */
+/** 모양만 있는 컴포넌트. 같은 HTML 을 코드와 미리보기에 함께 쓴다 */
 const EXAMPLES: { title: string; react: string; html: string }[] = [
   {
     title: '버튼',
@@ -138,14 +138,14 @@ const EXAMPLES: { title: string; react: string; html: string }[] = [
   },
 ];
 
-/** Getting Started 안의 HTML · JS 단계 — React 단계(1. 설치 · 2. 사용) 뒤에 이어 붙인다 */
+/** Getting Started 안의 HTML · JS 단계. React 단계(1. 설치 · 2. 사용) 뒤에 이어 붙인다 */
 export const HtmlGuide: React.FC = () => (
   <>
     <Card name="doc-step" title="1. 불러오기 (HTML · JS)">
       <CodeBlock code={LINK} />
       <Muted as="p">
         빌드·설치 없이 npm 에 올린 파일을 <ExtLink href="https://www.jsdelivr.com/package/npm/@its-mkt/its-ui">jsDelivr</ExtLink> 가 그대로
-        내려 줍니다. 전역 기본 모양(body 글꼴·표)이 같이 들어오는 점은 React 와 같습니다 — 이미 다른 디자인이 있는 사이트는 화면 전체를 확인하세요.
+        내려 줍니다. 전역 기본 모양(body 글꼴·표)이 같이 들어오는 점은 React 와 같습니다. 이미 다른 디자인이 있는 사이트는 화면 전체를 확인하세요.
       </Muted>
     </Card>
 
@@ -157,7 +157,7 @@ export const HtmlGuide: React.FC = () => (
     </Card>
 
     {EXAMPLES.map((ex) => (
-      <Demo key={ex.title} title={`${ex.title} — ${ex.react}`} code={ex.html} plain>
+      <Demo key={ex.title} title={`${ex.title} (${ex.react})`} code={ex.html} plain>
         <div className="doc-html-preview" dangerouslySetInnerHTML={{ __html: ex.html }} />
       </Demo>
     ))}
@@ -169,7 +169,7 @@ export const HtmlGuide: React.FC = () => (
 
     <Card name="doc-step" title="4. 동작은 페이지 JS 로 (HTML · JS)">
       <p>
-        its-ui CSS 는 모양만 줍니다. 열고 닫기·고르기 같은 동작은 페이지에서 JS 로 붙입니다 — 상태 클래스(<code>on</code>)나{' '}
+        its-ui CSS 는 모양만 줍니다. 열고 닫기·고르기 같은 동작은 페이지에서 JS 로 붙입니다. 상태 클래스(<code>on</code>)나{' '}
         <code>hidden</code> 속성을 바꾸면 됩니다.
       </p>
       <CodeBlock code={MODAL_JS} />
