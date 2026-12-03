@@ -88,7 +88,7 @@ const GettingStarted: React.FC = () => (
               <Muted small>정적 페이지 · jQuery · 고도몰 스킨</Muted>
             </td>
             <td>
-              CDN CSS 한 줄 + 클래스 (<a href="#/html">HTML &amp; JS</a>)
+              CDN CSS 한 줄 + 클래스 (아래 HTML · JS 1~4)
             </td>
             <td>모양만 있는 컴포넌트(버튼·카드·뱃지·표·입력칸 등) · 토큰. 동작은 페이지 JS 로</td>
           </tr>
@@ -120,6 +120,7 @@ const GettingStarted: React.FC = () => (
     <Card name="doc-step" title="SCSS 믹스인 (선택)">
       <CodeBlock code={SCSS} />
     </Card>
+    <HtmlGuide />
     <Card name="doc-step" title="버전 올리기">
       <CodeBlock code={UPDATE} />
       <Muted as="p">
@@ -401,7 +402,7 @@ const Rules: React.FC = () => (
 );
 
 export const guideEntries = (themeKey: string): DocEntry[] => [
-  { id: 'start', group: 'Guide', title: 'Getting Started', summary: '설치부터 첫 화면까지 안내합니다.', Body: GettingStarted },
+  { id: 'start', group: 'Guide', title: 'Getting Started', summary: '설치부터 첫 화면까지 안내합니다. React 와 HTML·JS(CDN) 둘 다 다룹니다.', Body: GettingStarted },
   {
     id: 'tokens',
     group: 'Guide',
@@ -410,6 +411,5 @@ export const guideEntries = (themeKey: string): DocEntry[] => [
     Body: () => <Tokens themeKey={themeKey} />,
   },
   { id: 'rules', group: 'Guide', title: 'Design Rules', summary: '모양·클래스 이름·문구 원칙입니다.', Body: Rules },
-  { id: 'html', group: 'Guide', title: 'HTML & JS', summary: 'React 없이 HTML·JS 페이지에서 쓰는 방법입니다.', Body: HtmlGuide },
   { id: 'changelog', group: 'Changelog', title: 'Changelog', summary: '버전별 변경 기록입니다. 버전을 올리기 전에 확인하세요.', Body: Changelog },
 ];

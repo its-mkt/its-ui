@@ -151,14 +151,14 @@ const EXAMPLES: { title: string; react: string; html: string }[] = [
   },
 ];
 
+/** Getting Started 안의 HTML · JS 단계 — React 단계(1. 설치 · 2. 사용) 뒤에 이어 붙인다 */
 export const HtmlGuide: React.FC = () => (
   <>
-    <p className="doc-lead">
-      React 가 없는 페이지(정적 HTML, jQuery, 고도몰 스킨 등)에서는 <b>CSS 한 줄을 불러오고 HTML 에 its-ui 클래스를 붙여</b> 씁니다. 빌드·설치가
-      필요 없고, React 컴포넌트와 모양이 같습니다.
-    </p>
-
-    <Card name="doc-step" title="1. 불러오기">
+    <Card name="doc-step" title="1. 불러오기 (HTML · JS)">
+      <p>
+        React 가 없는 페이지(정적 HTML, jQuery, 고도몰 스킨 등)에서는 <b>CSS 한 줄을 불러오고 HTML 에 its-ui 클래스를 붙여</b> 씁니다. 빌드·설치가
+        필요 없고, React 컴포넌트와 모양이 같습니다.
+      </p>
       <CodeBlock code={LINK} />
       <Muted as="p">
         npm 에 올린 파일을 <ExtLink href="https://www.jsdelivr.com/package/npm/@its-mkt/its-ui">jsDelivr</ExtLink> 가 그대로 내려 줍니다.
@@ -169,7 +169,7 @@ export const HtmlGuide: React.FC = () => (
       </Notice>
     </Card>
 
-    <Card name="doc-step" title="2. 클래스 붙이기">
+    <Card name="doc-step" title="2. 클래스 붙이기 (HTML · JS)">
       <p>
         React 의 <code>{'<Button variant="primary">'}</code> 가 HTML 에서는 <code>{'<button class="its-btn acc">'}</code> 가 되는 식입니다. 아래
         HTML 을 그대로 복사해 씁니다 (미리보기도 같은 HTML 로 그렸습니다).
@@ -182,12 +182,12 @@ export const HtmlGuide: React.FC = () => (
       </Demo>
     ))}
 
-    <Card name="doc-step" title="3. 다크 모드 · 토큰">
+    <Card name="doc-step" title="3. 다크 모드 · 토큰 (HTML · JS)">
       <CodeBlock code={THEME} />
       <CodeBlock code={TOKENS} />
     </Card>
 
-    <Card name="doc-step" title="4. 동작은 페이지 JS 로">
+    <Card name="doc-step" title="4. 동작은 페이지 JS 로 (HTML · JS)">
       <p>
         its-ui CSS 는 모양만 줍니다. 열고 닫기·고르기 같은 동작은 페이지에서 JS 로 붙입니다 — 상태 클래스(<code>on</code>)나{' '}
         <code>hidden</code> 속성을 바꾸면 됩니다.
