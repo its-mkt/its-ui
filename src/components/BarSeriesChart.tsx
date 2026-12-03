@@ -84,6 +84,8 @@ export const BarSeriesChart: React.FC<BarSeriesChartProps> = ({
   const { ref: boxRef, width: W } = useElementWidth([labels.length]);
   const [hover, setHover] = useState<number | null>(null);
   const tapRef = useRef<number | null>(null);
+  /** 공용 #its-tip 을 지금 이 차트가 채우고 있는지 (다른 차트·TipHost 가 쓰는 중이면 건드리지 않으려고) */
+  const ownsTip = useRef(false);
 
   const n = values.length;
   const has = (i: number) => values[i] != null;
@@ -135,6 +137,7 @@ export const BarSeriesChart: React.FC<BarSeriesChartProps> = ({
       list.append(row);
       box.append(list);
     }
+    ownsTip.current = true;
     tip.classList.remove('desc');
     tip.replaceChildren(box);
     tip.style.opacity = '1';
@@ -154,9 +157,27 @@ export const BarSeriesChart: React.FC<BarSeriesChartProps> = ({
 
   const hideTip = () => {
     setHover(null);
+    tapRef.current = null;
+    if (!ownsTip.current) return;
+    ownsTip.current = false;
     const tip = document.getElementById('its-tip');
     if (tip) tip.style.opacity = '0';
   };
+
+  // 값이 바뀌면(연도 → 월 등) 예전 기간 툴팁·강조 띠를 지우고, 차트가 사라질 때도 띄워 둔 툴팁을 닫는다
+  // 배열이 새로 만들어져도 내용이 같으면 그대로 둔다 (부모가 다시 그릴 때마다 닫히지 않게)
+  const dataKey = JSON.stringify([labels, values]);
+  useEffect(() => {
+    hideTip();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dataKey]);
+  useEffect(
+    () => () => {
+      const tip = ownsTip.current ? document.getElementById('its-tip') : null;
+      if (tip) tip.style.opacity = '0';
+    },
+    []
+  );
 
   // 차트 밖을 누르면 (터치에서 첫 탭으로 띄운) 툴팁을 닫는다
   useEffect(() => {
@@ -180,7 +201,7 @@ export const BarSeriesChart: React.FC<BarSeriesChartProps> = ({
       showTip(i, undefined, e.currentTarget);
       return;
     }
-    tapRef.current = null;
+    hideTip();
     onSelect(i);
   };
 
@@ -327,11 +348,22 @@ export const BarSeriesChart: React.FC<BarSeriesChartProps> = ({
                   onKeyDown={(e) => {
                     if (onSelect && (e.key === 'Enter' || e.key === ' ')) {
                       e.preventDefault();
+                      hideTip();
                       onSelect(i);
                     }
                   }}
                 />
-              ) : null
+              ) : (
+                <rect
+                  key={i}
+                  className="its-bar-series-chart-hit empty"
+                  x={pl + i * bw}
+                  y={bandY}
+                  width={bw}
+                  height={bandH}
+                  onPointerMove={() => hover != null && hideTip()}
+                />
+              )
             )}
           </svg>
         )}

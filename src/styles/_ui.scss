@@ -1214,6 +1214,11 @@ p.its-text {
 }
 
 /* ── 탭 + 내용 패널 (Tabs) — 탭 줄은 TabBar 와 같은 .its-tabs, 패널은 키보드로 들어올 수 있다 ── */
+// keepMounted(forceMount)로 남겨 둔 안 고른 패널은 숨긴다. Radix 는 forceMount 면 hidden 을 붙이지 않는다
+.its-tabs-panel[data-state='inactive'] {
+  display: none;
+}
+
 .its-tabs-panel {
   // keepMounted 로 남겨 둔 숨은 패널
   &[hidden] {

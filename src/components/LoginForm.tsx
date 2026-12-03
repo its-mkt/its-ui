@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { icons, resolveIcon, type IconRef } from './Icon';
 import { TextInput } from './TextInput';
 import { Button, type ButtonProps } from './Button';
@@ -38,7 +38,7 @@ export interface LoginFormProps {
    * 기다리는 동안 버튼은 submittingLabel 로 바뀌고 막힌다
    */
   onSubmit: (values: LoginFormValues) => string | null | undefined | void | Promise<string | null | undefined | void>;
-  /** 아이디 칸에 미리 채울 값 (지난번 로그인한 이메일 등). 있으면 비밀번호 칸에 커서를 둔다 */
+  /** 아이디 칸에 미리 채울 값 (지난번 로그인한 이메일 등). 있으면 비밀번호 칸에 커서를 둔다. 나중에 들어와도 아직 아무것도 입력하지 않았으면 채운다 */
   initialId?: string;
   /** 아이디 칸 종류: text(기본, 광고 인사이트와 같음) · email(휴대폰에서 이메일 자판). 어느 쪽이든 브라우저 형식 검사 창은 띄우지 않는다 */
   idType?: 'email' | 'text';
@@ -50,6 +50,8 @@ export interface LoginFormProps {
   submitLabel?: string;
   /** 기다리는 동안 버튼 글자 (기본 '확인 중...') */
   submittingLabel?: string;
+  /** onSubmit 이 예외를 던졌을 때(네트워크 끊김 등) 보일 문구 (기본 '로그인하지 못했습니다. 잠시 뒤 다시 시도해 주세요.') */
+  failMessage?: React.ReactNode;
   /** 바깥에서 정한 오류 문구 (서버에서 세션이 끊겼을 때 등). onSubmit 이 돌려준 오류가 있으면 그것이 먼저 */
   error?: React.ReactNode;
   /** '비밀번호를 잊으셨나요?' 링크를 누르면 부른다. 없으면 링크를 그리지 않는다 */
@@ -79,6 +81,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
   passwordPlaceholder = '비밀번호',
   submitLabel = '로그인',
   submittingLabel = '확인 중...',
+  failMessage = '로그인하지 못했습니다. 잠시 뒤 다시 시도해 주세요.',
   error: outerError,
   onForgot,
   forgotLabel = '비밀번호를 잊으셨나요?',
@@ -91,6 +94,17 @@ export const LoginForm: React.FC<LoginFormProps> = ({
   const [password, setPassword] = useState('');
   const [error, setError] = useState<React.ReactNode>(null);
   const [submitting, setSubmitting] = useState(false);
+  const idRef = useRef<HTMLInputElement>(null);
+  const passwordRef = useRef<HTMLInputElement>(null);
+  /** 아이디 칸을 사용자가 직접 고쳤는지. 고쳤으면 나중에 들어온 initialId 로 덮지 않는다 */
+  const touched = useRef(false);
+
+  // 지난번 이메일을 나중에(저장소·서버에서) 불러온 경우: 손대지 않은 칸만 채우고, 아이디 칸에 있던 커서를 비밀번호로 옮긴다
+  useEffect(() => {
+    if (!initialId || touched.current) return;
+    setId(initialId);
+    if (document.activeElement === idRef.current) passwordRef.current?.focus();
+  }, [initialId]);
   const shown = error || outerError;
   const inputClass = cx('its-login-input', !!shown && 'err');
 
@@ -102,6 +116,9 @@ export const LoginForm: React.FC<LoginFormProps> = ({
     try {
       const res = await onSubmit({ id: id.trim(), password });
       if (res) setError(res);
+    } catch {
+      // 처리하지 못한 예외도 칸 아래에 알린다 (그냥 두면 아무 표시 없이 버튼만 돌아온다)
+      setError(failMessage);
     } finally {
       setSubmitting(false);
     }
@@ -111,6 +128,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
     <>
       <form className={cx('its-login-form', className)} onSubmit={submit} noValidate>
         <TextInput
+          ref={idRef}
           className={inputClass}
           type={idType}
           name="username"
@@ -119,10 +137,14 @@ export const LoginForm: React.FC<LoginFormProps> = ({
           aria-label={idPlaceholder}
           aria-invalid={shown ? true : undefined}
           value={id}
-          onChange={(e) => setId(e.target.value)}
+          onChange={(e) => {
+            touched.current = true;
+            setId(e.target.value);
+          }}
           autoFocus={!initialId}
         />
         <TextInput
+          ref={passwordRef}
           className={inputClass}
           type="password"
           name="password"
