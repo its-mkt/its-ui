@@ -8,6 +8,7 @@
 
 ### Added
 
+- `LoginForm` · `LoginError` · `LoginIcon`. 광고 인사이트 접속 화면·관리자 로그인 창의 비밀번호 로그인 폼(옮기면서 인증 처리는 빼고 `onSubmit` 이 돌려준 오류를 칸 아래에 보임, `initialId` · `idType` · `onForgot` · `error`). 클래스 `.its-login-*` (옛 `.gate-*` · `.btn-login`)
 - 패키지에 `LICENSE`(사내 전용, 아이티스 밖에서 쓰거나 복제·배포 금지)를 넣음. `package.json` license 는 그대로 `UNLICENSED`
 - `Tabs` — Radix Tabs 기반 탭 + 내용 패널(`items` · `value`/`defaultValue`/`onValueChange` · `aria-label` · `keepMounted`). 탭과 패널을 aria 로 잇고 ←→·Home·End 로 옮긴다. 탭 줄은 TabBar 와 같은 `.its-tabs`, 패널은 `.its-tabs-panel` · 타입 `TabsItem` (TabBar · TabButton 은 그대로)
 - `Slider` — Radix Slider 기반 값 고르기 막대(손잡이 하나·범위 `number[]` · `label` · `showValue` · `format` · `thumbLabels`). 클래스 `.its-slider*`

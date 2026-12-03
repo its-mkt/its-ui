@@ -82,6 +82,7 @@ export {
 
 // ── 입력·선택
 export { TextInput, type TextInputProps } from './components/TextInput';
+export { LoginForm, LoginError, LoginIcon, type LoginFormProps, type LoginFormValues } from './components/LoginForm';
 export { Field, Textarea, type FieldProps, type FieldControlProps, type TextareaProps } from './components/Field';
 export { Checkbox, type CheckboxProps } from './components/Checkbox';
 export { RadioGroup, type RadioGroupProps, type RadioOption } from './components/RadioGroup';

@@ -1187,4 +1187,65 @@ td > .its-empty {
   box-sizing: border-box;
 }
 
+/* ── 로그인 폼 (LoginForm) · 광고 인사이트 접속 화면·관리자 로그인 창의 .gate-* 와 같은 모양 ── */
+.its-login-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  background: var(--its-accbg);
+  border: 1px solid var(--its-acc);
+  color: var(--its-acc);
+}
 
+.its-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  // 아래에 찾기 링크 등이 붙을 때만 간격
+  &:not(:last-child) {
+    margin-bottom: 1rem;
+  }
+}
+
+.its-input.its-login-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: var(--its-fs-sm);
+  line-height: normal;
+  background: var(--its-bg);
+
+  &.err {
+    border-color: var(--its-err);
+  }
+}
+
+.its-login-error {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--its-fs-xs);
+  font-weight: 600;
+  color: var(--its-err);
+  text-align: left;
+}
+
+// 공용 .its-btn 높이(2rem) 대신 위 입력칸과 같은 높이로 맞춘다
+.its-btn.its-login-submit {
+  width: 100%;
+  height: 2.625rem;
+  padding: 0 1rem;
+  font-size: var(--its-fs-sm);
+  font-weight: 700;
+  border: none;
+}
+
+p.its-login-method {
+  margin: 0.75rem 0 0;
+  font-size: 0.8125rem;
+  text-align: center;
+}

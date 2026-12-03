@@ -72,6 +72,7 @@ import { IconDoc } from './iconDoc';
 import { SearchDialogDoc } from './searchDoc';
 import { KpiCardDoc, MultiChartDoc, RowBarsChartDoc } from './chartDoc';
 import { BarSeriesChartDoc } from './barSeriesDoc';
+import { LoginFormDoc } from './loginFormDoc';
 
 /* ───────── 버튼 ───────── */
 const ButtonDoc: React.FC = () => (
@@ -1929,6 +1930,7 @@ export const componentEntries: DocEntry[] = [
   { id: 'spinner', group: 'Feedback', title: 'Spinner', api: ['Spinner', 'Button loading'], summary: '잠깐 기다리는 동안 돌아가는 고리입니다.', Body: SpinnerDoc },
   { id: 'skeleton', group: 'Feedback', title: 'Skeleton', api: ['SkelBar', 'SkelTable', 'SkelList', 'SkelRows', 'SkelChartCard'], summary: '불러오는 동안 실제 모양대로 보이는 회색 자리표시입니다.', Body: SkelDoc },
   { id: 'button', group: 'Buttons', title: 'Button', api: ['Button', 'ButtonLink', 'ExtLink'], summary: '동작을 실행하거나 다른 곳으로 이동합니다.', Body: ButtonDoc },
+  { id: 'login-form', group: 'Forms', title: 'LoginForm', api: ['LoginForm', 'LoginError', 'LoginIcon'], summary: '아이디·비밀번호로 들어가는 로그인 폼입니다. 로그인 처리는 쓰는 쪽이 하고, 돌려준 오류를 칸 아래에 보입니다.', Body: LoginFormDoc },
   { id: 'field', group: 'Forms', title: 'Field', api: ['Field', 'TextInput', 'Textarea'], summary: '이름·도움말·오류를 한 묶음으로 보여 줍니다.', Body: FieldDoc },
   { id: 'checkbox', group: 'Forms', title: 'Checkbox', api: ['Checkbox'], summary: '여러 개를 함께 고릅니다.', Body: CheckboxDoc },
   { id: 'radio', group: 'Forms', title: 'RadioGroup', api: ['RadioGroup'], summary: '여럿 중 하나만 고릅니다.', Body: RadioDoc },

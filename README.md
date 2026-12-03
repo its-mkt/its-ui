@@ -61,7 +61,7 @@ CDN CSS 한 줄 + 클래스로 모양만 있는 컴포넌트(버튼·카드·뱃
 | Buttons | Button · ButtonLink · ExtLink · MoreButton · ShowMoreButton | 광고 인사이트 |
 | Buttons | CopyButton | 신규 |
 | Buttons | Toggle | Radix |
-| Forms | TextInput · Dropdown · SegmentedControl · MonthPicker · DatePicker | 광고 인사이트 |
+| Forms | TextInput · Dropdown · SegmentedControl · MonthPicker · DatePicker · LoginForm/LoginError/LoginIcon | 광고 인사이트 |
 | Forms | Field · Textarea · Checkbox · RadioGroup · Switch · Slider | Radix |
 | Overlay | Modal · Tooltip · TipHost · ActionMenu · SearchDialog | 광고 인사이트 |
 | Overlay | ConfirmDialog · Popover · Tip | Radix |
