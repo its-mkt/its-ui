@@ -31,6 +31,7 @@ export const LoginFormDoc: React.FC = () => {
       close();
     }}
     onForgot={() => setResetting(true)}
+    submitProps={{ 'data-btn': 'login-submit' }}   {/* 클릭 기록용 속성 */}
   />
 </Modal>`}
       >
@@ -52,6 +53,8 @@ export const LoginFormDoc: React.FC = () => {
               setOpen(false);
             }}
             onForgot={() => showToast('비밀번호 찾기 화면으로 넘어갑니다.')}
+            submitProps={{ 'data-btn': 'doc-login-submit' }}
+            forgotProps={{ 'data-btn': 'doc-login-forgot' }}
           />
         </Modal>
       </Demo>
@@ -86,12 +89,13 @@ export const LoginFormDoc: React.FC = () => {
         rows={[
           ['onSubmit', '({ id, password }) => string | void | Promise', '로그인 버튼을 누르면 부른다. 실패 문구를 돌려주면 칸 아래에 보이고, 아무것도 돌려주지 않으면 성공. 기다리는 동안 버튼이 막힌다'],
           ['initialId', 'string', '아이디 칸에 미리 채울 값. 있으면 비밀번호 칸에 커서'],
-          ['idType', "'email' | 'text'", '아이디 칸 종류', "'email'"],
+          ['idType', "'text' | 'email'", '아이디 칸 종류. email 은 휴대폰에서 이메일 자판 (어느 쪽이든 브라우저 형식 검사 창은 뜨지 않는다)', "'text'"],
           ['idPlaceholder · passwordPlaceholder', 'string', '칸 안내 글자 (스크린 리더 이름도 같다)', "'이메일' · '비밀번호'"],
           ['submitLabel · submittingLabel', 'string', '버튼 글자 · 기다리는 동안 글자', "'로그인' · '확인 중...'"],
           ['error', 'ReactNode', '바깥에서 정한 오류 (세션 끝남 등). onSubmit 이 돌려준 오류가 먼저'],
           ['onForgot · forgotLabel', '() => void · ReactNode', '비밀번호 찾기 링크. onForgot 이 없으면 그리지 않는다', "'비밀번호를 잊으셨나요?'"],
           ['children', 'ReactNode', '로그인 버튼 아래에 더 둘 것 (다른 로그인 방법 등)'],
+          ['submitProps · forgotProps', 'LoginButtonProps', '로그인 버튼 · 찾기 링크에 더 붙일 속성. 클릭 기록용 data-btn 등'],
           ['LoginIcon · icon', 'IconRef', '창 맨 위 동그란 아이콘', "'lock'"],
           ['LoginError · message', 'ReactNode', '빨간 오류 한 줄 (role="alert")'],
         ]}

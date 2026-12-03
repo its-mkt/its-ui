@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { icons, resolveIcon, type IconRef } from './Icon';
 import { TextInput } from './TextInput';
-import { Button } from './Button';
+import { Button, type ButtonProps } from './Button';
 import { cx } from '../utils/cx';
 
 /** 입력칸 아래 빨간 오류 한 줄 (role="alert"). LoginForm 이 쓰고, 가입·비밀번호 찾기처럼 직접 만든 폼에서도 쓴다 */
@@ -22,6 +22,9 @@ export const LoginIcon: React.FC<{ /** 아이콘. 세트 이름 또는 lucide �
   );
 };
 
+/** 버튼에 더 붙일 속성 (data-btn 같은 클릭 기록용 data-* 포함) */
+export type LoginButtonProps = Omit<ButtonProps, 'type' | 'onClick' | 'children' | 'variant'> & { [key: `data-${string}`]: string | undefined };
+
 export interface LoginFormValues {
   /** 아이디 칸 값 (앞뒤 공백을 뺀 값) */
   id: string;
@@ -37,7 +40,7 @@ export interface LoginFormProps {
   onSubmit: (values: LoginFormValues) => string | null | undefined | void | Promise<string | null | undefined | void>;
   /** 아이디 칸에 미리 채울 값 (지난번 로그인한 이메일 등). 있으면 비밀번호 칸에 커서를 둔다 */
   initialId?: string;
-  /** 아이디 칸 종류: email(기본, 이메일 자판) · text(사번 등) */
+  /** 아이디 칸 종류: text(기본, 광고 인사이트와 같음) · email(휴대폰에서 이메일 자판). 어느 쪽이든 브라우저 형식 검사 창은 띄우지 않는다 */
   idType?: 'email' | 'text';
   /** 아이디 칸 안내 글자 (기본 '이메일') */
   idPlaceholder?: string;
@@ -55,6 +58,10 @@ export interface LoginFormProps {
   forgotLabel?: React.ReactNode;
   /** 로그인 버튼 아래(찾기 링크 위)에 더 둘 것 (다른 로그인 방법 등) */
   children?: React.ReactNode;
+  /** 로그인 버튼에 더 붙일 속성 (data-btn 등) */
+  submitProps?: LoginButtonProps;
+  /** 비밀번호 찾기 링크에 더 붙일 속성 (data-btn 등) */
+  forgotProps?: LoginButtonProps;
   /** 폼(form)에 붙일 클래스 */
   className?: string;
 }
@@ -67,7 +74,7 @@ export interface LoginFormProps {
 export const LoginForm: React.FC<LoginFormProps> = ({
   onSubmit,
   initialId = '',
-  idType = 'email',
+  idType = 'text',
   idPlaceholder = '이메일',
   passwordPlaceholder = '비밀번호',
   submitLabel = '로그인',
@@ -76,6 +83,8 @@ export const LoginForm: React.FC<LoginFormProps> = ({
   onForgot,
   forgotLabel = '비밀번호를 잊으셨나요?',
   children,
+  submitProps,
+  forgotProps,
   className,
 }) => {
   const [id, setId] = useState(initialId);
@@ -100,7 +109,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
 
   return (
     <>
-      <form className={cx('its-login-form', className)} onSubmit={submit}>
+      <form className={cx('its-login-form', className)} onSubmit={submit} noValidate>
         <TextInput
           className={inputClass}
           type={idType}
@@ -126,14 +135,14 @@ export const LoginForm: React.FC<LoginFormProps> = ({
           autoFocus={!!initialId}
         />
         {shown && <LoginError message={shown} />}
-        <Button variant="primary" type="submit" className="its-login-submit" disabled={submitting}>
+        <Button {...submitProps} variant="primary" type="submit" className={cx('its-login-submit', submitProps?.className)} disabled={submitting || submitProps?.disabled}>
           {submitting ? submittingLabel : submitLabel}
         </Button>
         {children}
       </form>
       {onForgot && (
         <p className="its-login-method">
-          <Button variant="link" onClick={onForgot}>
+          <Button {...forgotProps} variant="link" onClick={onForgot}>
             {forgotLabel}
           </Button>
         </p>
