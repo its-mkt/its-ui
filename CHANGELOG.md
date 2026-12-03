@@ -4,7 +4,7 @@
 문서 사이트 Changelog 페이지가 이 파일을 그대로 보여 준다. 항목은 한 줄로 쓰고, 섹션은 `Added` · `Changed` · `Fixed` · `Removed` · `BREAKING` 만 쓴다.
 하위호환을 깨는 변경은 `BREAKING` 에 마이그레이션 방법과 함께 적는다.
 
-## Unreleased
+## 1.3.0 - 2026-12-03
 
 ### Added
 
