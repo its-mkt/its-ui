@@ -1,5 +1,7 @@
 import React, { useId } from 'react';
 import { Slider as SliderPrimitive } from 'radix-ui';
+import { cx } from '../utils/cx';
+import { useControllableState } from '../hooks/useControllableState';
 
 export interface SliderProps
   extends Omit<React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root>, 'children' | 'aria-label'> {
@@ -23,15 +25,10 @@ export const Slider = React.forwardRef<HTMLSpanElement, SliderProps>(
   ({ label, showValue, format = String, 'aria-label': ariaLabel, thumbLabels, className, value, defaultValue, onValueChange, min = 0, ...rest }, ref) => {
     const labelId = useId();
     // 값 글자를 보여 주려면 지금 값을 알아야 한다 — 밖에서 다루지 않으면 안에서 따라간다
-    const [inner, setInner] = React.useState<number[]>(defaultValue ?? [min]);
-    const current = value ?? inner;
-    const handleChange = (v: number[]) => {
-      if (value === undefined) setInner(v);
-      onValueChange?.(v);
-    };
+    const [current, setCurrent] = useControllableState(value, defaultValue ?? [min], onValueChange);
     const valueText = current.map(format).join(' – ');
     return (
-      <div className={`its-slider-wrap${rest.disabled ? ' disabled' : ''}${className ? ` ${className}` : ''}`}>
+      <div className={cx('its-slider-wrap', rest.disabled && 'disabled', className)}>
         {(label != null || showValue) && (
           <div className="its-slider-head">
             <span id={labelId}>{label}</span>
@@ -42,9 +39,8 @@ export const Slider = React.forwardRef<HTMLSpanElement, SliderProps>(
           {...rest}
           ref={ref}
           min={min}
-          value={value}
-          defaultValue={defaultValue}
-          onValueChange={handleChange}
+          value={current}
+          onValueChange={setCurrent}
           className="its-slider"
         >
           <SliderPrimitive.Track className="its-slider-track">

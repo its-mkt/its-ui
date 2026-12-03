@@ -1,6 +1,8 @@
 import React from 'react';
 import { Collapsible as CollapsiblePrimitive } from 'radix-ui';
 import { icons } from './Icon';
+import { cx } from '../utils/cx';
+import { useControllableState } from '../hooks/useControllableState';
 
 export interface CollapsibleProps {
   /** 기본 펼침 버튼의 글자 — "자세히 보기" */
@@ -36,18 +38,13 @@ export const Collapsible: React.FC<CollapsibleProps> = ({
   children,
   className,
 }) => {
-  const [inner, setInner] = React.useState(defaultOpen ?? false);
-  const isOpen = open ?? inner;
-  const handleChange = (v: boolean) => {
-    if (open === undefined) setInner(v);
-    onOpenChange?.(v);
-  };
+  const [isOpen, setOpen] = useControllableState(open, defaultOpen ?? false, onOpenChange);
   return (
     <CollapsiblePrimitive.Root
       open={isOpen}
-      onOpenChange={handleChange}
+      onOpenChange={setOpen}
       disabled={disabled}
-      className={`its-collapsible${className ? ` ${className}` : ''}`}
+      className={cx('its-collapsible', className)}
     >
       <CollapsiblePrimitive.Trigger asChild>
         {trigger ?? (

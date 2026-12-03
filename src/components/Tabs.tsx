@@ -45,7 +45,7 @@ export const Tabs: React.FC<TabsProps> = ({
 }) => (
   <TabsPrimitive.Root
     value={value}
-    defaultValue={value === undefined ? (defaultValue ?? items[0]?.value) : undefined}
+    defaultValue={defaultValue ?? items[0]?.value}
     onValueChange={onValueChange}
     className={className}
   >

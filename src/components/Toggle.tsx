@@ -1,9 +1,10 @@
 import React from 'react';
 import { Toggle as TogglePrimitive } from 'radix-ui';
 import { resolveIcon, type IconRef } from './Icon';
+import { cx } from '../utils/cx';
 
 export interface ToggleProps extends React.ComponentPropsWithoutRef<typeof TogglePrimitive.Root> {
-  /** 크기 — md(기본, 높이 2rem) · sm(1.75rem, 표 위 도구 줄) */
+  /** 크기 — md(기본, 높이 2rem) · sm(1.75rem, 표 위 도구 줄 — Button size="xs" 와 같은 높이) */
   size?: 'md' | 'sm';
   /** 함께 표시할 아이콘 — 세트 이름('filter') 또는 lucide 아이콘 */
   icon?: IconRef;
@@ -22,7 +23,7 @@ export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
       <TogglePrimitive.Root
         {...rest}
         ref={ref}
-        className={`its-toggle${size === 'sm' ? ' sm' : ''}${iconOnly ? ' ic' : ''}${className ? ` ${className}` : ''}`}
+        className={cx('its-btn its-toggle', size === 'sm' && 'its-btn-xs', iconOnly ? 'ic' : Glyph && 'its-btn-icon', className)}
       >
         {Glyph && <Glyph size={size === 'sm' ? '0.875rem' : '1rem'} aria-hidden="true" />}
         {children != null && children !== false && !(iconOnly && Glyph) && (Glyph ? <span>{children}</span> : children)}
