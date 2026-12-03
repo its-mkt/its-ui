@@ -690,6 +690,12 @@ th.its-num.its-sortable {
       color: var(--its-ink2);
     }
 
+    // 휴대폰: « ‹ 번호 5개 › » 9칸이 390px 폭 카드 안에 들어가게 폭만 줄인다 (누르는 높이는 touch-target 이 44px 로 넓힌다)
+    @include mixins.mobile {
+      min-width: 1.75rem;
+      padding: 0 0.25rem;
+    }
+
     @include mixins.touch-target($axis: y);
   }
 

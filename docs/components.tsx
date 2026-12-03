@@ -1154,9 +1154,14 @@ const PaginationDoc: React.FC = () => {
       <Demo title="페이지 이동"
         code={`
 <Pagination page={page} totalPages={20} onChange={setPage} />
-{/* [‹] 1 … 4 5 [6] 7 8 … 20 [›] */}`}
+{/* [«] [‹] 4 5 [6] 7 8 [›] [»] — 번호는 현재 페이지 주변 5개 */}`}
       >
         <Pagination page={p} totalPages={20} onChange={setP} />
+      </Demo>
+      <Demo title="처음·끝 버튼 없이 · 번호 3개"
+        code={`<Pagination page={page} totalPages={20} onChange={setPage} showFirstLast={false} delta={1} />`}
+      >
+        <Pagination page={p} totalPages={20} onChange={setP} showFirstLast={false} delta={1} />
       </Demo>
       <Demo title="불러오는 중 — 잠시 막기"
         code={`<Pagination page={page} totalPages={20} onChange={setPage} disabled={loading} aria-label="변환 내역 페이지" />`}
@@ -1167,7 +1172,8 @@ const PaginationDoc: React.FC = () => {
         rows={[
           ['page · totalPages', 'number', '현재 페이지(1부터) · 전체 페이지 수'],
           ['onChange', '(page) => void', '페이지를 바꿀 때'],
-          ['delta', 'number', '현재 페이지 양옆으로 보여 줄 번호 수', '2'],
+          ['delta', 'number', '현재 페이지 양옆 번호 수 — 번호는 2×delta+1 개씩 (끝 근처에서는 한쪽으로 채움)', '2'],
+          ['showFirstLast', 'boolean', '« 처음 · » 끝 버튼', 'true'],
           ['hideOnSinglePage', 'boolean', '전체가 1쪽뿐이면 그리지 않는다', 'false'],
           ['aria-label', 'string', '이 페이지 이동의 이름 (스크린 리더) — 한 화면에 여럿이면 구분', "'페이지 이동'"],
           ['disabled', 'boolean', '불러오는 중처럼 잠시 모든 버튼을 막는다', 'false'],

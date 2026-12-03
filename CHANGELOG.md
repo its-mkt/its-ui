@@ -12,9 +12,11 @@
 - `Slider` — Radix Slider 기반 값 고르기 막대(손잡이 하나·범위 `number[]` · `label` · `showValue` · `format` · `thumbLabels`). 클래스 `.its-slider*`
 - `Collapsible` — Radix Collapsible 기반 하나만 접고 펴기(`label` · `openLabel` · `trigger` 로 버튼 바꾸기 · `open`/`defaultOpen`). 클래스 `.its-collapsible*`
 - `Toggle` — Radix Toggle 기반 켜고 끄는 버튼(`pressed`/`defaultPressed` · `size` · `icon` · `iconOnly`). 클래스 `.its-toggle`
+- `Pagination` `showFirstLast`(« 처음 · » 끝 버튼, 기본 true) · 아이콘 세트 `icons.chevronsLeft` `icons.chevronsRight`
 
 ### Changed
 
+- `Pagination` 모양을 `« ‹ 4 5 [6] 7 8 › »` 로 바꿈 — 처음·끝 번호와 … 대신 « » 버튼을 두고, 번호는 현재 페이지 주변 2×`delta`+1 개(기본 5개)를 늘 같은 개수로 보인다(처음·끝 근처에서는 한쪽으로 채움). props 는 그대로. `.its-pagination-ellipsis` 는 더 그리지 않는다 (규칙은 남겨 둠)
 - `.its-tabs` 탭 버튼이 `.on` 과 함께 `[data-state='active']`(Radix Tabs)도 선택 모양으로 그린다
 
 ### BREAKING
