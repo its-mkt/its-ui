@@ -1108,7 +1108,7 @@ a.its-action-menu-item {
     transition: color 0.12s, border-color 0.12s;
     white-space: nowrap;
 
-    &:hover:not(.on):not(:disabled) {
+    &:hover:not(.on):not([data-state='active']):not(:disabled) {
       color: var(--its-ink);
       border-bottom-color: var(--its-line2);
     }
@@ -1119,7 +1119,8 @@ a.its-action-menu-item {
       cursor: default;
     }
 
-    &.on {
+    &.on,
+    &[data-state='active'] {
       color: var(--its-acctx);
       font-weight: 600;
       border-bottom-color: var(--its-acc);

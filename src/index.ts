@@ -59,6 +59,7 @@ export { ConfirmDialog, type ConfirmDialogProps } from './components/ConfirmDial
 export { Popover, type PopoverProps } from './components/Popover';
 export { Accordion, type AccordionProps, type AccordionItem } from './components/Accordion';
 export { Separator, type SeparatorProps } from './components/Separator';
+export { Collapsible, type CollapsibleProps } from './components/Collapsible';
 
 // ── 알림·피드백
 export { Notice, type NoticeProps } from './components/Notice';
@@ -85,9 +86,12 @@ export { Field, Textarea, type FieldProps, type FieldControlProps, type Textarea
 export { Checkbox, type CheckboxProps } from './components/Checkbox';
 export { RadioGroup, type RadioGroupProps, type RadioOption } from './components/RadioGroup';
 export { Switch, type SwitchProps } from './components/Switch';
+export { Slider, type SliderProps } from './components/Slider';
+export { Toggle, type ToggleProps } from './components/Toggle';
 export { Dropdown, type DropdownProps, type DropdownOption, type DropdownGroup, type DropdownItem } from './components/Dropdown';
 export { SegmentedControl, type SegmentedControlProps, type SegmentOption } from './components/SegmentedControl';
 export { TabBar, TabButton, type TabBarProps, type TabButtonProps } from './components/TabButton';
+export { Tabs, type TabsProps, type TabsItem } from './components/Tabs';
 export { Pagination, type PaginationProps } from './components/Pagination';
 export {
   ActionMenu,

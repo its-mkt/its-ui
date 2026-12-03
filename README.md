@@ -35,13 +35,15 @@ SCSS 믹스인(반응형 기준 폭·터치 영역)은 `@use '@its-mkt/its-ui/sc
 |---|---|---|
 | App Shell | AppShell · AppHeader · AppBrand · AppSidebar · NavSection · NavItem · HeaderNav · useAppShell | 신규 |
 | Layout | Card | 광고 인사이트 |
-| Layout | Accordion · Separator | Radix |
+| Layout | Accordion · Collapsible · Separator | Radix |
 | Navigation | TabBar/TabButton · Pagination | 광고 인사이트 |
 | Navigation | AnchorNav | 신규 |
+| Navigation | Tabs | Radix |
 | Buttons | Button · ButtonLink · ExtLink · MoreButton · ShowMoreButton | 광고 인사이트 |
 | Buttons | CopyButton | 신규 |
+| Buttons | Toggle | Radix |
 | Forms | TextInput · Dropdown · SegmentedControl · MonthPicker · DatePicker | 광고 인사이트 |
-| Forms | Field · Textarea · Checkbox · RadioGroup · Switch | Radix |
+| Forms | Field · Textarea · Checkbox · RadioGroup · Switch · Slider | Radix |
 | Overlay | Modal · Tooltip · TipHost · ActionMenu · SearchDialog | 광고 인사이트 |
 | Overlay | ConfirmDialog · Popover · Tip | Radix |
 | Data Display | StatusBadge · Chip · Avatar · 표(Th · SortableTh · SortIcon · NumTd · TotalRow · EmptyRow) | 광고 인사이트 |

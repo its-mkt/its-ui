@@ -4,6 +4,19 @@
 문서 사이트 Changelog 페이지가 이 파일을 그대로 보여 준다 — 항목은 한 줄로 쓰고, 섹션은 `Added` · `Changed` · `Fixed` · `Removed` · `BREAKING` 만 쓴다.
 하위호환을 깨는 변경은 `BREAKING` 에 마이그레이션 방법과 함께 적는다.
 
+## Unreleased
+
+### Added
+
+- `Tabs` — Radix Tabs 기반 탭 + 내용 패널(`items` · `value`/`defaultValue`/`onValueChange` · `aria-label` · `keepMounted`). 탭과 패널을 aria 로 잇고 ←→·Home·End 로 옮긴다. 탭 줄은 TabBar 와 같은 `.its-tabs`, 패널은 `.its-tabs-panel` · 타입 `TabsItem` (TabBar · TabButton 은 그대로)
+- `Slider` — Radix Slider 기반 값 고르기 막대(손잡이 하나·범위 `number[]` · `label` · `showValue` · `format` · `thumbLabels`). 클래스 `.its-slider*`
+- `Collapsible` — Radix Collapsible 기반 하나만 접고 펴기(`label` · `openLabel` · `trigger` 로 버튼 바꾸기 · `open`/`defaultOpen`). 클래스 `.its-collapsible*`
+- `Toggle` — Radix Toggle 기반 켜고 끄는 버튼(`pressed`/`defaultPressed` · `size` · `icon` · `iconOnly`). 클래스 `.its-toggle`
+
+### Changed
+
+- `.its-tabs` 탭 버튼이 `.on` 과 함께 `[data-state='active']`(Radix Tabs)도 선택 모양으로 그린다
+
 ## 1.2.0 — 2026-12-01
 
 ### Added

@@ -9,6 +9,7 @@ import {
   Card,
   Checkbox,
   Chip,
+  Collapsible,
   Code,
   CompareLegend,
   ConfirmDialog,
@@ -40,6 +41,7 @@ import {
   SegmentedControl,
   Separator,
   ShowMoreButton,
+  Slider,
   showToast,
   SkelBar,
   SkelList,
@@ -51,11 +53,13 @@ import {
   Switch,
   TabBar,
   TabButton,
+  Tabs,
   Text,
   TextInput,
   Textarea,
   Th,
   Tip,
+  Toggle,
   Tooltip,
   TotalRow,
   useSort,
@@ -967,8 +971,34 @@ const TabsDoc: React.FC = () => {
   const [tab, setTab] = useState('all');
   return (
     <>
-      <Usage when={['같은 화면 안에서 내용 묶음을 바꿀 때', '묶음마다 건수를 보여 줄 때']} not={['값 하나를 고름 → SegmentedControl']} />
-      <Demo title="개수 붙은 탭"
+      <Usage
+        when={['같은 화면 안에서 내용 묶음을 바꿀 때', '묶음마다 건수를 보여 줄 때']}
+        not={['값 하나를 고름 → SegmentedControl', '탭이 주소·필터 값에 묶여 내용을 직접 바꿈 → TabBar · TabButton']}
+      />
+      <Demo title="탭 + 내용 패널"
+        code={`
+<Tabs
+  aria-label="견적 상태"
+  items={[
+    { value: 'all', label: '전체', count: 128, content: <p>전체 견적 128건</p> },
+    { value: 'new', label: '신규', count: 12, content: <p>새로 들어온 견적 12건</p> },
+    { value: 'done', label: '완료', count: 0, content: <p>완료된 견적이 없습니다.</p>, disabled: true },
+  ]}
+/>
+{/* 탭을 누르거나 ←→ 로 옮긴다. 밖에서 다룰 때: value · onValueChange */}`}
+      >
+        <div style={{ width: '100%' }}>
+          <Tabs
+            aria-label="견적 상태"
+            items={[
+              { value: 'all', label: '전체', count: 128, content: <Text tone="sub">전체 견적 128건</Text> },
+              { value: 'new', label: '신규', count: 12, content: <Text tone="sub">새로 들어온 견적 12건</Text> },
+              { value: 'done', label: '완료', count: 0, content: <Text tone="sub">완료된 견적이 없습니다.</Text>, disabled: true },
+            ]}
+          />
+        </div>
+      </Demo>
+      <Demo title="탭만 그리기 (TabBar)"
         code={`
 <TabBar>
   <TabButton active={tab === 'all'} label="전체" count={128} onClick={() => setTab('all')} />
@@ -986,10 +1016,131 @@ const TabsDoc: React.FC = () => {
       </Demo>
       <PropsTable
         rows={[
+          ['Tabs items', 'TabsItem[]', '{ value, label, count?, content, disabled? }'],
+          ['Tabs value · defaultValue · onValueChange', 'string', '고른 탭 (없으면 첫 탭)'],
+          ['Tabs aria-label', 'string', '무엇을 나누는 탭인지'],
+          ['Tabs keepMounted', 'boolean', '숨긴 탭 내용도 남겨 둠 (입력 값 지키기)'],
           ['TabButton active', 'boolean', '선택된 탭'],
           ['TabButton label', 'ReactNode', '탭 이름'],
           ['TabButton count', 'number', '오른쪽 건수 (0 도 표시)'],
           ['TabBar className · ref', 'string · Ref', '탭 바에 덧붙일 클래스 · 가로 스크롤 계산용'],
+        ]}
+      />
+    </>
+  );
+};
+
+const SliderDoc: React.FC = () => {
+  const [ratio, setRatio] = useState([60]);
+  return (
+    <>
+      <Usage when={['비율·금액 범위처럼 대략 값을 끌어서 고를 때', '최솟값~최댓값 범위 필터']} not={['정확한 숫자를 넣어야 함 → TextInput']} />
+      <Demo title="값 하나·범위"
+        code={`
+<Slider label="예산 비중" showValue format={(v) => \`\${v}%\`} value={ratio} onValueChange={setRatio} />
+<Slider label="클릭률 범위" showValue format={(v) => \`\${v}%\`} defaultValue={[2, 8]} min={0} max={10} step={0.5}
+  thumbLabels={['최소 클릭률', '최대 클릭률']} />`}
+      >
+        <div style={{ display: 'grid', gap: '1.25rem', width: '100%', maxWidth: '22rem' }}>
+          <Slider label="예산 비중" showValue format={(v) => `${v}%`} value={ratio} onValueChange={setRatio} />
+          <Slider
+            label="클릭률 범위"
+            showValue
+            format={(v) => `${v}%`}
+            defaultValue={[2, 8]}
+            min={0}
+            max={10}
+            step={0.5}
+            thumbLabels={['최소 클릭률', '최대 클릭률']}
+          />
+          <Slider label="사용할 수 없음" defaultValue={[30]} disabled />
+        </div>
+      </Demo>
+      <PropsTable
+        rows={[
+          ['value · defaultValue · onValueChange', 'number[]', '[50] 손잡이 하나 · [20, 80] 범위'],
+          ['min · max · step', 'number', '범위와 한 칸', '0 · 100 · 1'],
+          ['label', 'ReactNode', '막대 위 이름'],
+          ['showValue', 'boolean', '오른쪽 위에 지금 값'],
+          ['format', '(v) => string', '값 글자 모양 (스크린 리더도 읽음)'],
+          ['thumbLabels', 'string[]', '범위의 손잡이마다 이름'],
+          ['aria-label', 'string', 'label 이 없을 때 손잡이 이름'],
+          ['onValueCommit', '(v) => void', '손을 뗐을 때 한 번 (조회 요청은 여기서)'],
+          ['disabled', 'boolean', '움직일 수 없음'],
+        ]}
+      />
+    </>
+  );
+};
+
+const CollapsibleDoc: React.FC = () => (
+  <>
+    <Usage when={['"자세히 보기"·고급 설정처럼 한 덩어리를 숨겨 둘 때']} not={['같은 모양 항목이 여럿 → Accordion']} />
+    <Demo title="자세히 보기·버튼 바꾸기"
+      code={`
+<Collapsible label="자세히 보기" openLabel="접기">
+  <p>집계 기준: 광고 계정 시간대 기준 하루 단위.</p>
+</Collapsible>
+
+<Collapsible trigger={<Button size="xs" icon="filter">고급 필터</Button>}>
+  …
+</Collapsible>`}
+    >
+      <div style={{ display: 'grid', gap: '1rem', width: '100%' }}>
+        <Collapsible label="자세히 보기" openLabel="접기">
+          <Text tone="sub">집계 기준: 광고 계정 시간대 기준 하루 단위. 전날 데이터는 매일 오전 6시에 들어옵니다.</Text>
+        </Collapsible>
+        <Collapsible trigger={<Button size="xs" icon="filter">고급 필터</Button>}>
+          <div style={{ display: 'grid', gap: '0.5rem' }}>
+            <Checkbox label="중지된 캠페인 포함" />
+            <Checkbox label="비용 0원 제외" defaultChecked />
+          </div>
+        </Collapsible>
+      </div>
+    </Demo>
+    <PropsTable
+      rows={[
+        ['label', 'ReactNode', '기본 버튼 글자', "'자세히 보기'"],
+        ['openLabel', 'ReactNode', '펼쳤을 때 버튼 글자'],
+        ['trigger', 'ReactElement', '기본 버튼 대신 쓸 요소 (Button 등)'],
+        ['open · defaultOpen · onOpenChange', 'boolean', '펼친 상태'],
+        ['disabled', 'boolean', '펼칠 수 없음'],
+        ['children', 'ReactNode', '펼치면 보이는 내용'],
+      ]}
+    />
+  </>
+);
+
+const ToggleDoc: React.FC = () => {
+  const [total, setTotal] = useState(true);
+  return (
+    <>
+      <Usage
+        when={['눌러 둔 상태가 남는 버튼 하나 — 합계 줄 보기·필터 켜기']}
+        not={['여럿 중 하나 고르기 → SegmentedControl', '설정 켜고 끄기 → Switch', '한 번 실행 → Button']}
+      />
+      <Demo title="글자·아이콘·작은 크기"
+        code={`
+<Toggle pressed={total} onPressedChange={setTotal}>합계 줄 보기</Toggle>
+<Toggle icon="filter" defaultPressed>필터</Toggle>
+<Toggle icon="lock" iconOnly aria-label="열 고정" />
+<Toggle size="sm">작게</Toggle>`}
+      >
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
+          <Toggle pressed={total} onPressedChange={setTotal}>합계 줄 보기</Toggle>
+          <Toggle icon="filter" defaultPressed>필터</Toggle>
+          <Toggle icon="lock" iconOnly aria-label="열 고정" />
+          <Toggle size="sm">작게</Toggle>
+          <Toggle disabled>사용할 수 없음</Toggle>
+        </div>
+      </Demo>
+      <PropsTable
+        rows={[
+          ['pressed · defaultPressed · onPressedChange', 'boolean', '켜짐 상태 (aria-pressed)'],
+          ['size', "'md' | 'sm'", '높이 2rem · 1.75rem', "'md'"],
+          ['icon', 'IconName | LucideIcon', '함께 둘 아이콘'],
+          ['iconOnly', 'boolean', '아이콘만 (aria-label 필수)'],
+          ['disabled', 'boolean', '누를 수 없음'],
         ]}
       />
     </>
@@ -1758,6 +1909,7 @@ export const componentEntries: DocEntry[] = [
     Body: SearchDialogDoc,
   },
   { id: 'accordion', group: 'Layout', title: 'Accordion', api: ['Accordion'], summary: '긴 내용을 접고 펼칩니다.', Body: AccordionDoc },
+  { id: 'collapsible', group: 'Layout', title: 'Collapsible', api: ['Collapsible'], summary: '한 덩어리를 "자세히 보기"로 접어 둡니다.', Body: CollapsibleDoc },
   { id: 'separator', group: 'Layout', title: 'Separator', api: ['Separator'], summary: '묶음 사이를 가로·세로 줄로 나눕니다.', Body: SeparatorDoc },
   { id: 'notice', group: 'Feedback', title: 'Notice', api: ['Notice'], summary: '화면 안에 계속 보이는 결과·경고입니다.', Body: NoticeDoc },
   { id: 'toast', group: 'Feedback', title: 'Toast', api: ['showToast', 'ToastHost'], summary: '잠깐 떴다 사라지는 결과 알림입니다.', Body: ToastDoc },
@@ -1773,7 +1925,9 @@ export const componentEntries: DocEntry[] = [
   { id: 'switch', group: 'Forms', title: 'Switch', api: ['Switch'], summary: '누르는 즉시 켜고 끕니다.', Body: SwitchDoc },
   { id: 'dropdown', group: 'Forms', title: 'Dropdown', api: ['Dropdown'], summary: '목록에서 값 하나를 고릅니다.', Body: DropdownDoc },
   { id: 'segmented', group: 'Forms', title: 'SegmentedControl', api: ['SegmentedControl'], summary: '짧은 선택지를 바로 바꿉니다.', Body: SegDoc },
-  { id: 'tabs', group: 'Navigation', title: 'Tabs', api: ['TabBar', 'TabButton'], summary: '같은 화면 안에서 내용 묶음을 바꿉니다.', Body: TabsDoc },
+  { id: 'tabs', group: 'Navigation', title: 'Tabs', api: ['Tabs', 'TabBar', 'TabButton'], summary: '같은 화면 안에서 내용 묶음을 바꿉니다.', Body: TabsDoc },
+  { id: 'slider', group: 'Forms', title: 'Slider', api: ['Slider'], summary: '막대를 끌어 값이나 범위를 고릅니다.', Body: SliderDoc },
+  { id: 'toggle', group: 'Buttons', title: 'Toggle', api: ['Toggle'], summary: '눌러 둔 상태가 남는 켜고 끄는 버튼입니다.', Body: ToggleDoc },
   { id: 'pagination', group: 'Navigation', title: 'Pagination', api: ['Pagination'], summary: '긴 목록을 페이지로 나눠 이동합니다.', Body: PaginationDoc },
   { id: 'more', group: 'Buttons', title: 'MoreButton', api: ['MoreButton', 'ShowMoreButton'], summary: '목록 아래에서 나머지를 펼치고 접습니다.', Body: MoreDoc },
   { id: 'date-pickers', group: 'Forms', title: 'Date Pickers', api: ['MonthPicker', 'DatePicker'], summary: '기준월과 하루·기간을 고릅니다.', Body: PickerDoc },
