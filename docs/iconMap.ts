@@ -26,6 +26,7 @@ export const ICON_MAP: { lucide: string; to: string | null; usedIn: string[] }[]
   { lucide: "Eye", to: "show", usedIn: ["pagefy"] },
   { lucide: "FileSpreadsheet", to: "spreadsheet", usedIn: ["analytics"] },
   { lucide: "FileText", to: "file", usedIn: ["광고 인사이트"] },
+  { lucide: "FileUp", to: "fileUpload", usedIn: ["pagefy"] },
   { lucide: "FolderOpen", to: "folder", usedIn: ["pagefy"] },
   { lucide: "Info", to: "info", usedIn: ["광고 인사이트","pagefy"] },
   { lucide: "Lock", to: "lock", usedIn: ["광고 인사이트","pagefy"] },

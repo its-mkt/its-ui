@@ -21,6 +21,10 @@ import {
   EmptyState,
   ExtLink,
   Field,
+  FileDrop,
+  LiveStatus,
+  SaveBar,
+  NumberInput,
   Heading,
   Kbd,
   Legend,
@@ -62,6 +66,9 @@ import {
   Toggle,
   Tooltip,
   TotalRow,
+  TableFootnote,
+  GroupAccordionRow,
+  GroupChildRow,
   useSort,
   type DayRange,
 } from '../src';
@@ -73,6 +80,7 @@ import { SearchDialogDoc } from './searchDoc';
 import { KpiCardDoc, MultiChartDoc, RowBarsChartDoc } from './chartDoc';
 import { BarSeriesChartDoc } from './barSeriesDoc';
 import { LoginFormDoc } from './loginFormDoc';
+import { RankBarsDoc } from './rankBarsDoc';
 
 /* ───────── 버튼 ───────── */
 const ButtonDoc: React.FC = () => (
@@ -134,9 +142,9 @@ const ButtonDoc: React.FC = () => (
         ['size', "'md' | 'sm' | 'xs'", '높이 32px · 32px(작은 글자 아이콘) · 28px', "'md'"],
         ['ButtonLink target', 'string', '다른 사이트 주소(http·https)면 새 탭, 같은 사이트 안 주소는 그 자리에서 연다', '주소에 따라'],
         ['ref', 'Ref', 'button(ButtonLink 는 a) 요소로 간다'],
-        ['icon', 'IconName | LucideIcon', '함께 표시할 아이콘 — 세트 이름("add") 또는 lucide 아이콘'],
+        ['icon', 'IconName | LucideIcon', '함께 표시할 아이콘. 세트 이름("add") 또는 lucide 아이콘'],
         ['iconPosition', "'start' | 'end'", 'end 는 "열기 ↗" 처럼 글자 뒤', "'start'"],
-        ['iconOnly', 'boolean', '아이콘만 — aria-label 필수'],
+        ['iconOnly', 'boolean', '아이콘만. aria-label 필수'],
         ['…', 'button 속성', 'onClick · disabled · type 등 그대로 (type 기본 button)'],
       ]}
     />
@@ -165,10 +173,10 @@ const CardDoc: React.FC = () => (
       rows={[
         ['name', 'string', 'its-card-{name} 클래스와 data-card 값 (화면별 덧입히기·테스트용, 없어도 된다)'],
         ['title', 'ReactNode', '카드 제목 (h3)'],
-        ['subtitle', 'ReactNode', '제목 옆 흐린 보조 글자 — 괄호까지 넣어 준다'],
+        ['subtitle', 'ReactNode', '제목 옆 흐린 보조 글자. 괄호까지 넣어 준다'],
         ['tools', 'ReactNode', '제목 줄 오른쪽 끝 도구 (구간 선택 등)'],
         ['tableWrap', 'boolean', '넓은 표를 가로 스크롤로 감싼다'],
-        ['as', "'div' | 'section' | 'article'", '감싸는 태그 — 제목 있는 구역은 section, 혼자 읽히는 글은 article', "'div'"],
+        ['as', "'div' | 'section' | 'article'", '감싸는 태그. 제목 있는 구역은 section, 혼자 읽히는 글은 article', "'div'"],
         ['ref · …div 속성', 'Ref<HTMLElement> · HTMLAttributes', 'ref 를 바깥 요소로 넘기고 id·aria-*·tabIndex 등 나머지 속성을 그대로 붙인다'],
       ]}
     />
@@ -231,7 +239,7 @@ const [open, setOpen] = useState(false);
           </div>
         </Modal>
       </Demo>
-      <Demo title="넓은 창 — 설명 · 드롭다운 (Esc 는 목록만 닫는다)"
+      <Demo title="넓은 창 (설명·드롭다운, Esc 는 목록만 닫음)"
         code={`
 <Modal
   open={open}
@@ -275,11 +283,11 @@ const [open, setOpen] = useState(false);
       </Demo>
       <PropsTable
         rows={[
-          ['open', 'boolean', '열려 있는지 — false 면 그리지 않는다'],
+          ['open', 'boolean', '열려 있는지. false 면 그리지 않는다'],
           ['onClose', '() => void', '바탕·닫기 버튼·Esc 로 닫을 때'],
-          ['title', 'ReactNode', '창 제목 — 맨 위 h2 로 그리고 창 이름으로 잇는다'],
+          ['title', 'ReactNode', '창 제목. 맨 위 h2 로 그리고 창 이름으로 잇는다'],
           ['labelledBy', 'string', '제목을 직접 그릴 때 그 요소의 id (title 을 주면 필요 없다)'],
-          ['description', 'ReactNode', '제목 아래 흐린 설명 — 창 설명(aria-describedby)으로 잇는다'],
+          ['description', 'ReactNode', '제목 아래 흐린 설명. 창 설명(aria-describedby)으로 잇는다'],
           ['size', "'md' | 'lg' | 'full'", 'md 26rem 가운데 정렬 · lg 34rem 왼쪽 정렬 · full 화면 가장자리 1.25rem 만 남기고 덮음', "'md'"],
           ['dismissible', 'boolean', 'false 면 닫기 버튼·Esc·바탕 클릭으로 닫지 않는다', 'true'],
           ['className · backdropClassName', 'string', '카드·바탕에 덧붙일 클래스'],
@@ -354,11 +362,11 @@ const ConfirmDoc: React.FC = () => {
         rows={[
           ['open · onOpenChange', 'boolean · (open) => void', '열림 상태'],
           ['title', 'ReactNode', '할 일을 묻는 제목'],
-          ['description', 'ReactNode', '결과 설명 — 되돌릴 수 있는지'],
-          ['confirmLabel', 'string', '실행 버튼 — 동사로', "'확인'"],
+          ['description', 'ReactNode', '결과 설명. 되돌릴 수 있는지'],
+          ['confirmLabel', 'string', '실행 버튼. 동사로', "'확인'"],
           ['cancelLabel', 'string', '취소 버튼', "'취소'"],
           ['danger', 'boolean', '빨간 실행 버튼 + 경고 아이콘'],
-          ['onConfirm', '() => void | Promise', '실행 버튼을 눌렀을 때 — Promise 를 돌려주면 끝날 때까지 버튼에 돌아가는 고리를 보이고 기다렸다 닫는다 (실패하면 열어 둔다)'],
+          ['onConfirm', '() => void | Promise', '실행 버튼을 눌렀을 때. Promise 를 돌려주면 끝날 때까지 버튼에 돌아가는 고리를 보이고 기다렸다 닫는다 (실패하면 열어 둔다)'],
         ]}
       />
     </>
@@ -455,10 +463,62 @@ const SeparatorDoc: React.FC = () => (
 );
 
 /* ───────── 알림 ───────── */
+/** 제목 줄 · 실행 버튼 · 닫기 예시 (닫으면 다시 보기 버튼) */
+const NoticeExtrasDemo: React.FC = () => {
+  const [open, setOpen] = useState(true);
+  return (
+    <Demo
+      title="제목 줄 · 실행 버튼 · 닫기"
+      plain
+      code={`
+<Notice
+  tone="warn"
+  title="결제 서비스 연결이 끊겼습니다"
+  action={<Button size="sm" onClick={relogin}>다시 로그인</Button>}
+>
+  11월 28일부터 주문 데이터가 들어오지 않습니다. 다시 로그인하면 빠진 날짜를 채웁니다.
+</Notice>
+
+const [open, setOpen] = useState(true);
+{open && (
+  <Notice tone="info" role="note" onDismiss={() => setOpen(false)}>
+    새 화면이 생겼습니다. 왼쪽 메뉴의 상품 분석에서 볼 수 있습니다.
+  </Notice>
+)}`}
+    >
+      <div style={{ width: '100%' }}>
+        <Notice
+          tone="warn"
+          title="결제 서비스 연결이 끊겼습니다"
+          action={
+            <Button size="sm" onClick={() => showToast('다시 로그인했습니다.')}>
+              다시 로그인
+            </Button>
+          }
+        >
+          11월 28일부터 주문 데이터가 들어오지 않습니다. 다시 로그인하면 빠진 날짜를 채웁니다.
+        </Notice>
+        {open ? (
+          <Notice tone="info" role="note" onDismiss={() => setOpen(false)}>
+            새 화면이 생겼습니다. 왼쪽 메뉴의 상품 분석에서 볼 수 있습니다.
+          </Notice>
+        ) : (
+          <Button size="sm" style={{ marginTop: '1rem' }} onClick={() => setOpen(true)}>
+            안내 다시 보기
+          </Button>
+        )}
+      </div>
+    </Demo>
+  );
+};
+
 const NoticeDoc: React.FC = () => (
   <>
-    <Usage when={['결과·경고를 화면 안에 계속 보여 줄 때']} not={['잠깐 알리고 사라질 결과 → Toast']} />
-    <Demo title="상태별 안내 — 성공·주의·오류"
+    <Usage
+      when={['결과·경고를 화면 안에 계속 보여 줄 때', '설명이 길면 title 로 요점을 먼저, 바로 이어 할 일이 있으면 action', '읽고 나면 필요 없는 안내는 onDismiss 로 닫게']}
+      not={['잠깐 알리고 사라질 결과 → Toast']}
+    />
+    <Demo title="상태별 안내 (성공·주의·오류)"
       plain
       code={`
 <Notice tone="ok">연결했습니다. 내일부터 데이터가 쌓입니다.</Notice>
@@ -475,10 +535,14 @@ const NoticeDoc: React.FC = () => (
         </Notice>
       </div>
     </Demo>
+    <NoticeExtrasDemo />
     <PropsTable
       rows={[
         ['tone', "'ok' | 'warn' | 'error' | 'info'", '성공(초록) · 주의(주황) · 실패(빨강) · 알림(강조색)'],
-        ['role', "'alert' | 'status' | 'note' | 'none'", '스크린 리더 역할 — 처음부터 있는 안내는 note·none 으로 소리 내 읽지 않게', 'ok·info → status, warn·error → alert'],
+        ['role', "'alert' | 'status' | 'note' | 'none'", '스크린 리더 역할. 처음부터 있는 안내는 note·none 으로 소리 내 읽지 않게', 'ok·info → status, warn·error → alert'],
+        ['title', 'ReactNode', '굵은 제목 줄. 주면 본문은 보통 굵기로 아래 줄'],
+        ['action', 'ReactNode', '오른쪽 실행 버튼 자리 (휴대폰 폭에서는 아래 줄)'],
+        ['onDismiss · dismissLabel', '() => void · string', '닫기(×) 버튼. 숨기는 것은 쓰는 쪽 상태로', "dismissLabel '안내 닫기'"],
       ]}
     />
   </>
@@ -487,7 +551,7 @@ const NoticeDoc: React.FC = () => (
 const ToastDoc: React.FC = () => (
   <>
     <Usage
-      when={['저장·승인 결과를 바로 알릴 때 (어느 함수에서나 부를 수 있음)', '성공은 3초 뒤 닫히고, 주의·실패는 직접 닫을 때까지 남습니다']}
+      when={['저장·승인 결과를 바로 알릴 때 (어느 함수에서나 부를 수 있음)', '성공은 3초 뒤 닫히고, 주의·실패는 직접 닫을 때까지 남습니다. 마우스를 올리거나 포커스가 들어오면 닫히는 시간이 멈춥니다', '결과에 바로 이어 할 일이 있을 때 실행 버튼(되돌리기 · 다시 시도)']}
       not={['계속 보여야 하는 경고 → Notice']}
     />
     <Demo title="상태별 알림"
@@ -506,6 +570,35 @@ showToast('내보내기를 시작했습니다.', 'ok', { duration: 6000 }); // �
         실패
       </Button>
     </Demo>
+    <Demo title="실행 버튼 (되돌리기 · 다시 시도)"
+      code={`
+showToast('상품 3개를 삭제했습니다.', 'ok', {
+  action: { label: '되돌리기', onClick: () => restore(ids) }, // 누르면 실행하고 닫힌다
+}); // 실행 버튼이 있으면 6초 동안 떠 있다
+
+showToast('저장하지 못했습니다.', 'error', {
+  action: { label: '다시 시도', onClick: save },
+});`}
+    >
+      <Button
+        onClick={() =>
+          showToast('상품 3개를 삭제했습니다.', 'ok', {
+            action: { label: '되돌리기', onClick: () => showToast('삭제를 되돌렸습니다.') },
+          })
+        }
+      >
+        삭제 후 되돌리기
+      </Button>
+      <Button
+        onClick={() =>
+          showToast('저장하지 못했습니다.', 'error', {
+            action: { label: '다시 시도', onClick: () => showToast('저장했습니다.') },
+          })
+        }
+      >
+        실패 후 다시 시도
+      </Button>
+    </Demo>
     <Muted as="p">
       자리(.its-toast-host)는 헤더 높이 변수 <code>--its-th</code>(기본 4rem) 바로 아래에 뜹니다. 헤더 높이가 다르면 쓰는 쪽에서 <code>--its-th</code> 를
       바꿉니다.
@@ -514,7 +607,8 @@ showToast('내보내기를 시작했습니다.', 'ok', { duration: 6000 }); // �
       rows={[
         ['showToast(message, tone?, options?)', '→ id', '알림을 띄우고 id 를 돌려준다 (dismissToast(id) 로 닫기)'],
         ['tone', "'ok' | 'warn' | 'error'", '성공 · 주의 · 실패', "'ok'"],
-        ['options.duration', 'number (ms)', '떠 있는 시간 — 0 이면 직접 닫을 때까지', 'ok 3000 · 나머지 0'],
+        ['options.duration', 'number (ms)', '떠 있는 시간. 0 이면 직접 닫을 때까지. 마우스를 올리거나 포커스가 들어오면 멈춘다', 'ok 3000(실행 버튼 있으면 6000) · 나머지 0'],
+        ['options.action', '{ label, onClick }', '실행 버튼. 누르면 onClick 을 부르고 토스트를 닫는다'],
       ]}
     />
   </>
@@ -525,21 +619,21 @@ const TooltipDoc: React.FC = () => (
     <Usage
       when={[
         'Tooltip: 말줄임(…)으로 잘린 글자를 다 보여 줄 때 (마우스·키보드 포커스)',
-        'Tip: 아이콘 버튼·뱃지 설명처럼 위치(side)를 정해 띄울 때 — Radix Tooltip 이라 화면 가장자리를 피하고 aria-describedby 로 잇는다',
+        'Tip: 아이콘 버튼·뱃지 설명처럼 위치(side)를 정해 띄울 때. Radix Tooltip 이라 화면 가장자리를 피하고 aria-describedby 로 잇는다',
         'TipHost: 표 머리글 설명·차트 값을 커서 옆에 보여 줄 때 (data-tip="제목|값")',
       ]}
     />
     <Demo
       title="버튼·뱃지 설명 (Tip)"
       code={`
-<Tip content="다시 받기 — 오늘 데이터를 새로 가져옵니다">
+<Tip content="다시 받기. 오늘 데이터를 새로 가져옵니다">
   <Button iconOnly icon="refresh" aria-label="다시 받기" />
 </Tip>
 <Tip content="이미지 서버 업로드 대기" side="bottom" delay={0}>
   <StatusBadge level="neutral" tabIndex={0}>대기</StatusBadge>
 </Tip>`}
     >
-      <Tip content="다시 받기 — 오늘 데이터를 새로 가져옵니다">
+      <Tip content="다시 받기. 오늘 데이터를 새로 가져옵니다">
         <Button iconOnly icon="refresh" aria-label="다시 받기" />
       </Tip>
       <Tip content="이미지 서버 업로드 대기" side="bottom" delay={0}>
@@ -574,14 +668,14 @@ const TooltipDoc: React.FC = () => (
     </Demo>
     <PropsTable
       rows={[
-        ['Tooltip content', 'ReactNode', '띄울 내용 — 비면 툴팁 없이 그린다'],
+        ['Tooltip content', 'ReactNode', '띄울 내용. 비면 툴팁 없이 그린다'],
         ['Tooltip onlyWhenTruncated', 'boolean', 'true: 글자가 잘렸을 때만 · false: 늘 띄운다', 'true'],
-        ['Tooltip delay', 'number', '마우스를 올리고 뜨기까지(ms) — 키보드 포커스는 바로', '200'],
-        ['Tip content · children', 'ReactNode · ReactElement', '띄울 내용 · 기준 요소 하나 (ref 를 받는 요소 — Button · StatusBadge · Chip 등)'],
+        ['Tooltip delay', 'number', '마우스를 올리고 뜨기까지(ms). 키보드 포커스는 바로', '200'],
+        ['Tip content · children', 'ReactNode · ReactElement', '띄울 내용 · 기준 요소 하나 (ref 를 받는 요소: Button · StatusBadge · Chip 등)'],
         ['Tip side · align', "'top' | 'right' | 'bottom' | 'left' · 'start' | 'center' | 'end'", '띄울 쪽 · 맞출 끝 (자리가 모자라면 반대쪽)', "'top' · 'center'"],
         ['Tip delay', 'number', '마우스를 올리고 뜨기까지(ms)', '300'],
         ['Tip open · onOpenChange · className', 'boolean · (open) => void · string', '열림 상태를 밖에서 다룰 때 · 말풍선 클래스'],
-        ['data-tip · data-tip-desc · data-tip-pos', '속성', 'TipHost 용 — "제목|값" · 설명 모양 · "top" 이면 요소 위'],
+        ['data-tip · data-tip-desc · data-tip-pos', '속성', 'TipHost 용. "제목|값" · 설명 모양 · "top" 이면 요소 위'],
       ]}
     />
   </>
@@ -611,7 +705,7 @@ const EmptyDoc: React.FC = () => (
     <PropsTable
       rows={[
         ['message', 'ReactNode', '큰 글자', "'데이터가 없습니다.'"],
-        ['description', 'ReactNode', '아래 흐린 설명 — 왜 비었는지, 무엇을 하면 되는지'],
+        ['description', 'ReactNode', '아래 흐린 설명. 왜 비었는지, 무엇을 하면 되는지'],
         ['action', 'ReactNode', '설명 아래 버튼 자리'],
         ['EmptyRow colSpan', 'number', '표 안 한 줄로 쓸 때 합칠 칸 수 (나머지 props 는 같다)'],
       ]}
@@ -643,7 +737,7 @@ const ProgressDoc: React.FC = () => {
       </Demo>
       <PropsTable
         rows={[
-          ['value', 'number | null', '진행 값 — null 이면 띠가 오가는 상태'],
+          ['value', 'number | null', '진행 값. null 이면 띠가 오가는 상태'],
           ['max', 'number', '최댓값', '100'],
           ['label · showValue', 'ReactNode · boolean', '위 이름 · 오른쪽 퍼센트'],
           ['tone', "'acc' | 'ok'", '막대 색', "'acc'"],
@@ -680,6 +774,8 @@ const SkelDoc: React.FC = () => (
 /* ───────── 입력 ───────── */
 const FieldDoc: React.FC = () => {
   const [email, setEmail] = useState('');
+  const [q, setQ] = useState('겨울 니트');
+  const [pw, setPw] = useState('');
   const err = email && !email.includes('@') ? '이메일 형식이 아닙니다.' : undefined;
   return (
     <>
@@ -702,13 +798,135 @@ const FieldDoc: React.FC = () => {
           </Field>
         </div>
       </Demo>
+      <Demo
+        title="검색 아이콘 · 지우기 · 비밀번호 보기"
+        code={`
+<TextInput
+  type="search"
+  icon="search"
+  aria-label="상품 검색"
+  placeholder="상품명·주문번호"
+  value={q}
+  onChange={(e) => setQ(e.target.value)}
+  onClear={() => setQ('')} // 값이 있을 때만 × 가 보인다
+/>
+<Field label="비밀번호">
+  <TextInput type="password" reveal value={pw} onChange={(e) => setPw(e.target.value)} />
+</Field>`}
+      >
+        <div style={{ display: 'grid', gap: '1rem', width: '100%', maxWidth: '22rem' }}>
+          <TextInput
+            type="search"
+            icon="search"
+            aria-label="상품 검색"
+            placeholder="상품명·주문번호"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            onClear={() => setQ('')}
+           
+          />
+          <Field label="비밀번호">
+            <TextInput type="password" reveal autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} />
+          </Field>
+        </div>
+      </Demo>
       <PropsTable
         rows={[
           ['label', 'ReactNode', '입력칸 위 이름'],
           ['required', 'boolean', '"(필수)" 표시 + aria-required'],
           ['hint', 'ReactNode', '아래 흐린 도움말'],
-          ['error', 'ReactNode', '오류 문구 — 도움말 대신 빨간 글자, aria-invalid'],
-          ['children', 'ReactElement | (p) => ReactNode', '입력칸 하나 — id·aria 속성을 자동으로 붙인다'],
+          ['error', 'ReactNode', '오류 문구. 도움말 대신 빨간 글자, aria-invalid'],
+          ['children', 'ReactElement | (p) => ReactNode', '입력칸 하나. id·aria 속성을 자동으로 붙인다'],
+          ['TextInput icon', 'IconName', '입력칸 앞 아이콘 (검색칸이면 search)'],
+          ['TextInput onClear', '() => void', '값이 있을 때 지우기(×) 버튼. 값 비우기는 쓰는 쪽에서'],
+          ['TextInput reveal', 'boolean', 'type="password" 보기·숨기기 버튼'],
+          ['TextInput wrapClassName', 'string', '위 셋을 쓸 때 감싸는 틀의 클래스 (폭·여백)'],
+        ]}
+      />
+    </>
+  );
+};
+
+const SAVE_ROWS = [
+  { id: 1, name: '겨울 니트 가디건', stock: 24 },
+  { id: 2, name: '울 머플러', stock: 8 },
+  { id: 3, name: '기모 조거 팬츠', stock: 51 },
+];
+
+const SaveBarDoc: React.FC = () => {
+  const [saved, setSaved] = useState<Record<number, number>>(() => Object.fromEntries(SAVE_ROWS.map((r) => [r.id, r.stock])));
+  const [draft, setDraft] = useState(saved);
+  const [saving, setSaving] = useState(false);
+  const changed = SAVE_ROWS.filter((r) => draft[r.id] !== saved[r.id]).length;
+  return (
+    <>
+      <Usage
+        when={['표·목록 여러 칸을 고친 뒤 한 번에 저장할 때 (건수 · 수정 취소 · 저장)', '목록이 길어 저장 버튼이 화면 밖으로 나갈 때 (카드가 끝날 때까지 아래에 붙음)']}
+        not={['칸마다 바로 저장되는 화면 → 저장 결과만 showToast', '창 안 양식 → Modal 바닥 버튼']}
+      />
+      <Demo
+        title="재고 고치기 (칸을 바꾸면 바가 나타남)"
+        code={`
+<Card title="재고">
+  <table>…<NumberInput value={draft[id]} onChange={…} />…</table>
+  <SaveBar
+    count={changed}
+    saving={saving}
+    onReset={() => setDraft(saved)}
+    onSave={async () => { await save(draft); showToast('저장했습니다.'); }}
+  />
+</Card>`}
+      >
+        <Card name="save-demo" title="재고" style={{ width: '100%' }}>
+          <div className="its-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>상품</th>
+                  <th className="num">재고</th>
+                </tr>
+              </thead>
+              <tbody>
+                {SAVE_ROWS.map((r) => (
+                  <tr key={r.id}>
+                    <td>{r.name}</td>
+                    <td className="num">
+                      <NumberInput
+                        aria-label={`${r.name} 재고`}
+                        value={draft[r.id]}
+                        onChange={(v) => setDraft((d) => ({ ...d, [r.id]: v ?? 0 }))}
+                        min={0}
+                        unit="개"
+                      />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <SaveBar
+            count={changed}
+            saving={saving}
+            onReset={() => setDraft(saved)}
+            onSave={() => {
+              setSaving(true);
+              window.setTimeout(() => {
+                setSaved(draft);
+                setSaving(false);
+                showToast('저장했습니다.');
+              }, 900);
+            }}
+          />
+        </Card>
+      </Demo>
+      <PropsTable
+        rows={[
+          ['count', 'number', '저장하지 않은 변경 건수. 0 이면 그리지 않는다'],
+          ['onSave · onReset', '() => void', '저장 · 모든 변경 버리기 (주지 않으면 버튼 없음)'],
+          ['saving', 'boolean', '저장 중 (돌아가는 고리, 버튼 잠금)'],
+          ['saveLabel · resetLabel', 'string', '버튼 글자', "'저장' · '수정 취소'"],
+          ['countLabel', '(n) => ReactNode', '건수 글자', "'저장하지 않은 변경 n건'"],
+          ['children', 'ReactNode', '건수 옆 덧붙일 상태 (Notice 등)'],
         ]}
       />
     </>
@@ -739,7 +957,7 @@ const CheckboxDoc: React.FC = () => {
       </Demo>
       <PropsTable
         rows={[
-          ['checked · onCheckedChange', "boolean | 'indeterminate'", "체크 상태 — 'indeterminate' 는 일부 선택(—)"],
+          ['checked · onCheckedChange', "boolean | 'indeterminate'", "체크 상태. 'indeterminate' 는 일부 선택(가로줄)"],
           ['label', 'ReactNode', '오른쪽 이름 (눌러도 체크됨)'],
           ['description', 'ReactNode', '이름 아래 흐린 설명'],
           ['disabled', 'boolean', '누를 수 없음'],
@@ -786,7 +1004,7 @@ const RadioDoc: React.FC = () => {
         rows={[
           ['options', 'RadioOption[]', '{ value, label, description?, disabled? }'],
           ['value · onChange', 'T · (v: T) => void', '고른 값'],
-          ['aria-label · aria-labelledby', 'string', '묶음 이름 (스크린 리더) — 화면에 제목이 있으면 그 id 를 aria-labelledby 로'],
+          ['aria-label · aria-labelledby', 'string', '묶음 이름 (스크린 리더). 화면에 제목이 있으면 그 id 를 aria-labelledby 로'],
           ['name', 'string', 'form 으로 보낼 때 이름'],
           ['inline', 'boolean', '가로로 늘어놓기 (기본 세로)'],
         ]}
@@ -881,9 +1099,9 @@ const DropdownDoc: React.FC = () => {
       </Demo>
       <PropsTable
         rows={[
-          ['options', '(DropdownOption | DropdownGroup)[]', '{ value, label, hint?, title?, disabled? } — { group, options } 묶음을 섞으면 묶음 제목·구분선이 생긴다 (키보드는 제목을 건너뜀). Modal 안에서 Esc 는 목록만 닫는다'],
+          ['options', '(DropdownOption | DropdownGroup)[]', '{ value, label, hint?, title?, disabled? }. { group, options } 묶음을 섞으면 묶음 제목·구분선이 생긴다 (키보드는 제목을 건너뜀). Modal 안에서 Esc 는 목록만 닫는다'],
           ['value · onChange', 'T · (v: T) => void', '고른 값'],
-          ['aria-label', 'string', '무엇을 고르는 목록인지 (스크린 리더) — 꼭 준다'],
+          ['aria-label', 'string', '무엇을 고르는 목록인지 (스크린 리더). 꼭 준다'],
           ['placeholder', 'ReactNode', '고른 값이 목록에 없을 때 트리거에 흐리게 보일 글자'],
           ['valueLabel', 'ReactNode', '트리거에 라벨 대신 보일 내용'],
           ['fixedMenu', 'boolean', '스크롤 영역 안에서 잘리지 않게 화면 기준으로 띄운다'],
@@ -916,7 +1134,7 @@ const SegDoc: React.FC = () => {
 />
 <SegmentedControl size="sm" … />   {/* 카드 제목 줄용 작은 크기 */}
 
-{/* 아이콘만 — 정사각형 버튼. 아이콘에 aria-label 을 단다 */}
+{/* 아이콘만. 정사각형 버튼. 아이콘에 aria-label 을 단다 */}
 <SegmentedControl
   iconOnly
   value={mode}
@@ -961,7 +1179,7 @@ const SegDoc: React.FC = () => {
           ['options', 'SegmentOption[]', '{ value, label, title?, disabled? }'],
           ['value · onChange', 'T · (v: T) => void', '고른 값'],
           ['size', "'md' | 'sm'", 'sm: 카드 제목 줄용 작은 크기', "'md'"],
-          ['aria-label', 'string', '무엇을 고르는 묶음인지 (스크린 리더) — 고른 버튼에는 aria-pressed 가 붙는다'],
+          ['aria-label', 'string', '무엇을 고르는 묶음인지 (스크린 리더). 고른 버튼에는 aria-pressed 가 붙는다'],
           ['iconOnly', 'boolean', '라벨이 아이콘뿐일 때 정사각형 버튼 (아이콘에 aria-label 필수)'],
         ]}
       />
@@ -1026,6 +1244,138 @@ const TabsDoc: React.FC = () => {
           ['TabButton label', 'ReactNode', '탭 이름'],
           ['TabButton count', 'number', '오른쪽 건수 (0 도 표시)'],
           ['TabBar className · ref', 'string · Ref', '탭 바에 덧붙일 클래스 · 가로 스크롤 계산용'],
+        ]}
+      />
+    </>
+  );
+};
+
+const NumberInputDoc: React.FC = () => {
+  const [qty, setQty] = useState<number | null>(3);
+  const [rate, setRate] = useState<number | null>(12.5);
+  return (
+    <>
+      <Usage
+        when={['수량·한도처럼 정해진 범위 안의 숫자를 넣을 때 (칸을 떠나면 min·max 안으로 맞춤)', '조금씩 늘리고 줄이는 일이 많을 때 (− + 버튼, 위아래 화살표)']}
+        not={['범위 안에서 대략 고를 때 → Slider', '전화번호·주문번호처럼 셈하지 않는 숫자 → TextInput inputMode="numeric"']}
+      />
+      <Demo
+        title="수량 · 소수와 단위"
+        code={`
+<Field label="주문 수량" hint="1~99개">
+  <NumberInput value={qty} onChange={setQty} min={1} max={99} unit="개" />
+</Field>
+<Field label="할인율">
+  <NumberInput value={rate} onChange={setRate} min={0} max={100} step={0.5} unit="%" />
+</Field>
+<NumberInput aria-label="표 칸 수량" defaultValue={10} min={0} hideButtons /> // 좁은 칸`}
+      >
+        <div style={{ display: 'grid', gap: '1rem', justifyItems: 'start' }}>
+          <Field label="주문 수량" hint="1~99개">
+            <NumberInput value={qty} onChange={setQty} min={1} max={99} unit="개" />
+          </Field>
+          <Field label="할인율">
+            <NumberInput value={rate} onChange={setRate} min={0} max={100} step={0.5} unit="%" />
+          </Field>
+          <NumberInput aria-label="표 칸 수량" defaultValue={10} min={0} hideButtons />
+          <Muted as="p">
+            지금 값: 수량 {qty ?? '없음'} · 할인율 {rate ?? '없음'}
+          </Muted>
+        </div>
+      </Demo>
+      <PropsTable
+        rows={[
+          ['value · defaultValue', 'number | null', '값 (비어 있으면 null). value 를 주면 밖에서 다룬다'],
+          ['onChange', '(value: number | null) => void', '입력 중에도 숫자가 되면 바로, 비우면 null'],
+          ['min · max', 'number', '칸을 떠날 때와 − + 버튼에서 이 안으로 맞춘다. 끝에 닿으면 버튼이 꺼진다'],
+          ['step', 'number', '− + 버튼·위아래 화살표 한 번의 크기. 소수면 그 자릿수로 반올림', '1'],
+          ['unit', 'string', '입력칸 뒤 단위 글자'],
+          ['hideButtons', 'boolean', '− + 버튼 숨기기 (좁은 표 칸)'],
+          ['wrapClassName', 'string', '감싸는 틀의 클래스 (폭·여백)'],
+        ]}
+      />
+    </>
+  );
+};
+
+const FileDropDoc: React.FC = () => {
+  const [files, setFiles] = useState<File[]>([]);
+  const [busy, setBusy] = useState(false);
+  const kb = (n: number) => `${Math.max(1, Math.round(n / 1024)).toLocaleString()}KB`;
+  return (
+    <>
+      <Usage
+        when={['첫 화면에서 파일 하나를 받아 시작할 때 (큰 칸)', '카드 안에서 이미지 여러 장을 덧붙일 때 (size="sm", multiple)']}
+        not={['파일을 받은 뒤 다른 파일로 바꾸는 버튼 → Button + 숨긴 input', '서버로 보내기·진행률 → 쓰는 쪽에서 (busy 에 Spinner·Progress)']}
+      />
+      <Demo
+        title="큰 칸 (파일 하나)"
+        code={`
+<FileDrop
+  accept=".xlsx,.csv"
+  title="주문 엑셀을 여기에 끌어다 놓으세요"
+  hint="파일은 이 브라우저에서만 읽고 서버에 올리지 않습니다."
+  onFiles={([file]) => read(file)}
+  onReject={() => showToast('엑셀(.xlsx)이나 CSV 만 올릴 수 있습니다.', 'warn')}
+  busy={reading ? <Spinner label="읽는 중" /> : undefined}
+/>`}
+      >
+        <div style={{ width: '100%' }}>
+          <FileDrop
+            accept=".xlsx,.csv"
+            title="주문 엑셀을 여기에 끌어다 놓으세요"
+            hint="파일은 이 브라우저에서만 읽고 서버에 올리지 않습니다."
+            onFiles={([f]) => {
+              setBusy(true);
+              window.setTimeout(() => {
+                setBusy(false);
+                showToast(`${f.name} (${kb(f.size)}) 를 읽었습니다.`);
+              }, 1200);
+            }}
+            onReject={() => showToast('엑셀(.xlsx)이나 CSV 만 올릴 수 있습니다.', 'warn')}
+            busy={busy ? <Spinner label="읽는 중" /> : undefined}
+          />
+        </div>
+      </Demo>
+      <Demo
+        title="한 줄 칸 (여러 장)"
+        code={`
+<FileDrop
+  size="sm"
+  accept="image/*"
+  multiple
+  title="상품 사진 추가"
+  sub="끌어 놓거나 눌러서 고르기"
+  hint="JPG · PNG"
+  onFiles={(files) => add(files)}
+/>`}
+      >
+        <div style={{ width: '100%' }}>
+          <FileDrop
+            size="sm"
+            accept="image/*"
+            multiple
+            title="상품 사진 추가"
+            sub="끌어 놓거나 눌러서 고르기"
+            hint="JPG · PNG"
+            onFiles={(fs) => setFiles((cur) => [...cur, ...fs])}
+          />
+          {files.length > 0 && (
+            <Muted as="p">
+              고른 파일 {files.length}개: {files.map((f) => f.name).join(', ')}
+            </Muted>
+          )}
+        </div>
+      </Demo>
+      <PropsTable
+        rows={[
+          ['onFiles', '(files: File[]) => void', 'accept 에 맞는 파일 (multiple 이 아니면 하나)'],
+          ['accept · multiple', 'string · boolean', "받을 파일 ('.psd' · 'image/*' · '.html,text/html') · 여러 개"],
+          ['onReject', '(files: File[]) => void', 'accept 에 맞지 않아 뺀 파일'],
+          ['title · sub · hint', 'ReactNode', '큰 안내 · 강조색 글자 · 흐린 설명', "'파일을 여기에 끌어다 놓으세요' · '또는 파일 선택'"],
+          ['size', "'md' | 'sm'", '첫 화면 큰 칸 · 카드 안 한 줄 칸', "'md'"],
+          ['busy', 'ReactNode', '처리 중 내용 (Spinner 등). 주면 받지 않는다'],
+          ['disabled', 'boolean', '받지 않는 상태'],
         ]}
       />
     </>
@@ -1118,7 +1468,7 @@ const ToggleDoc: React.FC = () => {
   return (
     <>
       <Usage
-        when={['눌러 둔 상태가 남는 버튼 하나 — 합계 줄 보기·필터 켜기']}
+        when={['눌러 둔 상태가 남는 버튼 하나. 합계 줄 보기·필터 켜기']}
         not={['여럿 중 하나 고르기 → SegmentedControl', '설정 켜고 끄기 → Switch', '한 번 실행 → Button']}
       />
       <Demo title="글자·아이콘·작은 크기"
@@ -1169,7 +1519,7 @@ const PaginationDoc: React.FC = () => {
       <Demo title="페이지가 적을 때 (모두 보임)" code={`<Pagination page={page} totalPages={5} onChange={setPage} />`}>
         <Pagination page={Math.min(p, 5)} totalPages={5} onChange={setP} />
       </Demo>
-      <Demo title="불러오는 중 — 잠시 막기"
+      <Demo title="불러오는 동안 막기"
         code={`<Pagination page={page} totalPages={20} onChange={setPage} disabled={loading} aria-label="변환 내역 페이지" />`}
       >
         <Pagination page={p} totalPages={20} onChange={setP} disabled aria-label="변환 내역 페이지" />
@@ -1180,7 +1530,7 @@ const PaginationDoc: React.FC = () => {
           ['onChange', '(page) => void', '페이지를 바꿀 때'],
           ['delta', 'number', '현재 페이지 양옆 번호 수. 첫·끝 번호와 … 를 더해 칸 수는 늘 2×delta+5 개 (휴대폰 폭은 1 권장)', '1'],
           ['hideOnSinglePage', 'boolean', '전체가 1쪽뿐이면 그리지 않는다', 'false'],
-          ['aria-label', 'string', '이 페이지 이동의 이름 (스크린 리더) — 한 화면에 여럿이면 구분', "'페이지 이동'"],
+          ['aria-label', 'string', '이 페이지 이동의 이름 (스크린 리더). 한 화면에 여럿이면 구분', "'페이지 이동'"],
           ['disabled', 'boolean', '불러오는 중처럼 잠시 모든 버튼을 막는다', 'false'],
         ]}
       />
@@ -1194,7 +1544,7 @@ const ActionMenuDoc: React.FC = () => (
       when={['표 줄마다 할 일이 여럿일 때 (버튼을 늘어놓지 않음)', '삭제처럼 위험한 항목은 confirmLabel 로 두 번 눌러 실행합니다']}
       not={['설정·필터를 담는 패널 → Popover']}
     />
-    <Demo title="줄 메뉴 — 수정·삭제"
+    <Demo title="줄 메뉴 (수정·삭제)"
       code={`
 <ActionMenu
   aria-label="회원 관리"
@@ -1257,15 +1607,15 @@ const ActionMenuDoc: React.FC = () => (
     </Demo>
     <PropsTable
       rows={[
-        ['items', 'ActionMenuEntry[]', "{ key, label, description?, icon?, onSelect?, href?, items?, danger?, confirmLabel?, disabled? } · { type: 'separator', key } · { type: 'label', key, label } — 비면 버튼을 그리지 않는다"],
-        ['item.label', 'ReactNode', '항목 이름 — 글자 또는 요소'],
+        ['items', 'ActionMenuEntry[]', "{ key, label, description?, icon?, onSelect?, href?, items?, danger?, confirmLabel?, disabled? } · { type: 'separator', key } · { type: 'label', key, label }. 비면 버튼을 그리지 않는다"],
+        ['item.label', 'ReactNode', '항목 이름. 글자 또는 요소'],
         ['item.description', 'ReactNode', '이름 아래 흐린 둘째 줄 설명'],
-        ['item.href', 'string', '링크 항목 — 다른 사이트 주소면 새 창으로 열고 끝에 새 창 아이콘'],
-        ['item.items', 'ActionMenuLeafEntry[]', '하위 메뉴 (한 단계까지) — 마우스를 올리거나 → 키로 연다'],
-        ['trigger', 'ReactElement', '기본 아이콘 버튼 대신 쓸 트리거 (ref 를 받는 요소 — Button 등)'],
+        ['item.href', 'string', '링크 항목. 다른 사이트 주소면 새 창으로 열고 끝에 새 창 아이콘'],
+        ['item.items', 'ActionMenuLeafEntry[]', '하위 메뉴 (한 단계까지). 마우스를 올리거나 → 키로 연다'],
+        ['trigger', 'ReactElement', '기본 아이콘 버튼 대신 쓸 트리거 (ref 를 받는 요소: Button 등)'],
         ['disabled', 'boolean', '트리거를 누를 수 없음'],
-        ['aria-label', 'string', '버튼 이름 (스크린 리더·툴팁) — 아이콘뿐인 버튼이라 꼭 준다', "'더보기'"],
-        ['icon', 'IconName | LucideIcon', '버튼 아이콘 — 세트 이름 또는 lucide 아이콘', "'settings'"],
+        ['aria-label', 'string', '버튼 이름 (스크린 리더·툴팁). 아이콘뿐인 버튼이라 꼭 준다', "'더보기'"],
+        ['icon', 'IconName | LucideIcon', '버튼 아이콘. 세트 이름 또는 lucide 아이콘', "'settings'"],
         ['align', "'start' | 'end'", '메뉴를 버튼 어느 끝에 맞출지', "'end'"],
       ]}
     />
@@ -1296,7 +1646,7 @@ const BadgeDoc: React.FC = () => (
       rows={[
         ['level', "'ok' | 'warn' | 'error' | 'neutral'", '정상(초록) · 주의(주황) · 오류(빨강) · 중립(회색). info 는 neutral 과 같고, 광고 인사이트 이름 chk·err(→ warn) · man(→ neutral) 도 받는다', "'ok'"],
         ['size', "'md' | 'sm'", '높이 24px · 20px', "'md'"],
-        ['ref · …span 속성', 'Ref<HTMLSpanElement> · HTMLAttributes', 'tabIndex·aria-*·title 등을 그대로 붙인다 — Tip·Radix asChild 기준 요소로 쓸 수 있다'],
+        ['ref · …span 속성', 'Ref<HTMLSpanElement> · HTMLAttributes', 'tabIndex·aria-*·title 등을 그대로 붙인다. Tip·Radix asChild 기준 요소로 쓸 수 있다'],
       ]}
     />
   </>
@@ -1321,7 +1671,7 @@ const ChipDoc: React.FC = () => (
       rows={[
         ['tone', "'default' | 'accent'", '기본(흰 바탕) · 강조(옅은 파란 바탕, 굵게). 광고 인사이트 이름 n·g·it(→ default) · s(→ accent) 도 받는다', "'default'"],
         ['muted', 'boolean', '흐린 글자'],
-        ['ref · …div 속성', 'Ref<HTMLDivElement> · HTMLAttributes', 'tabIndex·aria-*·title 등을 그대로 붙인다 — Tip·Radix asChild 기준 요소로 쓸 수 있다'],
+        ['ref · …div 속성', 'Ref<HTMLDivElement> · HTMLAttributes', 'tabIndex·aria-*·title 등을 그대로 붙인다. Tip·Radix asChild 기준 요소로 쓸 수 있다'],
       ]}
     />
   </>
@@ -1348,7 +1698,7 @@ const AvatarDoc: React.FC = () => (
     </Demo>
     <PropsTable
       rows={[
-        ['src', 'string', '프로필 사진 주소 — 없거나 불러오지 못하면 이니셜'],
+        ['src', 'string', '프로필 사진 주소. 없거나 불러오지 못하면 이니셜'],
         ['name', 'string', '이니셜·마우스 올림 글자·스크린 리더 이름'],
         ['size', "'sm' | 'lg' | 'xl'", '헤더 버튼 · 프로필 메뉴 · 내 계정 설정', "'sm'"],
         ['as', "'span' | 'div'", '감싸는 태그', "'span'"],
@@ -1413,7 +1763,7 @@ const TextDoc: React.FC = () => (
 <Text as="p" truncate={2}>두 줄까지만 보입니다 …</Text>`}
     >
       <div style={{ display: 'grid', gap: '0.75rem', width: '100%', maxWidth: '16rem' }}>
-        <Text truncate>[브랜드] 2026 겨울 시즌 신상품 기획전 — 아우터 · 니트 · 액세서리 모음</Text>
+        <Text truncate>[브랜드] 2026 겨울 시즌 신상품 기획전. 아우터 · 니트 · 액세서리 모음</Text>
         <Text as="p" truncate={2} tone="sub" size="xs">
           두 줄까지만 보이고 나머지는 … 로 자릅니다. 카드 안 설명처럼 길이가 들쭉날쭉한 글을 같은 높이로 맞출 때 씁니다. 이 문장은 일부러 길게
           썼습니다.
@@ -1428,7 +1778,7 @@ const TextDoc: React.FC = () => (
         <Text numeric>1,111,111</Text>
         <Text numeric>8,888,888</Text>
         <Text numeric tone="sub" size="xs">
-          numeric — 1 과 8 의 너비가 같다
+          numeric. 1 과 8 의 너비가 같다
         </Text>
       </div>
     </Demo>
@@ -1482,12 +1832,35 @@ const HeadingDoc: React.FC = () => (
         <Heading level={4}>세부 설정</Heading>
       </div>
     </Demo>
+    <Demo title="화면 머리말 (accent)"
+      code={`
+<Heading
+  level={1}
+  accent
+  description="카테고리별 월간 판매 추이와 주문 내역"
+  actions={<StatusBadge level="warn">데이터 대기 중</StatusBadge>}
+>
+  <Text tone="acc">"키보드"</Text> 검색 결과
+</Heading>`}
+    >
+      <div style={{ width: '100%' }}>
+        <Heading
+          level={1}
+          accent
+          description="카테고리별 월간 판매 추이와 주문 내역"
+          actions={<StatusBadge level="warn">데이터 대기 중</StatusBadge>}
+        >
+          <Text tone="acc">"키보드"</Text> 검색 결과
+        </Heading>
+      </div>
+    </Demo>
     <PropsTable
       rows={[
-        ['level', '1 | 2 | 3 | 4', '제목 단계 (h1~h4) — h1 1.5rem · h2 1.25rem · h3 1rem · h4 0.875rem', '2'],
+        ['level', '1 | 2 | 3 | 4', '제목 단계 (h1~h4). h1 1.5rem · h2 1.25rem · h3 1rem · h4 0.875rem', '2'],
         ['size', "'sm' | 'md' | 'lg' | 'xl' | '2xl'", '보이는 크기만 바꾼다'],
         ['description', 'ReactNode', '제목 아래 흐린 설명 한 줄'],
         ['actions', 'ReactNode', '제목 줄 오른쪽 도구 (휴대폰 폭에서는 아래로 내려간다)'],
+        ['accent', 'boolean', '화면 머리말 모양. 왼쪽 강조 막대 · 설명 본문 크기 · 아래 여백 1.5rem'],
       ]}
     />
   </>
@@ -1522,7 +1895,7 @@ const CodeKbdDoc: React.FC = () => (
       rows={[
         ['Code · children', 'ReactNode', '짧은 코드·값 (고정폭 글꼴, 옅은 바탕)'],
         ['Kbd · children', 'ReactNode', '키 하나'],
-        ['Kbd · keys', 'ReactNode[]', "함께 누르는 키 — ['Ctrl', 'K'] → Ctrl + K"],
+        ['Kbd · keys', 'ReactNode[]', "함께 누르는 키. ['Ctrl', 'K'] → Ctrl + K"],
       ]}
     />
   </>
@@ -1556,8 +1929,8 @@ const CopyDoc: React.FC = () => (
     <PropsTable
       rows={[
         ['value', 'string', '복사할 글자'],
-        ['children', 'ReactNode', '버튼 글자 — 없으면 아이콘 버튼 (aria-label 기본 "복사")'],
-        ['toast', 'ReactNode | false', '복사한 뒤 토스트 문구 — false 면 체크 표시만', "'복사했습니다.'"],
+        ['children', 'ReactNode', '버튼 글자. 없으면 아이콘 버튼 (aria-label 기본 "복사")'],
+        ['toast', 'ReactNode | false', '복사한 뒤 토스트 문구. false 면 체크 표시만', "'복사했습니다.'"],
         ['onCopied', '(ok: boolean) => void', '복사한 뒤 호출'],
         ['size · variant …', 'ButtonProps', 'Button 과 같다', "size 'xs'"],
       ]}
@@ -1566,6 +1939,31 @@ const CopyDoc: React.FC = () => (
 );
 
 /* ───────── 범용 컴포넌트 (2차) ───────── */
+const LiveStatusDoc: React.FC = () => (
+  <>
+    <Usage
+      when={['끝을 모르는 진행 중 상태를 글자와 함께 알릴 때 (동기화 중 · 승인 여부 자동 확인 중)']}
+      not={['끝이 정해진 작업 → Progress', '버튼·칸 안에서 잠깐 기다림 → Spinner']}
+    />
+    <Demo
+      title="글자만 · 둥근 바탕"
+      code={`
+<LiveStatus>동기화 중…</LiveStatus>
+<LiveStatus pill>승인 여부를 자동으로 확인하고 있습니다 · 14:20 확인</LiveStatus>`}
+    >
+      <LiveStatus>동기화 중…</LiveStatus>
+      <LiveStatus pill>승인 여부를 자동으로 확인하고 있습니다 · 14:20 확인</LiveStatus>
+    </Demo>
+    <PropsTable
+      rows={[
+        ['children', 'ReactNode', '지금 하고 있는 일'],
+        ['pill', 'boolean', '흐린 둥근 바탕 (화면 가운데 홀로 놓일 때)'],
+        ['role', "'status' | 'none'", '바뀌면 조용히 읽을지', "'status'"],
+      ]}
+    />
+  </>
+);
+
 const SpinnerDoc: React.FC = () => {
   const [saving, setSaving] = useState(false);
   const save = () => {
@@ -1599,7 +1997,7 @@ const SpinnerDoc: React.FC = () => {
       <PropsTable
         rows={[
           ['size', "'sm' | 'md' | 'lg'", '크기 0.875 · 1 · 1.5rem', "'md'"],
-          ['label', 'string | null', '스크린 리더가 읽는 글자 — 옆에 글자가 있으면 null', "'불러오는 중'"],
+          ['label', 'string | null', '스크린 리더가 읽는 글자. 옆에 글자가 있으면 null', "'불러오는 중'"],
           ['Button · loading', 'boolean', '아이콘 자리에 고리 + 누를 수 없음 + aria-busy'],
         ]}
       />
@@ -1637,7 +2035,7 @@ const DeltaDoc: React.FC = () => (
     </Demo>
     <PropsTable
       rows={[
-        ['value', 'number | null', '증감 값 — 없으면 –'],
+        ['value', 'number | null', '증감 값. 없으면 –'],
         ['unit', 'string', '뒤 단위', "'%'"],
         ['digits', 'number', '소수 자릿수', '1'],
         ['size', "'xs' | 'sm'", '글자 크기 (없으면 부모를 따른다)'],
@@ -1676,7 +2074,7 @@ const MoreDoc: React.FC = () => {
         rows={[
           ['MoreButton · label · open', 'string · boolean', '버튼 이름 · 펼친 상태(화살표가 위로)'],
           ['ShowMoreButton · total · limit', 'number', '전체 개수 · 처음 보이는 개수 (전체가 limit 이하면 그리지 않음)', 'limit 10'],
-          ['ShowMoreButton · noun', 'string', "버튼 이름 앞 낱말 — '카테고리' 면 '카테고리 더보기 (+4개 · 전체 14개)'", "없음"],
+          ['ShowMoreButton · noun', 'string', "버튼 이름 앞 낱말. '카테고리' 면 '카테고리 더보기 (+4개 · 전체 14개)'", "없음"],
           ['expanded · onToggle', 'boolean · () => void', '펼친 상태와 바꾸는 함수'],
         ]}
       />
@@ -1710,7 +2108,7 @@ const LegendDoc: React.FC = () => (
         ['Legend · unit', 'string', '오른쪽 끝 "단위: …"'],
         ['LegendItem · color', 'string', "CSS 변수 이름('--its-chart-1') 또는 색 값('#2d5fd1')"],
         ['LegendItem · kind', "'cur' | 'prev'", '기준 / 비교 기간 색 (color 보다 우선)'],
-        ['CompareLegend · curLabel · prevLabel', 'ReactNode', '두 칸 이름 — prevLabel 이 없으면 한 칸'],
+        ['CompareLegend · curLabel · prevLabel', 'ReactNode', '두 칸 이름. prevLabel 이 없으면 한 칸'],
       ]}
     />
   </>
@@ -1755,10 +2153,10 @@ const [range, setRange] = useState<DayRange | null>(null);
           ['MonthPicker · onSelectAll · allPeriod', '() => void · boolean', "연도 목록 맨 위 '전체' 와 그 상태 (화살표·월 잠금)"],
           ['MonthPicker · onSelectYearTotal · yearTotal', '(month) => void · boolean', "월 목록 맨 위 '전체'(연도 합계) 와 그 상태"],
           ['MonthPicker · trailing', 'ReactNode', '다음 달 화살표 뒤에 붙일 조작 (DatePicker 등)'],
-          ['DatePicker · value', 'DayRange | null', '고른 하루·기간 — 없으면 월 단위'],
+          ['DatePicker · value', 'DayRange | null', '고른 하루·기간. 없으면 월 단위'],
           ['DatePicker · min · max', "string ('YYYY-MM-DD')", '고를 수 있는 처음·끝 날'],
           ['DatePicker · onChange', '(range: DayRange | null) => void', "[적용] 을 누르면 범위, '전체 기간' 을 적용하면 null"],
-          ['DatePicker · presets', 'DatePreset[]', "왼쪽 빠른 기간 목록 — 기본 전체 기간·오늘·최근 7일·최근 30일, [] 이면 숨김. { label, range: (today) => DayRange | null }, min~max 밖은 잘림"],
+          ['DatePicker · presets', 'DatePreset[]', "왼쪽 빠른 기간 목록. 기본 전체 기간·오늘·최근 7일·최근 30일, [] 이면 숨김. { label, range: (today) => DayRange | null }, min~max 밖은 잘림"],
         ]}
       />
     </>
@@ -1773,9 +2171,17 @@ const ROWS: Row[] = [
   { name: '데스크 램프', imp: 5410, clk: 98, cost: null },
 ];
 
+const GROUPS: { name: string; tone?: 'ok' | 'err'; items: { name: string; sales: number }[] }[] = [
+  { name: '디지털', items: [{ name: '무선 키보드', sales: 30429000 }, { name: '블루투스 스피커', sales: 18779000 }] },
+  { name: '리빙', tone: 'ok', items: [{ name: '데스크 램프', sales: 5410000 }] },
+  { name: '반품', tone: 'err', items: [] },
+];
+
 const TableDoc: React.FC = () => {
   const { sortKey, sortOrder, toggleSort } = useSort<'imp' | 'clk' | 'cost'>('imp');
   const [empty, setEmpty] = useState(false);
+  const [openGroups, setOpenGroups] = useState<string[]>(['디지털']);
+  const toggleGroup = (name: string) => setOpenGroups((xs) => (xs.includes(name) ? xs.filter((x) => x !== name) : [...xs, name]));
   const sorted = useMemo(() => {
     const k = sortKey;
     return [...ROWS].sort((a, b) => ((a[k] ?? -1) - (b[k] ?? -1)) * (sortOrder === 'desc' ? -1 : 1));
@@ -1783,7 +2189,7 @@ const TableDoc: React.FC = () => {
   return (
     <>
       <Usage
-        when={['Th: 정렬 없는 머리칸 (tip 으로 설명)', 'SortableTh + useSort: 눌러서 정렬하는 머리칸', 'NumTd: 숫자 칸 (쉼표·단위, 빈 값은 –)', 'TotalRow · EmptyRow: 합계 줄 · 빈 표']}
+        when={['Th: 정렬 없는 머리칸 (tip 으로 설명)', 'SortableTh + useSort: 눌러서 정렬하는 머리칸', 'NumTd: 숫자 칸 (쉼표·단위, 빈 값은 –)', 'TotalRow · EmptyRow: 합계 줄 · 빈 표', 'TableFootnote: 표·차트 아래 기준·출처·단위 한 줄', 'GroupAccordionRow · GroupChildRow: 표 안에서 눌러 하위 줄을 펼치는 묶음']}
       />
       <Demo title="정렬되는 표"
         plain
@@ -1874,6 +2280,116 @@ const { sortKey, sortOrder, toggleSort } = useSort<'imp' | 'clk' | 'cost'>('imp'
         </Card>
       </Demo>
       <Demo
+        title="펼치는 묶음 줄"
+        plain
+        code={`
+const [open, setOpen] = useState<string[]>(['디지털']);
+
+<tbody>
+  {groups.map((g) => (
+    <React.Fragment key={g.name}>
+      <GroupAccordionRow
+        title={g.name}
+        count={<>({g.items.length}개 상품)</>}
+        open={open.includes(g.name)}
+        canOpen={g.items.length > 0}
+        onToggle={() => toggle(g.name)}
+        toggleLabel="상품"
+        tone={g.tone}            // 없으면 강조색 · 'ok' · 'warn' · 'err'
+      >
+        <NumTd value={sum(g.items)} unit="원" />
+      </GroupAccordionRow>
+      {open.includes(g.name) &&
+        g.items.map((it) => (
+          <GroupChildRow key={it.name} label={it.name}>
+            <NumTd value={it.sales} unit="원" />
+          </GroupChildRow>
+        ))}
+    </React.Fragment>
+  ))}
+</tbody>`}
+      >
+        <Card name="group-rows">
+          <div className="its-table-wrap">
+            <table className="its-table-hover" style={{ minWidth: '24rem' }}>
+              <thead>
+                <tr>
+                  <Th>카테고리 · 상품</Th>
+                  <Th className="its-num">매출</Th>
+                </tr>
+              </thead>
+              <tbody>
+                {GROUPS.map((g) => (
+                  <React.Fragment key={g.name}>
+                    <GroupAccordionRow
+                      title={g.name}
+                      count={<>({g.items.length}개 상품)</>}
+                      open={openGroups.includes(g.name)}
+                      canOpen={g.items.length > 0}
+                      onToggle={() => toggleGroup(g.name)}
+                      toggleLabel="상품"
+                      tone={g.tone}
+                    >
+                      <NumTd value={g.items.reduce((sum, it) => sum + it.sales, 0)} unit="원" />
+                    </GroupAccordionRow>
+                    {openGroups.includes(g.name) &&
+                      g.items.map((it) => (
+                        <GroupChildRow key={it.name} label={it.name}>
+                          <NumTd value={it.sales} unit="원" />
+                        </GroupChildRow>
+                      ))}
+                  </React.Fragment>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+      </Demo>
+      <Demo
+        title="표 아래 기준·출처 줄"
+        plain
+        code={`
+{/* 가로로 넘치는 표만 스크롤 상자에 넣고, 기준·출처 줄은 그 바깥(카드 안)에 둔다 */}
+<Card name="kw-src" title="상품">
+  <div className="its-table-wrap">
+    <table>…</table>
+  </div>
+  <TableFootnote
+    basis="11월 1일~30일 기준"
+    sources={['주문 DB', { label: '반품', text: '고객센터 반품 목록', href: 'https://example.com' }]}
+    action={{ text: '원본 보기', href: 'https://example.com' }}
+    unit="원"
+  />
+</Card>`}
+      >
+        <Card name="kw-src" title="상품">
+          <div className="its-table-wrap">
+            <table style={{ minWidth: '24rem' }}>
+              <thead>
+                <tr>
+                  <Th>상품</Th>
+                  <Th className="its-num">매출</Th>
+                </tr>
+              </thead>
+              <tbody>
+                {ROWS.slice(0, 2).map((r) => (
+                  <tr key={r.name}>
+                    <td>{r.name}</td>
+                    <NumTd value={r.cost} />
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <TableFootnote
+            basis="11월 1일~30일 기준"
+            sources={['주문 DB', { label: '반품', text: '고객센터 반품 목록', href: 'https://example.com' }]}
+            action={{ text: '원본 보기', href: 'https://example.com' }}
+            unit="원"
+          />
+        </Card>
+      </Demo>
+      <Demo
         title="불러오는 동안"
         plain
         code={`
@@ -1893,9 +2409,19 @@ const { sortKey, sortOrder, toggleSort } = useSort<'imp' | 'clk' | 'cost'>('imp'
         rows={[
           ['NumTd value · unit', 'number | null · string', '천 단위 쉼표 + 단위, 값 없으면 fallback(–)'],
           ['NumTd bold · children', 'boolean · ReactNode', '굵게 · 직접 만든 글자(비율 등)'],
-          ['SortableTh sortKey · activeKey · order · onSort', 'useSort 반환값', '정렬 상태 연결 — aria-sort 자동. 칸 안 버튼(.its-th-sort-btn)으로 Tab → Enter·Space 정렬'],
-          ['Th · SortableTh tip', 'string', '"제목|설명" — 앱에 TipHost 가 있어야 보인다'],
+          ['SortableTh sortKey · activeKey · order · onSort', 'useSort 반환값', '정렬 상태 연결. aria-sort 자동. 칸 안 버튼(.its-th-sort-btn)으로 Tab → Enter·Space 정렬'],
+          ['Th · SortableTh tip', 'string', '"제목|설명". 앱에 TipHost 가 있어야 보인다'],
           ['useSort(initialKey, initialOrder?)', "→ { sortKey, sortOrder, toggleSort }", '같은 열 다시 누르면 방향 뒤집기, 새 열은 내림차순부터'],
+          ['GroupAccordionRow title · icon · count', 'ReactNode', '첫 칸 이름 · 앞 아이콘 · 뒤 흐린 보조 글자 ("(3개 상품)")'],
+          ['GroupAccordionRow open · onToggle · canOpen', 'boolean · () => void · boolean', '펼침 상태. canOpen=false 면 화살표 자리만 남기고 펼치지 않는다', 'canOpen true'],
+          ['GroupAccordionRow tone · plain', "'ok' | 'warn' | 'err' · boolean", '줄 색 (없으면 강조색) · 강조 바탕 없이 이름만 굵게'],
+          ['GroupAccordionRow toggleLabel', 'string', '마우스를 올리면 "클릭하여 ○○ 펼치기"', "'목록'"],
+          ['GroupChildRow label', 'ReactNode', '들여 쓴 첫 칸. 나머지 칸은 children'],
+          ['IconLabel · AccordionChevron', '', '첫 칸 모양만 따로 쓸 때 (아이콘 + 이름 + 보조 글자 · 펼침 화살표 variant group/tree)'],
+          ['TableFootnote basis', 'string', '맨 앞 기준 문구 (진한 글자)'],
+          ['TableFootnote sources', '(string | { label?, text?, href? } | ReactElement)[]', '출처 목록. 항목 사이에 · 를 넣고, href 가 있으면 새 창 링크 ("label: text")'],
+          ['TableFootnote action · unit', '{ text, href } · string', '오른쪽 바로가기 링크(↗) · "단위: …"'],
+          ['TableFootnote children', 'ReactNode', '출처 뒤에 덧붙일 내용. 가로 스크롤 상자(.its-table-wrap) 바깥에 두면 좁은 화면에서도 같이 밀리지 않는다'],
         ]}
       />
     </>
@@ -1927,17 +2453,21 @@ export const componentEntries: DocEntry[] = [
   { id: 'tooltip', group: 'Overlay', title: 'Tooltip', api: ['Tooltip', 'Tip', 'TipHost'], summary: '마우스를 올리거나 포커스하면 뜨는 설명입니다.', Body: TooltipDoc },
   { id: 'empty', group: 'Feedback', title: 'EmptyState', api: ['EmptyState'], summary: '보여 줄 데이터가 없을 때 안내합니다.', Body: EmptyDoc },
   { id: 'progress', group: 'Feedback', title: 'Progress', api: ['Progress'], summary: '끝이 있는 작업의 진행 정도입니다.', Body: ProgressDoc },
+  { id: 'live-status', group: 'Feedback', title: 'LiveStatus', api: ['LiveStatus'], summary: '끝을 모르는 진행 중 상태를 깜빡이는 점으로 알립니다.', Body: LiveStatusDoc },
   { id: 'spinner', group: 'Feedback', title: 'Spinner', api: ['Spinner', 'Button loading'], summary: '잠깐 기다리는 동안 돌아가는 고리입니다.', Body: SpinnerDoc },
   { id: 'skeleton', group: 'Feedback', title: 'Skeleton', api: ['SkelBar', 'SkelTable', 'SkelList', 'SkelRows', 'SkelChartCard'], summary: '불러오는 동안 실제 모양대로 보이는 회색 자리표시입니다.', Body: SkelDoc },
   { id: 'button', group: 'Buttons', title: 'Button', api: ['Button', 'ButtonLink', 'ExtLink'], summary: '동작을 실행하거나 다른 곳으로 이동합니다.', Body: ButtonDoc },
   { id: 'login-form', group: 'Forms', title: 'LoginForm', api: ['LoginForm', 'LoginError', 'LoginIcon'], summary: '아이디·비밀번호로 들어가는 로그인 폼입니다. 로그인 처리는 쓰는 쪽이 하고, 돌려준 오류를 칸 아래에 보입니다.', Body: LoginFormDoc },
   { id: 'field', group: 'Forms', title: 'Field', api: ['Field', 'TextInput', 'Textarea'], summary: '이름·도움말·오류를 한 묶음으로 보여 줍니다.', Body: FieldDoc },
+  { id: 'save-bar', group: 'Forms', title: 'SaveBar', api: ['SaveBar'], summary: '고친 내용을 모아 화면 아래에서 저장합니다.', Body: SaveBarDoc },
   { id: 'checkbox', group: 'Forms', title: 'Checkbox', api: ['Checkbox'], summary: '여러 개를 함께 고릅니다.', Body: CheckboxDoc },
   { id: 'radio', group: 'Forms', title: 'RadioGroup', api: ['RadioGroup'], summary: '여럿 중 하나만 고릅니다.', Body: RadioDoc },
   { id: 'switch', group: 'Forms', title: 'Switch', api: ['Switch'], summary: '누르는 즉시 켜고 끕니다.', Body: SwitchDoc },
   { id: 'dropdown', group: 'Forms', title: 'Dropdown', api: ['Dropdown'], summary: '목록에서 값 하나를 고릅니다.', Body: DropdownDoc },
   { id: 'segmented', group: 'Forms', title: 'SegmentedControl', api: ['SegmentedControl'], summary: '짧은 선택지를 바로 바꿉니다.', Body: SegDoc },
   { id: 'tabs', group: 'Navigation', title: 'Tabs', api: ['Tabs', 'TabBar', 'TabButton'], summary: '같은 화면 안에서 내용 묶음을 바꿉니다.', Body: TabsDoc },
+  { id: 'number-input', group: 'Forms', title: 'NumberInput', api: ['NumberInput'], summary: '숫자를 넣거나 − + 로 조금씩 바꿉니다.', Body: NumberInputDoc },
+  { id: 'file-drop', group: 'Forms', title: 'FileDrop', api: ['FileDrop'], summary: '파일을 끌어 놓거나 눌러서 고릅니다.', Body: FileDropDoc },
   { id: 'slider', group: 'Forms', title: 'Slider', api: ['Slider'], summary: '막대를 끌어 값이나 범위를 고릅니다.', Body: SliderDoc },
   { id: 'toggle', group: 'Buttons', title: 'Toggle', api: ['Toggle'], summary: '눌러 둔 상태가 남는 켜고 끄는 버튼입니다.', Body: ToggleDoc },
   { id: 'pagination', group: 'Navigation', title: 'Pagination', api: ['Pagination'], summary: '긴 목록을 페이지로 나눠 이동합니다.', Body: PaginationDoc },
@@ -1954,10 +2484,11 @@ export const componentEntries: DocEntry[] = [
   { id: 'multi-chart', group: 'Charts', title: 'MultiChart', api: ['MultiChart'], summary: '기간별 추이를 꺾은선·그룹형 막대·원형으로 바꿔 봅니다.', Body: MultiChartDoc },
   { id: 'bar-series-chart', group: 'Charts', title: 'BarSeriesChart', api: ['BarSeriesChart', 'FINE_STEPS'], summary: '카드 안에서 한 지표의 일별·월별 추이를 막대로 보여 줍니다. 평균·최고·최저와 주말·진행 중 기간을 짚어 줍니다.', Body: BarSeriesChartDoc },
   { id: 'row-bars-chart', group: 'Charts', title: 'RowBarsChart', api: ['RowBarsChart'], summary: '표의 줄마다 계열 비중이나 크기를 막대로 비교합니다.', Body: RowBarsChartDoc },
+  { id: 'rank-bars', group: 'Charts', title: 'RankBars', api: ['RankBars'], summary: '항목을 순위형 가로 막대로 늘어놓고 값·점유율·비교 기간 증감을 함께 봅니다.', Body: RankBarsDoc },
   { id: 'kpi-card', group: 'Charts', title: 'KpiCard', api: ['KpiCard', 'KpiSection', 'KpiSubValue', 'KpiDetailItems', 'KpiPlaceholder'], summary: '핵심 지표 숫자와 비교 대비 증감을 카드로 보여 줍니다.', Body: KpiCardDoc },
   { id: 'text', group: 'Typography & Icons', title: 'Text', api: ['Text'], summary: '글자 크기·색·굵기·말줄임을 토큰으로 맞춥니다.', Body: TextDoc },
   { id: 'heading', group: 'Typography & Icons', title: 'Heading', api: ['Heading'], summary: '화면·구역 제목과 설명·오른쪽 도구를 놓습니다.', Body: HeadingDoc },
   { id: 'code-kbd', group: 'Typography & Icons', title: 'Code · Kbd', api: ['Code', 'Kbd'], summary: '글 사이의 짧은 코드와 단축키 안내입니다.', Body: CodeKbdDoc },
   { id: 'copy', group: 'Buttons', title: 'CopyButton', api: ['CopyButton'], summary: '값을 클립보드에 복사합니다.', Body: CopyDoc },
-  { id: 'table', group: 'Data Display', title: 'Table', api: ['Th', 'SortableTh', 'NumTd', 'TotalRow', 'EmptyRow', 'useSort'], summary: '머리칸·정렬·숫자 칸·합계 줄·빈 표를 만듭니다.', Body: TableDoc },
+  { id: 'table', group: 'Data Display', title: 'Table', api: ['Th', 'SortableTh', 'NumTd', 'TotalRow', 'EmptyRow', 'GroupAccordionRow', 'GroupChildRow', 'IconLabel', 'AccordionChevron', 'TableFootnote', 'useSort'], summary: '머리칸·정렬·숫자 칸·합계 줄·빈 표, 펼치는 묶음 줄과 표 아래 기준·출처 줄을 만듭니다.', Body: TableDoc },
 ];
