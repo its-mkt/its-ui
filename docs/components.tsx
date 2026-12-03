@@ -71,6 +71,7 @@ import { AnchorNavDoc } from './anchorNavDoc';
 import { IconDoc } from './iconDoc';
 import { SearchDialogDoc } from './searchDoc';
 import { KpiCardDoc, MultiChartDoc, RowBarsChartDoc } from './chartDoc';
+import { BarSeriesChartDoc } from './barSeriesDoc';
 
 /* ───────── 버튼 ───────── */
 const ButtonDoc: React.FC = () => (
@@ -1946,6 +1947,7 @@ export const componentEntries: DocEntry[] = [
   { id: 'delta', group: 'Data Display', title: 'Delta', api: ['Delta'], summary: '증감을 ▲▼ 와 색으로 보여 줍니다.', Body: DeltaDoc },
   { id: 'legend', group: 'Charts', title: 'Legend', api: ['Legend', 'LegendItem', 'CompareLegend'], summary: '차트 아래 시리즈 색과 이름입니다.', Body: LegendDoc },
   { id: 'multi-chart', group: 'Charts', title: 'MultiChart', api: ['MultiChart'], summary: '기간별 추이를 꺾은선·그룹형 막대·원형으로 바꿔 봅니다.', Body: MultiChartDoc },
+  { id: 'bar-series-chart', group: 'Charts', title: 'BarSeriesChart', api: ['BarSeriesChart', 'FINE_STEPS'], summary: '카드 안에서 한 지표의 일별·월별 추이를 막대로 보여 줍니다. 평균·최고·최저와 주말·진행 중 기간을 짚어 줍니다.', Body: BarSeriesChartDoc },
   { id: 'row-bars-chart', group: 'Charts', title: 'RowBarsChart', api: ['RowBarsChart'], summary: '표의 줄마다 계열 비중이나 크기를 막대로 비교합니다.', Body: RowBarsChartDoc },
   { id: 'kpi-card', group: 'Charts', title: 'KpiCard', api: ['KpiCard', 'KpiSection', 'KpiSubValue', 'KpiDetailItems', 'KpiPlaceholder'], summary: '핵심 지표 숫자와 비교 대비 증감을 카드로 보여 줍니다.', Body: KpiCardDoc },
   { id: 'text', group: 'Typography & Icons', title: 'Text', api: ['Text'], summary: '글자 크기·색·굵기·말줄임을 토큰으로 맞춥니다.', Body: TextDoc },

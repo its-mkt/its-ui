@@ -66,7 +66,7 @@ CDN CSS 한 줄 + 클래스로 모양만 있는 컴포넌트(버튼·카드·뱃
 | Overlay | ConfirmDialog · Popover · Tip | Radix |
 | Data Display | StatusBadge · Chip · Avatar · 표(Th · SortableTh · SortIcon · NumTd · TotalRow · EmptyRow) | 광고 인사이트 |
 | Data Display | Delta | 신규 |
-| Charts | MultiChart · RowBarsChart · KpiCard/KpiSection · Legend/LegendItem/CompareLegend | 광고 인사이트 |
+| Charts | MultiChart · RowBarsChart · BarSeriesChart · KpiCard/KpiSection · Legend/LegendItem/CompareLegend | 광고 인사이트 |
 | Feedback | Notice · showToast/ToastHost · EmptyState · Skel 계열 | 광고 인사이트 |
 | Feedback | Progress | Radix |
 | Feedback | Spinner | 신규 |

@@ -137,6 +137,7 @@ export { NumTd, TotalRow, EmptyRow, type NumTdProps, type TotalRowProps } from '
 
 // ── 차트
 export { MultiChart, type MultiChartProps, type ChartSeries, type ChartType } from './components/MultiChart';
+export { BarSeriesChart, type BarSeriesChartProps, type BarSeriesStat } from './components/BarSeriesChart';
 export { RowBarsChart, type RowBarsChartProps, type RowBarsSeries, type RowBarsRow } from './components/RowBarsChart';
 export { KpiCard, KpiSection, KpiSubValue, KpiDetailItems, KpiPlaceholder, type KpiCardProps } from './components/KpiCard';
 
@@ -145,6 +146,6 @@ export { useDismiss } from './hooks/useDismiss';
 export { useSort, type SortOrder } from './hooks/useSort';
 export { useElementWidth } from './hooks/useElementWidth';
 export { fmt } from './utils/format';
-export { niceMax, axisLabel, measureSvgText } from './utils/chart';
+export { niceMax, FINE_STEPS, axisLabel, measureSvgText } from './utils/chart';
 export { BREAKPOINTS, PHONE_LANDSCAPE_HEIGHT, MOBILE_LAYOUT_QUERY } from './utils/constants';
 export { ym, prevM, nextM, clampMonth, toDayKey, fromDayKey, addDays, dayLabel, rangeLabel, rangeDays, type DayRange } from './utils/date';

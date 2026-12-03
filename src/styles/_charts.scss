@@ -541,6 +541,182 @@
   }
 }
 
+/* ── 단일 계열 막대 차트 (BarSeriesChart) — 광고 인사이트 화면별 통계 DailyChart · MonthlyChart 모양 ── */
+.its-bar-series-chart-stats {
+  display: flex;
+  gap: 0.75rem 1.75rem;
+  flex-wrap: wrap;
+  margin: 0 0 1rem;
+}
+
+.its-bar-series-chart-stat {
+  min-width: 5.75rem;
+}
+
+.its-bar-series-chart-stat-label {
+  font-size: var(--its-fs-xs);
+  color: var(--its-sub);
+}
+
+.its-bar-series-chart-stat-value {
+  font-size: var(--its-fs-md);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--its-ink);
+  font-variant-numeric: tabular-nums;
+
+  small {
+    margin-left: 0.25rem;
+    font-size: var(--its-fs-xs);
+    font-weight: 400;
+    color: var(--its-sub);
+  }
+}
+
+.its-bar-series-chart-box {
+  position: relative;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    touch-action: pan-y;
+
+    text {
+      font-size: 0.75rem;
+      fill: var(--its-sub);
+      font-variant-numeric: tabular-nums;
+
+      &.weekend {
+        fill: var(--its-weekend);
+      }
+    }
+
+    .its-bar-series-chart-sub {
+      font-size: 0.625rem;
+    }
+  }
+}
+
+.its-bar-series-chart-grid {
+  stroke: var(--its-line);
+}
+
+.its-bar-series-chart-band {
+  fill: var(--its-accbg);
+  opacity: 0;
+  pointer-events: none;
+
+  &.on {
+    opacity: 0.7;
+  }
+}
+
+// 막대 — 평일 --its-bar · 주말 옅게 · 최고 강조(--its-chart-4) · 진행 중 빗금(fill 은 컴포넌트가 pattern 으로 준다)
+.its-bar-series-chart-bar {
+  fill: var(--its-bar);
+  pointer-events: none;
+
+  &.weekend {
+    opacity: 0.42;
+  }
+
+  // 최고는 주말이어도 옅게 하지 않는다
+  &.max {
+    fill: var(--its-chart-4);
+    opacity: 1;
+  }
+
+  &.partial {
+    stroke: var(--its-bar);
+    stroke-width: 1;
+  }
+}
+
+.its-bar-series-chart-hatch {
+  fill: var(--its-bar);
+}
+
+.its-bar-series-chart-box svg text.its-bar-series-chart-value {
+  fill: var(--its-ink2);
+  font-weight: 600;
+  pointer-events: none;
+
+  &.max {
+    fill: var(--its-warn);
+  }
+}
+
+// 평균 점선 — 글자는 카드 색 테두리로 막대 위에서도 읽힌다 (축 글자 규칙 .its-bar-series-chart-box svg text 를 이기게 상자부터 적는다)
+.its-bar-series-chart-box .its-bar-series-chart-average {
+  pointer-events: none;
+
+  line {
+    stroke: var(--its-ink2);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 4;
+  }
+
+  text {
+    fill: var(--its-ink2);
+    font-weight: 600;
+    paint-order: stroke;
+    stroke: var(--its-card);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+}
+
+// 막대 칸 (툴팁 · 누르기) — 누를 수 있으면 손 모양, 키보드 포커스는 칸 테두리
+.its-bar-series-chart-hit {
+  fill: transparent;
+  outline: none;
+
+  &.selectable {
+    cursor: pointer;
+  }
+
+  &:focus-visible {
+    stroke: var(--its-acc);
+    stroke-width: 2;
+  }
+}
+
+// 범례 견본 — 막대 · 주말(옅게) · 진행 중(빗금) · 최고 · 평균(점선)
+.its-legend i.its-bar-series-chart-swatch {
+  background: var(--its-bar);
+
+  &.weekend {
+    opacity: 0.42;
+  }
+
+  &.partial {
+    background: repeating-linear-gradient(45deg, var(--its-bar) 0 2px, transparent 2px 4px);
+    box-shadow: inset 0 0 0 1px var(--its-bar);
+  }
+
+  &.max {
+    background: var(--its-chart-4);
+  }
+
+  &.average {
+    height: 0;
+    background: none;
+    border-top: 2px dashed var(--its-ink2);
+    vertical-align: 0.1875rem;
+  }
+}
+
+// 툴팁 평균 대비 — 툴팁 바탕(--its-ink)이 본문과 반대라 증감색을 바탕 위에서 읽히는 쪽으로
+.its-chart-tip-row b.up {
+  color: color-mix(in srgb, var(--its-up) 55%, var(--its-card));
+}
+
+.its-chart-tip-row b.down {
+  color: color-mix(in srgb, var(--its-down) 55%, var(--its-card));
+}
+
 /* ── 움직임 줄이기 ── */
 @media (prefers-reduced-motion: reduce) {
   .its-legend-item,

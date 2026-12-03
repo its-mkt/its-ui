@@ -13,6 +13,9 @@
 - `Collapsible` — Radix Collapsible 기반 하나만 접고 펴기(`label` · `openLabel` · `trigger` 로 버튼 바꾸기 · `open`/`defaultOpen`). 클래스 `.its-collapsible*`
 - `Toggle` — Radix Toggle 기반 켜고 끄는 버튼(`pressed`/`defaultPressed` · `size` · `icon` · `iconOnly`). 클래스 `.its-toggle`
 - `Pagination` `showFirstLast`(« 처음 · » 끝 버튼, 기본 true) · 아이콘 세트 `icons.chevronsLeft` `icons.chevronsRight`
+- `BarSeriesChart`. 카드 안에 넣는 단일 계열 막대 차트(광고 인사이트 화면별 통계 일별·월별 차트에서 옮김). `values` 의 null 은 값 없는 기간, 평균 점선(`average` · `averageLabel`), 통계 줄(`stats` 합계·평균·최고·최저, `sumLabel`), `weekend`(축 글자 주말색·막대 옅게) · `partial`(진행 중 기간 빗금, 평균·최고·최저 제외) · `highlightMax`, 막대 누르기 `onSelect`(키보드 Enter·Space, 터치는 두 번째 탭), 툴팁은 TipHost 자리. 폭 520px 미만이면 높이 232px. 클래스 `.its-bar-series-chart*` · 타입 `BarSeriesStat`
+- 토큰 `--its-weekend`(차트 주말 날짜 글자, 라이트 #d92d3a · 다크 #ff6369)
+- `niceMax(v, steps)` 단계 옵션과 `FINE_STEPS`(1·1.5·2·3·5·7.5·10). steps 를 주지 않으면 예전과 같다
 
 ### Changed
 
