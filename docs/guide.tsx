@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Card, ExtLink, Muted, Notice } from '../src';
 import { CodeBlock, type DocEntry } from './lib';
 import { Changelog } from './changelog';
+import { HtmlGuide } from './htmlGuide';
 import { CLASS_MAP } from './classMap';
 
 const INSTALL = `
@@ -59,7 +60,46 @@ const GettingStarted: React.FC = () => (
       쓸 수 있게 묶은 라이브러리입니다. 광고 인사이트에 없던 범용 UI 는 <b>Radix UI</b> 의 동작(키보드 조작·접근성) 위에 같은 디자인을
       입혀 더했습니다.
     </p>
-    <Card name="doc-step" title="1. 설치">
+    <Card name="doc-step" title="사용할 수 있는 환경" tableWrap>
+      <table>
+        <thead>
+          <tr>
+            <th>환경</th>
+            <th>쓰는 방법</th>
+            <th>쓸 수 있는 것</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <b>React</b> 18 이상
+              <br />
+              <Muted small>Vite · Next.js 등 번들러</Muted>
+            </td>
+            <td>
+              <code>yarn add @its-mkt/its-ui</code> (아래 1~2)
+            </td>
+            <td>모든 컴포넌트 · 훅 · 토큰</td>
+          </tr>
+          <tr>
+            <td>
+              <b>HTML · JS</b>
+              <br />
+              <Muted small>정적 페이지 · jQuery · 고도몰 스킨</Muted>
+            </td>
+            <td>
+              CDN CSS 한 줄 + 클래스 (<a href="#/html">HTML &amp; JS</a>)
+            </td>
+            <td>모양만 있는 컴포넌트(버튼·카드·뱃지·표·입력칸 등) · 토큰. 동작은 페이지 JS 로</td>
+          </tr>
+        </tbody>
+      </table>
+      <Muted as="p">
+        브라우저: 최근 2년 안의 Chrome · Edge · Safari · Firefox (CSS <code>color-mix()</code> · <code>:has()</code> 를 씁니다 — Chrome 111 ·
+        Safari 16.4 · Firefox 121 이상). IE 는 지원하지 않습니다.
+      </Muted>
+    </Card>
+    <Card name="doc-step" title="1. 설치 (React)">
       <CodeBlock code={INSTALL} />
       <Muted as="p">
         이 한 줄이면 끝입니다 — 토큰·.npmrc 설정, style.css import, 글꼴 링크가 모두 필요 없습니다. 컴포넌트를 import 하면 스타일과 글꼴
@@ -67,7 +107,7 @@ const GettingStarted: React.FC = () => (
         <ExtLink href="https://www.npmjs.com/package/@its-mkt/its-ui">npm 패키지 페이지</ExtLink> 에서 봅니다.
       </Muted>
     </Card>
-    <Card name="doc-step" title="2. 사용">
+    <Card name="doc-step" title="2. 사용 (React)">
       <CodeBlock code={USE} />
       <Notice tone="warn">
         자동으로 들어오는 스타일에는 body 글꼴·표(table) 기본 모양 같은 전역 스타일도 들어 있습니다. 우선순위를 0(<code>:where()</code>)으로 두어 쓰는
@@ -370,5 +410,6 @@ export const guideEntries = (themeKey: string): DocEntry[] => [
     Body: () => <Tokens themeKey={themeKey} />,
   },
   { id: 'rules', group: 'Guide', title: 'Design Rules', summary: '모양·클래스 이름·문구 원칙입니다.', Body: Rules },
+  { id: 'html', group: 'Guide', title: 'HTML & JS', summary: 'React 없이 HTML·JS 페이지에서 쓰는 방법입니다.', Body: HtmlGuide },
   { id: 'changelog', group: 'Changelog', title: 'Changelog', summary: '버전별 변경 기록입니다. 버전을 올리기 전에 확인하세요.', Body: Changelog },
 ];

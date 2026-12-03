@@ -27,6 +27,24 @@ import { Button, Card, ToastHost, TipHost, showToast } from '@its-mkt/its-ui';
 2.0.0 없이 1.n.n 으로만 올려서 minor 에 하위호환을 깨는 변경이 들어갈 수 있다 — 올리기 전에 CHANGELOG 의 BREAKING 을 본다.
 SCSS 믹스인(반응형 기준 폭·터치 영역)은 `@use '@its-mkt/its-ui/scss/mixins';`.
 
+### HTML · JS 에서 쓰기 (React 없이)
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@its-mkt/its-ui@1.2.0/dist/style.css">
+
+<button class="its-btn acc">저장</button>
+<span class="its-status ok">정상</span>
+```
+
+CDN CSS 한 줄 + 클래스로 모양만 있는 컴포넌트(버튼·카드·뱃지·표·입력칸 등)와 토큰을 쓴다. 동작(열고 닫기 등)은 페이지 JS 로 붙인다 — 문서 사이트 「HTML & JS」 참고.
+
+| 환경 | 쓰는 방법 | 쓸 수 있는 것 |
+|---|---|---|
+| React 18 이상 (Vite·Next.js 등) | `yarn add @its-mkt/its-ui` | 모든 컴포넌트·훅·토큰 |
+| HTML·JS (정적 페이지·jQuery·고도몰 스킨) | CDN CSS + 클래스 | 모양 컴포넌트·토큰 |
+
+브라우저: Chrome 111 · Safari 16.4 · Firefox 121 이상 (`color-mix()`·`:has()` 사용).
+
 ## 들어 있는 것
 
 묶음은 문서 사이트 사이드바와 같다. 출처: **광고 인사이트** = 원본에서 옮김 · **Radix** = Radix UI 기반 신규 · **신규** = 새로 만듦
