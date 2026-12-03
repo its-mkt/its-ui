@@ -76,19 +76,21 @@ export interface HeadingProps extends Omit<React.HTMLAttributes<HTMLHeadingEleme
   description?: React.ReactNode;
   /** 제목 줄 오른쪽 도구 (버튼·드롭다운 등) */
   actions?: React.ReactNode;
+  /** 화면 머리말 모양: 왼쪽 강조 막대 · 설명 한 단계 크게 · 아래 여백 1.5rem (광고 인사이트 화면 머리) */
+  accent?: boolean;
 }
 
 /** 화면·구역 제목 — 설명과 오른쪽 도구를 같은 줄 규칙으로 놓는다 */
-export const Heading: React.FC<HeadingProps> = ({ level = 2, size, description, actions, className, children, ...rest }) => {
+export const Heading: React.FC<HeadingProps> = ({ level = 2, size, description, actions, accent, className, children, ...rest }) => {
   const Tag = `h${level}` as 'h1' | 'h2' | 'h3' | 'h4';
   const heading = (
-    <Tag {...rest} className={cx('its-heading', `lv-${level}`, size && `fs-${size}`, !description && !actions && className)}>
+    <Tag {...rest} className={cx('its-heading', `lv-${level}`, size && `fs-${size}`, !description && !actions && !accent && className)}>
       {children}
     </Tag>
   );
-  if (!description && !actions) return heading;
+  if (!description && !actions && !accent) return heading;
   return (
-    <div className={cx('its-heading-row', className)}>
+    <div className={cx('its-heading-row', accent && 'accent', className)}>
       <div className="its-heading-text">
         {heading}
         {description && <p className="its-heading-desc">{description}</p>}
