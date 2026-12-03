@@ -645,6 +645,9 @@ th.its-num.its-sortable {
   align-items: center;
   gap: 0.25rem;
   justify-content: center;
+  // 칸이 자리보다 많으면(좁은 자리에서 delta 를 크게 줬을 때) 화면을 밀지 않고 다음 줄로 넘긴다
+  flex-wrap: wrap;
+  max-width: 100%;
 
   .its-pagination-btn {
     display: inline-flex;
@@ -709,6 +712,10 @@ th.its-num.its-sortable {
     color: var(--its-sub);
     user-select: none;
     letter-spacing: 0.05em;
+
+    @include mixins.mobile {
+      min-width: 1.25rem;
+    }
   }
 }
 

@@ -12,14 +12,13 @@
 - `Slider` — Radix Slider 기반 값 고르기 막대(손잡이 하나·범위 `number[]` · `label` · `showValue` · `format` · `thumbLabels`). 클래스 `.its-slider*`
 - `Collapsible` — Radix Collapsible 기반 하나만 접고 펴기(`label` · `openLabel` · `trigger` 로 버튼 바꾸기 · `open`/`defaultOpen`). 클래스 `.its-collapsible*`
 - `Toggle` — Radix Toggle 기반 켜고 끄는 버튼(`pressed`/`defaultPressed` · `size` · `icon` · `iconOnly`). 클래스 `.its-toggle`
-- `Pagination` `showFirstLast`(« 처음 · » 끝 버튼, 기본 true) · 아이콘 세트 `icons.chevronsLeft` `icons.chevronsRight`
 - `BarSeriesChart`. 카드 안에 넣는 단일 계열 막대 차트(광고 인사이트 화면별 통계 일별·월별 차트에서 옮김). `values` 의 null 은 값 없는 기간, 평균 점선(`average` · `averageLabel`), 통계 줄(`stats` 합계·평균·최고·최저, `sumLabel`), `weekend`(축 글자 주말색·막대 옅게) · `partial`(진행 중 기간 빗금, 평균·최고·최저 제외) · `highlightMax`, 막대 누르기 `onSelect`(키보드 Enter·Space, 터치는 두 번째 탭), 툴팁은 TipHost 자리. 폭 520px 미만이면 높이 232px. 클래스 `.its-bar-series-chart*` · 타입 `BarSeriesStat`
 - 토큰 `--its-weekend`(차트 주말 날짜 글자, 라이트 #d92d3a · 다크 #ff6369)
 - `niceMax(v, steps)` 단계 옵션과 `FINE_STEPS`(1·1.5·2·3·5·7.5·10). steps 를 주지 않으면 예전과 같다
 
 ### Changed
 
-- `Pagination` 모양을 `« ‹ 4 5 [6] 7 8 › »` 로 바꿈 — 처음·끝 번호와 … 대신 « » 버튼을 두고, 번호는 현재 페이지 주변 2×`delta`+1 개(기본 5개)를 늘 같은 개수로 보인다(처음·끝 근처에서는 한쪽으로 채움). props 는 그대로. `.its-pagination-ellipsis` 는 더 그리지 않는다 (규칙은 남겨 둠)
+- `Pagination` 번호 칸 수를 늘 같게 맞춤 (첫·끝 번호 + 현재 양옆 `delta` 개 + 사이가 비면 …, 칸 수 2×`delta`+5). 페이지를 넘겨도 버튼 자리가 흔들리지 않는다 (MUI · Ant Design 과 같은 방식). `delta` 기본값을 2 에서 1 로 바꿈: `‹ 1 … 5 [6] 7 … 20 ›`. 예전처럼 양옆 2개씩 보이려면 `delta={2}`. 번호 버튼에 aria-label("6 페이지"), … 는 aria-hidden
 - `.its-tabs` 탭 버튼이 `.on` 과 함께 `[data-state='active']`(Radix Tabs)도 선택 모양으로 그린다
 
 ### BREAKING

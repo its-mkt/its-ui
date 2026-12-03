@@ -12,8 +12,6 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronUp,
-  ChevronsLeft,
-  ChevronsRight,
   ChevronsUpDown,
   CircleCheck,
   CircleX,
@@ -76,8 +74,6 @@ export const icons = {
   chevronUp: ChevronUp,
   chevronLeft: ChevronLeft,
   chevronRight: ChevronRight,
-  chevronsLeft: ChevronsLeft, // 처음으로 (페이지 이동)
-  chevronsRight: ChevronsRight, // 끝으로 (페이지 이동)
   sort: ChevronsUpDown,
   arrowUp: ArrowUp,
   arrowDown: ArrowDown,
