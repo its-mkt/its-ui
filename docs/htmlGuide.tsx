@@ -2,14 +2,9 @@ import React from 'react';
 import { Card, ExtLink, Muted, Notice } from '../src';
 import { CodeBlock, Demo } from './lib';
 
-/** CDN 주소 — 운영 사이트는 버전을 고정한다 (1.n.n 정책상 minor 에 BREAKING 이 들어갈 수 있다) */
-const CDN = 'https://cdn.jsdelivr.net/npm/@its-mkt/its-ui@1/dist/style.css';
-
 const LINK = `
 <!-- <head> 안에 한 줄 — 토큰·글꼴(Pretendard)·다크 모드가 같이 들어온다 -->
-<link rel="stylesheet" href="${CDN}">
-
-<!-- 운영 사이트는 버전을 고정한다 (1.n.n 정책상 minor 에 하위호환을 깨는 변경이 들어갈 수 있다) -->
+<!-- 버전은 고정한다 (1.n.n 정책상 minor 에 하위호환을 깨는 변경이 들어갈 수 있다) -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@its-mkt/its-ui@1.2.0/dist/style.css">
 `;
 
@@ -137,17 +132,9 @@ const EXAMPLES: { title: string; react: string; html: string }[] = [
   },
   {
     title: '빈 화면 · 불러오는 중',
-    react: 'EmptyState · Spinner · SkelBar',
+    react: 'EmptyState · Spinner',
     html: `<div class="its-empty">데이터가 없습니다.<small class="its-muted">기간이나 필터를 바꿔 보세요.</small></div>
-<span class="its-spinner md" role="status"><span class="its-sr-only">불러오는 중</span></span>
-<span class="its-skeleton" style="width:12rem;height:1rem" aria-hidden="true"></span>`,
-  },
-  {
-    title: '글자',
-    react: 'Text · Heading · Code · Kbd · Muted',
-    html: `<h2 class="its-heading lv-2">구역 제목</h2>
-<p class="its-text fs-sm tone-sub">흐린 설명 글자</p>
-<code class="its-code">yarn add</code> <kbd class="its-kbd">Esc</kbd> <span class="its-muted">보조 글자</span>`,
+<span class="its-spinner md" role="status"><span class="its-sr-only">불러오는 중</span></span>`,
   },
 ];
 
@@ -155,18 +142,11 @@ const EXAMPLES: { title: string; react: string; html: string }[] = [
 export const HtmlGuide: React.FC = () => (
   <>
     <Card name="doc-step" title="1. 불러오기 (HTML · JS)">
-      <p>
-        React 가 없는 페이지(정적 HTML, jQuery, 고도몰 스킨 등)에서는 <b>CSS 한 줄을 불러오고 HTML 에 its-ui 클래스를 붙여</b> 씁니다. 빌드·설치가
-        필요 없고, React 컴포넌트와 모양이 같습니다.
-      </p>
       <CodeBlock code={LINK} />
       <Muted as="p">
-        npm 에 올린 파일을 <ExtLink href="https://www.jsdelivr.com/package/npm/@its-mkt/its-ui">jsDelivr</ExtLink> 가 그대로 내려 줍니다.
+        빌드·설치 없이 npm 에 올린 파일을 <ExtLink href="https://www.jsdelivr.com/package/npm/@its-mkt/its-ui">jsDelivr</ExtLink> 가 그대로
+        내려 줍니다. 전역 기본 모양(body 글꼴·표)이 같이 들어오는 점은 React 와 같습니다 — 이미 다른 디자인이 있는 사이트는 화면 전체를 확인하세요.
       </Muted>
-      <Notice tone="warn">
-        이 CSS 에는 body 글꼴·표·목록 같은 전역 기본 모양도 들어 있습니다. 우선순위를 0(<code>:where()</code>)으로 두어 페이지 CSS 가 언제나
-        이기지만, 페이지가 꾸미지 않은 부분은 its-ui 모양이 됩니다. 이미 다른 디자인이 있는 사이트에 넣을 때는 화면 전체를 확인하세요.
-      </Notice>
     </Card>
 
     <Card name="doc-step" title="2. 클래스 붙이기 (HTML · JS)">

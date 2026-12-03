@@ -17,6 +17,10 @@
 
 - `.its-tabs` 탭 버튼이 `.on` 과 함께 `[data-state='active']`(Radix Tabs)도 선택 모양으로 그린다
 
+### BREAKING
+
+- `Notice`(`.its-notice`) 바깥 여백을 아래(`margin-bottom: 1rem`)에서 위(`margin-top: 1rem`)로 옮김 — 앞 내용(코드·문단) 바로 뒤에 붙는 안내가 띄워지고, 맨 위에 두면 위쪽이 1rem 벌어진다. 예전 간격이 필요한 자리는 `.its-notice { margin: 0 0 1rem; }`(또는 그 자리 클래스)로 되돌린다
+
 ## 1.2.0 — 2026-12-01
 
 ### Added
