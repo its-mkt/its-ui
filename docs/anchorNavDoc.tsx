@@ -4,7 +4,7 @@ import { Demo, PropsTable, Usage } from './lib';
 
 const SAMPLE = [
   { id: 'anchor-demo-summary', label: '요약' },
-  { id: 'anchor-demo-media', label: '매체별 광고비', level: 2 as const },
+  { id: 'anchor-demo-media', label: '카테고리별 매출', level: 2 as const },
   { id: 'anchor-demo-trend', label: '월별 추이', level: 2 as const },
   { id: 'anchor-demo-note', label: '참고' },
 ];
@@ -37,7 +37,7 @@ export const AnchorNavDoc: React.FC = () => (
 <AnchorNav
   items={[
     { id: 'summary', label: '요약' },
-    { id: 'media', label: '매체별 광고비', level: 2 },
+    { id: 'media', label: '카테고리별 매출', level: 2 },
     { id: 'trend', label: '월별 추이', level: 2 },
     { id: 'note', label: '참고' },
   ]}
@@ -48,7 +48,7 @@ export const AnchorNavDoc: React.FC = () => (
         <div>
           {SAMPLE.map((s) => (
             <p key={s.id} id={s.id}>
-              <b>{s.label}</b> — 누르면 이 줄이 헤더 바로 아래로 올라옵니다.
+              <b>{s.label}</b>: 누르면 이 줄이 헤더 바로 아래로 올라옵니다.
             </p>
           ))}
         </div>
@@ -56,12 +56,12 @@ export const AnchorNavDoc: React.FC = () => (
     </Demo>
     <PropsTable
       rows={[
-        ['items', 'AnchorNavItem[]', '{ id, label, level?: 1 | 2 } — 주면 제목을 읽지 않는다'],
+        ['items', 'AnchorNavItem[]', '{ id, label, level?: 1 | 2 }. 주면 제목을 읽지 않는다'],
         ['root', 'string | HTMLElement', '제목을 찾을 영역 (선택자 또는 요소)', 'document.body'],
         ['headingSelector', 'string', '목차에 넣을 제목', "'h2, h3'"],
         ['refreshKey', 'Key', '바뀌면 제목을 다시 읽는다 (페이지 이동)'],
-        ['title', 'ReactNode', '맨 위 제목 — 없애려면 null', "'On this page'"],
-        ['offset', 'number', '기준선(px) — 이 선을 지난 제목이 "지금 보는 곳", 누르면 이만큼 띄워 멈춘다', '앱 헤더 높이 + 16'],
+        ['title', 'ReactNode', '맨 위 제목. 없애려면 null', "'On this page'"],
+        ['offset', 'number', '기준선(px). 이 선을 지난 제목이 "지금 보는 곳", 누르면 이만큼 띄워 멈춘다', '앱 헤더 높이 + 16'],
         ['minItems', 'number', '항목이 이보다 적으면 그리지 않는다', '2'],
         ['aria-label', 'string', '보조기기용 이름', "'이 페이지 목차'"],
       ]}

@@ -23,6 +23,7 @@ import {
   Eye,
   EyeOff,
   FileSpreadsheet,
+  FileUp,
   FileText,
   Filter,
   FolderOpen,
@@ -109,6 +110,7 @@ export const icons = {
   ai: Sparkles,
   // 파일
   upload: Upload,
+  fileUpload: FileUp,
   download: Download,
   file: FileText,
   spreadsheet: FileSpreadsheet,

@@ -492,17 +492,19 @@ a.its-btn {
   transition: transform 0.15s ease;
 }
 
-.its-accordion-content {
+// 접고 펴는 내용 영역 — Accordion · Collapsible 이 같이 쓴다
+.its-accordion-content,
+.its-collapsible-content {
   overflow: hidden;
   font-size: 0.875rem;
   color: var(--its-ink2);
 
   &[data-state='open'] {
-    animation: its-accordion-down 0.18s ease-out;
+    animation: its-expand 0.18s ease-out;
   }
 
   &[data-state='closed'] {
-    animation: its-accordion-up 0.15s ease-in;
+    animation: its-collapse 0.15s ease-in;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -517,19 +519,19 @@ a.its-btn {
   line-height: 1.6;
 }
 
-// Radix 가 내용 높이를 --radix-accordion-content-height 로 알려 준다
-@keyframes its-accordion-down {
+// Radix 가 내용 높이를 --radix-collapsible-content-height 로 알려 준다 (Accordion 내용도 Collapsible 위에 만들어져 같은 변수를 가진다)
+@keyframes its-expand {
   from {
     height: 0;
   }
   to {
-    height: var(--radix-accordion-content-height);
+    height: var(--radix-collapsible-content-height);
   }
 }
 
-@keyframes its-accordion-up {
+@keyframes its-collapse {
   from {
-    height: var(--radix-accordion-content-height);
+    height: var(--radix-collapsible-content-height);
   }
   to {
     height: 0;
@@ -605,7 +607,9 @@ a.its-btn {
   gap: 0.375rem;
 }
 
-.its-progress-head {
+// 이름 + 지금 값 머리 줄 — Progress · Slider 가 같이 쓴다
+.its-progress-head,
+.its-slider-head {
   display: flex;
   justify-content: space-between;
   gap: 0.5rem;
@@ -613,7 +617,8 @@ a.its-btn {
   color: var(--its-ink2);
 }
 
-.its-progress-val {
+.its-progress-val,
+.its-slider-value {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -772,6 +777,22 @@ p.its-text {
 
 .its-heading-text {
   min-width: 0;
+}
+
+// 화면 머리말 (Heading accent) — 왼쪽 강조 막대, 설명은 본문 크기, 카드 사이(1rem)보다 넓은 아래 여백
+.its-heading-row.accent {
+  align-items: center;
+  margin-bottom: 1.5rem;
+
+  .its-heading-text {
+    flex: 1;
+    padding-left: 0.75rem;
+    border-left: 0.25rem solid var(--its-acc);
+  }
+
+  .its-heading-desc {
+    font-size: var(--its-fs-sm);
+  }
 }
 
 .its-heading-desc {
@@ -1211,4 +1232,429 @@ p.its-text {
     cursor: pointer;
     flex-shrink: 0;
   }
+}
+
+/* ── 값 고르기 막대 (Slider) — Progress 와 같은 머리 줄·각진 막대, 손잡이만 동그랗게(Switch 손잡이와 같은 모양) ── */
+.its-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  &.disabled {
+    opacity: 0.55;
+  }
+}
+
+.its-slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 1.25rem;
+  touch-action: none;
+  user-select: none;
+
+  &[data-disabled] {
+    cursor: not-allowed;
+  }
+}
+
+.its-slider-track {
+  position: relative;
+  flex: 1;
+  height: 0.25rem;
+  overflow: hidden;
+  background: var(--its-line);
+}
+
+.its-slider-range {
+  position: absolute;
+  height: 100%;
+  background: var(--its-acc);
+}
+
+.its-slider-thumb {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--its-acc);
+  border-radius: 50%;
+  background: var(--its-card);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  cursor: grab;
+  transition: box-shadow 0.12s ease;
+
+  &:hover {
+    box-shadow: 0 0 0 4px var(--its-accbg);
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &[data-disabled] {
+    border-color: var(--its-line3);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  @include mixins.touch-target;
+}
+
+/* ── 하나만 접고 펴기 (Collapsible) — 강조색 글자 버튼 + 돌아가는 화살표, 내용은 Accordion 과 같은 높이 애니메이션 ── */
+.its-collapsible-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--its-acctx);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    text-decoration: underline;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &[data-state='open'] .its-collapsible-chev {
+    transform: rotate(180deg);
+  }
+
+  @include mixins.touch-target($axis: y);
+}
+
+.its-collapsible-chev {
+  width: 0.875rem;
+  height: 0.875rem;
+  transition: transform 0.15s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.its-collapsible-inner {
+  padding: 0.5rem 0 0;
+  line-height: 1.6;
+}
+
+/* ── 켜고 끄는 버튼 (Toggle) — 모양·크기는 .its-btn(its-btn-xs · ic)을 그대로 쓰고, 켜짐 상태만 덧입힌다 ── */
+.its-toggle {
+  justify-content: center;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+
+  // 꺼진 채 마우스를 올리면 바탕은 칠하지 않는다 — 켜짐(옅은 강조 바탕)과 헷갈리지 않게
+  &:hover:not([data-state='on']) {
+    background: var(--its-card);
+  }
+
+  &[data-state='on'] {
+    border-color: var(--its-acc);
+    background: var(--its-accbg);
+    color: var(--its-accink);
+    font-weight: 600;
+  }
+
+  // 아이콘만이면 정사각형
+  &.ic {
+    width: 2rem;
+    padding: 0;
+
+    &.its-btn-xs {
+      width: 1.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* ── 파일 끌어 놓기 칸 (FileDrop) — pagefy 업로드 칸(.drop)에서 옮김 ── */
+.its-file-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 16rem;
+  padding: 2rem 1rem;
+  border: 1px dashed var(--its-line2);
+  background: var(--its-bg);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+
+  &:hover:not(.busy, .disabled),
+  &.over {
+    border-color: var(--its-acc);
+    background: var(--its-accbg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--its-acc);
+    outline-offset: 2px;
+  }
+
+  &.busy {
+    cursor: progress;
+  }
+
+  &.disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  // 카드 안 한 줄 칸: 아이콘 옆에 글자
+  &.sm {
+    flex-direction: row;
+    gap: 0.75rem;
+    min-height: 0;
+    padding: 1rem;
+    text-align: left;
+
+    .its-file-drop-icon {
+      width: 1.5rem;
+      height: 1.5rem;
+      margin: 0;
+    }
+
+    .its-file-drop-title {
+      font-size: var(--its-fs-sm);
+    }
+
+    .its-file-drop-hint {
+      margin: 0 0 0 auto;
+    }
+  }
+}
+
+.its-file-drop-icon {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--its-acc);
+}
+
+.its-file-drop-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.its-file-drop-title {
+  font-size: var(--its-fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--its-ink);
+}
+
+.its-file-drop-sub {
+  font-weight: 600;
+  color: var(--its-accink);
+}
+
+.its-file-drop-hint {
+  max-width: 32rem;
+  margin-top: 0.75rem;
+  font-size: var(--its-fs-xs);
+  color: var(--its-sub);
+}
+
+.its-file-drop-busy {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .its-file-drop {
+    transition: none;
+  }
+}
+
+/* ── 숫자 입력 (NumberInput) — 입력칸 양옆 줄이기·늘리기 버튼, 뒤에 단위 ── */
+.its-number-input {
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  vertical-align: middle;
+  border: 1px solid var(--its-line2);
+  background: var(--its-card);
+
+  &:focus-within {
+    border-color: var(--its-acc);
+  }
+
+  &.disabled {
+    opacity: 0.5;
+  }
+
+  > .its-input {
+    flex: 1;
+    width: 5rem;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.its-number-input-unit {
+  display: flex;
+  align-items: center;
+  padding-right: 0.75rem;
+  font-size: var(--its-fs-sm);
+  color: var(--its-sub);
+  white-space: nowrap;
+}
+
+.its-number-input-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--its-ink2);
+  cursor: pointer;
+
+  &:first-child {
+    border-right: 1px solid var(--its-line);
+  }
+
+  &:last-child {
+    border-left: 1px solid var(--its-line);
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--its-bg);
+    color: var(--its-ink);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    color: var(--its-sub);
+    opacity: 0.5;
+  }
+
+  @include mixins.touch-target;
+}
+
+/* ── 저장 바 (SaveBar) — 광고 인사이트 견적 관리자 표 저장 바(.qr-savebar)에서 옮김 ── */
+.its-save-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--its-card);
+  border-top: 1px solid var(--its-line2);
+
+  // 카드 안: 카드 안쪽 여백(1.25rem)만큼 넓혀 좌우·아래 끝까지 닿게
+  .its-card & {
+    margin: 1.25rem -1.25rem -1.25rem;
+  }
+}
+
+.its-save-bar-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+
+  .its-notice {
+    margin: 0;
+    padding: 0.375rem 0.75rem;
+  }
+}
+
+.its-save-bar-unsaved {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--its-fs-sm);
+  font-weight: 600;
+  color: var(--its-warn);
+}
+
+.its-save-bar-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.its-save-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+/* ── 진행 중 상태 줄 (LiveStatus) — 광고 인사이트 .gate-pending · .sync-pulse 에서 옮김 ── */
+.its-live-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--its-fs-xs);
+  color: var(--its-sub);
+
+  &.pill {
+    padding: 0.375rem 0.75rem;
+    border-radius: 999px;
+    background: var(--its-bg);
+  }
+}
+
+.its-live-status-dot {
+  flex-shrink: 0;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: var(--its-acc);
+  animation: its-live-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes its-live-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .its-live-status-dot {
+    animation: none;
+  }
+}
+
+// keepMounted(forceMount)로 남겨 둔 안 고른 패널은 숨긴다. Radix 는 forceMount 면 hidden 을 붙이지 않는다
+.its-tabs-panel[data-state='inactive'] {
+  display: none;
 }

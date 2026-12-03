@@ -437,6 +437,192 @@ span.its-segmented,
   cursor: not-allowed;
 }
 
+/* ── 표 안 펼침 묶음 줄 (GroupAccordionRow · GroupChildRow · AccordionChevron · IconLabel) ── */
+tr.its-group-row {
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease;
+
+  &.static {
+    cursor: default;
+  }
+
+  // 호버 강조는 접힌 줄에만 (펼친 줄은 색을 더 바꾸지 않는다)
+  &:not(.open):not(.static):hover td {
+    background: color-mix(in srgb, var(--its-accbg) 80%, var(--its-card));
+  }
+
+  // 묶음마다 색을 나눌 때 (tone)
+  @each $tone, $bg, $ink in (ok okbg okink, warn warnbg warn, err errbg err) {
+    &.#{$tone} {
+      td {
+        background: var(--its-#{$bg});
+        color: var(--its-#{$ink});
+      }
+
+      .its-accordion-chevron.open {
+        color: var(--its-#{$ink});
+      }
+
+      &:not(.open):not(.static):hover td {
+        background: color-mix(in srgb, var(--its-#{$bg}) 88%, var(--its-#{$ink}));
+      }
+    }
+  }
+
+  // 강조색 없는 펼침 줄(plain) — 이름만 굵게
+  &:not(.its-total-row) .its-icon-label-title {
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.its-group-row-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+// 첫 칸 버튼 — 모양은 글자 그대로, 키보드로 펼치기용
+.its-group-row-toggle {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.its-icon-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.its-icon-label-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.its-icon-label-sub {
+  margin-left: 0.25rem;
+  font-size: var(--its-fs-xs);
+  font-weight: 500;
+  color: var(--its-sub);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.its-accordion-chevron {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: var(--its-sub);
+  transform: rotate(0deg);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &.open {
+    transform: rotate(90deg);
+    color: var(--its-accink);
+  }
+
+  // 1차 > 2차 펼침 줄용 작은 화살표
+  &.tree {
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-right: 0.25rem;
+    vertical-align: middle;
+    transition-duration: 0.15s;
+    transition-timing-function: ease;
+
+    &.open {
+      color: var(--its-sub);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+td.its-group-child-label {
+  padding-left: 3rem;
+}
+
+/* ── 표 아래 기준·출처 줄 (TableFootnote) ── */
+.its-table-footnote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin: 0.75rem 0 0;
+  font-size: var(--its-fs-xs);
+  line-height: 1.5;
+  color: var(--its-sub);
+
+  > span:not(:first-child)::before {
+    content: '· ';
+    margin-right: 0.25rem;
+    color: var(--its-sub);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    opacity: 0.85;
+
+    &:hover {
+      opacity: 1;
+      color: var(--its-acctx);
+    }
+  }
+}
+
+.its-table-footnote-basis {
+  color: var(--its-ink);
+}
+
+.its-table-footnote-action {
+  margin-left: auto;
+  font-weight: 500;
+
+  .its-table-footnote & {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.125rem;
+    color: var(--its-acctx);
+    text-decoration: none;
+    opacity: 1;
+  }
+}
+
+.its-table-footnote-unit {
+  margin-left: auto;
+  font-weight: 500;
+
+  // 기준·출처와 떨어져 있으므로 구분점(·)을 붙이지 않는다
+  .its-table-footnote > &:not(:first-child)::before {
+    content: none;
+  }
+
+  // 바로 앞 링크가 이미 오른쪽으로 밀려 있으면 그 옆에 나란히
+  .its-table-footnote-action + & {
+    margin-left: 0;
+  }
+}
+
 /* ── 표 머리글 설명·정렬 (Th · SortableTh) ── */
 th .its-th-tip {
   display: inline-flex;
@@ -645,6 +831,9 @@ th.its-num.its-sortable {
   align-items: center;
   gap: 0.25rem;
   justify-content: center;
+  // 칸이 자리보다 많으면(좁은 자리에서 delta 를 크게 줬을 때) 화면을 밀지 않고 다음 줄로 넘긴다
+  flex-wrap: wrap;
+  max-width: 100%;
 
   .its-pagination-btn {
     display: inline-flex;
@@ -690,6 +879,12 @@ th.its-num.its-sortable {
       color: var(--its-ink2);
     }
 
+    // 휴대폰: « ‹ 번호 5개 › » 9칸이 390px 폭 카드 안에 들어가게 폭만 줄인다 (누르는 높이는 touch-target 이 44px 로 넓힌다)
+    @include mixins.mobile {
+      min-width: 1.75rem;
+      padding: 0 0.25rem;
+    }
+
     @include mixins.touch-target($axis: y);
   }
 
@@ -703,6 +898,10 @@ th.its-num.its-sortable {
     color: var(--its-sub);
     user-select: none;
     letter-spacing: 0.05em;
+
+    @include mixins.mobile {
+      min-width: 1.25rem;
+    }
   }
 }
 
@@ -712,7 +911,7 @@ th.its-num.its-sortable {
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 1rem;
-  margin-bottom: 1rem;
+  margin-top: 1rem;
   font-size: 0.875rem;
   font-weight: 600;
   border: 1px solid;
@@ -744,6 +943,50 @@ th.its-num.its-sortable {
     background: var(--its-accbg);
     color: var(--its-accink);
     border-color: color-mix(in srgb, var(--its-acc) 35%, transparent);
+  }
+
+  // 글이 남는 폭을 다 쓰고, 실행 버튼·닫기는 오른쪽 끝에
+  > span:not(.its-notice-action) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  // 제목 줄이 있으면 아이콘을 제목 줄에 맞추고 본문은 보통 굵기로 아래에
+  &.titled {
+    align-items: flex-start;
+
+    > svg {
+      margin-top: 0.125rem;
+    }
+  }
+}
+
+.its-notice-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.its-notice-text {
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--its-ink2);
+}
+
+.its-notice-action {
+  flex-shrink: 0;
+}
+
+// 휴대폰 폭: 실행 버튼이 글을 좁히지 않게 아래 줄로 (아이콘 폭만큼 들여)
+@include mixins.down(sm) {
+  .its-notice:has(.its-notice-action) {
+    flex-wrap: wrap;
+  }
+
+  .its-notice-action {
+    order: 3;
+    flex-basis: 100%;
+    padding-left: 1.5rem;
   }
 }
 
@@ -808,8 +1051,31 @@ th.its-num.its-sortable {
   line-height: 1.4;
 }
 
-.its-toast-close {
+// 실행 버튼 — 토스트 색 그대로 밑줄 글자
+.its-toast-action {
+  flex-shrink: 0;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.1875rem;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  @include mixins.touch-target($axis: y);
+}
+
+.its-toast-close,
+.its-notice-close {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   width: 1.5rem;
@@ -856,6 +1122,76 @@ th.its-num.its-sortable {
 
   &::placeholder {
     color: var(--its-sub);
+  }
+}
+
+// 앞 아이콘 · 지우기 · 비밀번호 보기 버튼이 붙는 입력칸 (TextInput icon · onClear · reveal)
+.its-input-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  vertical-align: middle;
+
+  > .its-input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &.has-icon > .its-input {
+    padding-left: 2.25rem;
+  }
+
+  &.has-end > .its-input {
+    padding-right: 2.25rem;
+  }
+
+  // 지우기 버튼과 겹치지 않게 브라우저 기본 검색 지우기(×)는 숨긴다
+  input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+}
+
+.its-input-icon {
+  position: absolute;
+  left: 0.75rem;
+  color: var(--its-sub);
+  pointer-events: none;
+}
+
+.its-input-button {
+  position: absolute;
+  right: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--its-sub);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--its-ink);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--its-acc);
+    outline-offset: -2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  // 누르는 영역은 44px 로 넓히되, touch-target 이 넣는 position: relative 는 다시 absolute 로 (입력칸 안 자리 유지)
+  @include mixins.touch-target;
+
+  @media (pointer: coarse), #{mixins.$mobile-media} {
+    position: absolute;
   }
 }
 
@@ -1108,7 +1444,7 @@ a.its-action-menu-item {
     transition: color 0.12s, border-color 0.12s;
     white-space: nowrap;
 
-    &:hover:not(.on):not(:disabled) {
+    &:hover:not(.on):not([data-state='active']):not(:disabled) {
       color: var(--its-ink);
       border-bottom-color: var(--its-line2);
     }
@@ -1119,7 +1455,8 @@ a.its-action-menu-item {
       cursor: default;
     }
 
-    &.on {
+    &.on,
+    &[data-state='active'] {
       color: var(--its-acctx);
       font-weight: 600;
       border-bottom-color: var(--its-acc);
@@ -1173,4 +1510,65 @@ td > .its-empty {
   box-sizing: border-box;
 }
 
+/* ── 로그인 폼 (LoginForm) · 광고 인사이트 접속 화면·관리자 로그인 창의 .gate-* 와 같은 모양 ── */
+.its-login-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  background: var(--its-accbg);
+  border: 1px solid var(--its-acc);
+  color: var(--its-acc);
+}
 
+.its-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  // 아래에 찾기 링크 등이 붙을 때만 간격
+  &:not(:last-child) {
+    margin-bottom: 1rem;
+  }
+}
+
+.its-input.its-login-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: var(--its-fs-sm);
+  line-height: normal;
+  background: var(--its-bg);
+
+  &.err {
+    border-color: var(--its-err);
+  }
+}
+
+.its-login-error {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--its-fs-xs);
+  font-weight: 600;
+  color: var(--its-err);
+  text-align: left;
+}
+
+// 공용 .its-btn 높이(2rem) 대신 위 입력칸과 같은 높이로 맞춘다
+.its-btn.its-login-submit {
+  width: 100%;
+  height: 2.625rem;
+  padding: 0 1rem;
+  font-size: var(--its-fs-sm);
+  font-weight: 700;
+  border: none;
+}
+
+p.its-login-method {
+  margin: 0.75rem 0 0;
+  font-size: 0.8125rem;
+  text-align: center;
+}

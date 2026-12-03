@@ -141,7 +141,7 @@ td.its-future {
 }
 
 // 행 호버 강조 — table.its-table-hover 에만 (합계·펼친 줄 제외)
-table.its-table-hover tbody tr:not(.its-total-row):not(.open):hover td {
+table.its-table-hover tbody tr:not(.its-total-row):not(.open):not(.its-group-child-row):hover td {
   background: color-mix(in srgb, var(--its-ink) 2.5%, transparent);
 }
 

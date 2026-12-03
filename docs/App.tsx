@@ -34,10 +34,10 @@ const readTheme = (): Theme => {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 };
 
-/** 헤더 GNB 에 두는 안내 문서 (Guide · Changelog 그룹) — 나머지(컴포넌트)는 사이드바에 두고, GNB 에는 'Components' 한 칸으로 묶는다 */
+/** 헤더 GNB 에 두는 안내 문서 (Guide · Changelog 그룹). 나머지(컴포넌트)는 사이드바에 두고, GNB 에는 'Components' 한 칸으로 묶는다 */
 const isGnbEntry = (e: DocEntry) => e.group === 'Guide' || e.group === 'Changelog';
 
-/** 사이드바 묶음 순서 — 앱 뼈대 → 화면 안 배치 → 이동 → 누르기 → 입력 → 겹쳐 뜨는 것 → 보여 주기 → 차트 → 알림 → 글자·아이콘. 여기 없는 묶음은 맨 뒤 */
+/** 사이드바 묶음 순서. 앱 뼈대 → 화면 안 배치 → 이동 → 누르기 → 입력 → 겹쳐 뜨는 것 → 보여 주기 → 차트 → 알림 → 글자·아이콘. 여기 없는 묶음은 맨 뒤 */
 const GROUP_ORDER = ['App Shell', 'Layout', 'Navigation', 'Buttons', 'Forms', 'Overlay', 'Data Display', 'Charts', 'Feedback', 'Typography & Icons'];
 const groupRank = (g: string) => (GROUP_ORDER.indexOf(g) + 1 || GROUP_ORDER.length + 1);
 
@@ -73,7 +73,7 @@ export const App: React.FC = () => {
 
   const entries: DocEntry[] = useMemo(() => [...guideEntries(theme), ...componentEntries], [theme]);
   const gnbEntries = useMemo(() => entries.filter(isGnbEntry), [entries]);
-  // 사이드바는 어느 페이지에서든 컴포넌트 메뉴 — 묶음 순서는 GROUP_ORDER, 묶음 안 항목은 알파벳 순
+  // 사이드바는 어느 페이지에서든 컴포넌트 메뉴. 묶음 순서는 GROUP_ORDER, 묶음 안 항목은 알파벳 순
   const groups = useMemo(() => {
     const m = new Map<string, DocEntry[]>();
     entries.filter((e) => !isGnbEntry(e)).forEach((e) => m.set(e.group, [...(m.get(e.group) ?? []), e]));
@@ -82,7 +82,7 @@ export const App: React.FC = () => {
       .map(([g, list]) => [g, [...list].sort((a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' }))] as const);
   }, [entries]);
 
-  // 컴포넌트 목록 페이지 — 사이드바와 같은 묶음·순서로 이름과 한 줄 설명을 모은다 (사이드바에는 넣지 않는다)
+  // 컴포넌트 목록 페이지. 사이드바와 같은 묶음·순서로 이름과 한 줄 설명을 모은다 (사이드바에는 넣지 않는다)
   const overview: DocEntry = useMemo(() => {
     const count = groups.reduce((n, [, list]) => n + list.length, 0);
     return {
@@ -110,7 +110,7 @@ export const App: React.FC = () => {
   }, [groups]);
   const entry = id === overview.id ? overview : (entries.find((e) => e.id === id) ?? entries[0]);
 
-  // GNB — 안내 문서 사이에 'Components' 를 끼운다 (Getting Started 다음). 누르면 목록 페이지로, 목록·컴포넌트 페이지에 있으면 켜진다
+  // GNB. 안내 문서 사이에 'Components' 를 끼운다 (Getting Started 다음). 누르면 목록 페이지로, 목록·컴포넌트 페이지에 있으면 켜진다
   const gnbItems = useMemo(() => {
     const items = gnbEntries.map((e) => ({ key: e.id, label: e.title, href: `#/${e.id}` }));
     items.splice(1, 0, { key: 'components', label: 'Components', href: '#/components' });
@@ -122,7 +122,7 @@ export const App: React.FC = () => {
     document.title = `${entry.title} · its-ui`;
   }, [entry]);
 
-  // 문서 사이트도 패키지의 AppShell(문서형)로 그린다 — 헤더: 로고 · 안내 문서 GNB · 검색 · 테마 (GitHub 링크는 Getting Started 맨 아래 '저장소') / 사이드바: 컴포넌트 메뉴
+  // 문서 사이트도 패키지의 AppShell(문서형)로 그린다. 헤더: 로고 · 안내 문서 GNB · 검색 · 테마 (GitHub 링크는 Getting Started 맨 아래 '저장소') / 사이드바: 컴포넌트 메뉴
   const header = (
     <AppHeader
       brand={

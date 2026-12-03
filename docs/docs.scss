@@ -475,3 +475,20 @@
   font-size: var(--its-fs-2xs);
   color: var(--its-sub);
 }
+
+// Getting Started 의 HTML · JS 단계 — HTML 예시를 그대로 그린 미리보기
+.doc-html-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+
+  > .its-card,
+  > .its-notice,
+  > .its-tabs,
+  > .its-empty,
+  > textarea {
+    flex-basis: 100%;
+  }
+}

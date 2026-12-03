@@ -541,6 +541,182 @@
   }
 }
 
+/* ── 단일 계열 막대 차트 (BarSeriesChart) — 광고 인사이트 화면별 통계 DailyChart · MonthlyChart 모양 ── */
+.its-bar-series-chart-stats {
+  display: flex;
+  gap: 0.75rem 1.75rem;
+  flex-wrap: wrap;
+  margin: 0 0 1rem;
+}
+
+.its-bar-series-chart-stat {
+  min-width: 5.75rem;
+}
+
+.its-bar-series-chart-stat-label {
+  font-size: var(--its-fs-xs);
+  color: var(--its-sub);
+}
+
+.its-bar-series-chart-stat-value {
+  font-size: var(--its-fs-md);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--its-ink);
+  font-variant-numeric: tabular-nums;
+
+  small {
+    margin-left: 0.25rem;
+    font-size: var(--its-fs-xs);
+    font-weight: 400;
+    color: var(--its-sub);
+  }
+}
+
+.its-bar-series-chart-box {
+  position: relative;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    touch-action: pan-y;
+
+    text {
+      font-size: 0.75rem;
+      fill: var(--its-sub);
+      font-variant-numeric: tabular-nums;
+
+      &.weekend {
+        fill: var(--its-weekend);
+      }
+    }
+
+    .its-bar-series-chart-sub {
+      font-size: 0.625rem;
+    }
+  }
+}
+
+.its-bar-series-chart-grid {
+  stroke: var(--its-line);
+}
+
+.its-bar-series-chart-band {
+  fill: var(--its-accbg);
+  opacity: 0;
+  pointer-events: none;
+
+  &.on {
+    opacity: 0.7;
+  }
+}
+
+// 막대 — 평일 --its-bar · 주말 옅게 · 최고 강조(--its-chart-4) · 진행 중 빗금(fill 은 컴포넌트가 pattern 으로 준다)
+.its-bar-series-chart-bar {
+  fill: var(--its-bar);
+  pointer-events: none;
+
+  &.weekend {
+    opacity: 0.42;
+  }
+
+  // 최고는 주말이어도 옅게 하지 않는다
+  &.max {
+    fill: var(--its-chart-4);
+    opacity: 1;
+  }
+
+  &.partial {
+    stroke: var(--its-bar);
+    stroke-width: 1;
+  }
+}
+
+.its-bar-series-chart-hatch {
+  fill: var(--its-bar);
+}
+
+.its-bar-series-chart-box svg text.its-bar-series-chart-value {
+  fill: var(--its-ink2);
+  font-weight: 600;
+  pointer-events: none;
+
+  &.max {
+    fill: var(--its-warn);
+  }
+}
+
+// 평균 점선 — 글자는 카드 색 테두리로 막대 위에서도 읽힌다 (축 글자 규칙 .its-bar-series-chart-box svg text 를 이기게 상자부터 적는다)
+.its-bar-series-chart-box .its-bar-series-chart-average {
+  pointer-events: none;
+
+  line {
+    stroke: var(--its-ink2);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 4;
+  }
+
+  text {
+    fill: var(--its-ink2);
+    font-weight: 600;
+    paint-order: stroke;
+    stroke: var(--its-card);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+}
+
+// 막대 칸 (툴팁 · 누르기) — 누를 수 있으면 손 모양, 키보드 포커스는 칸 테두리
+.its-bar-series-chart-hit {
+  fill: transparent;
+  outline: none;
+
+  &.selectable {
+    cursor: pointer;
+  }
+
+  &:focus-visible {
+    stroke: var(--its-acc);
+    stroke-width: 2;
+  }
+}
+
+// 범례 견본 — 막대 · 주말(옅게) · 진행 중(빗금) · 최고 · 평균(점선)
+.its-legend i.its-bar-series-chart-swatch {
+  background: var(--its-bar);
+
+  &.weekend {
+    opacity: 0.42;
+  }
+
+  &.partial {
+    background: repeating-linear-gradient(45deg, var(--its-bar) 0 2px, transparent 2px 4px);
+    box-shadow: inset 0 0 0 1px var(--its-bar);
+  }
+
+  &.max {
+    background: var(--its-chart-4);
+  }
+
+  &.average {
+    height: 0;
+    background: none;
+    border-top: 2px dashed var(--its-ink2);
+    vertical-align: 0.1875rem;
+  }
+}
+
+// 툴팁 평균 대비 — 툴팁 바탕(--its-ink)이 본문과 반대라 증감색을 바탕 위에서 읽히는 쪽으로
+.its-chart-tip-row b.up {
+  color: color-mix(in srgb, var(--its-up) 55%, var(--its-card));
+}
+
+.its-chart-tip-row b.down {
+  color: color-mix(in srgb, var(--its-down) 55%, var(--its-card));
+}
+
 /* ── 움직임 줄이기 ── */
 @media (prefers-reduced-motion: reduce) {
   .its-legend-item,
@@ -556,6 +732,228 @@
   .its-chart-pie-legend-name,
   .its-chart-pie-legend-percent,
   .its-kpi-card {
+    transition: none;
+  }
+}
+
+/* ── 순위형 가로 막대 목록 (RankBars) — 광고 인사이트 유입 매체·카테고리 막대(.src-bar-*)에서 옮김 ── */
+.its-rank-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.5rem 0;
+
+  // 비교 모드는 줄을 선으로 나누므로 간격을 두지 않는다
+  &.cmp {
+    gap: 0;
+  }
+}
+
+.its-rank-bars-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: var(--its-fs-xs);
+
+  // 비교 모드: 줄을 선으로 나눈다
+  &.has-prev {
+    padding: 0.5rem 0;
+  }
+
+  &.has-prev + &.has-prev {
+    border-top: 1px solid var(--its-line);
+  }
+}
+
+// 열 머리글
+.its-rank-bars-head {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--its-line);
+  font-weight: 600;
+  color: var(--its-sub);
+
+  .its-rank-bars-name,
+  .its-rank-bars-col,
+  .its-rank-bars-delta {
+    font-size: var(--its-fs-xs);
+    font-weight: 600;
+    color: var(--its-sub);
+  }
+
+  // 점이 있는 목록은 머리글을 이름 글자 위치에 맞춘다
+  .its-rank-bars.dots & .its-rank-bars-name {
+    padding-left: 1rem;
+  }
+}
+
+.its-rank-bars-name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 9rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  font-size: var(--its-fs-sm);
+  font-weight: 500;
+  color: var(--its-ink2);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  // 이름을 눌러 이동하는 목록 — 버튼 기본 모양을 지우고 올렸을 때만 밑줄
+  &.link {
+    appearance: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    line-height: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--its-acctx);
+      text-decoration: underline;
+      text-underline-offset: 0.1875rem;
+    }
+  }
+
+  @include mixins.down(sm) {
+    width: 6.5rem;
+  }
+}
+
+.its-rank-bars-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.its-rank-bars-bars {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+// 비교 모드가 아니면 전체 폭 바탕 위에 막대
+.its-rank-bars-track {
+  flex: none;
+  height: 1rem;
+  overflow: hidden;
+  background: var(--its-bg);
+  border: 1px solid var(--its-line);
+
+  // 비교 모드: 바탕 없이 길이로만 읽고, 막대 끝에 값 글자를 붙인다
+  .has-prev & {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    overflow: visible;
+    background: none;
+    border: 0;
+  }
+}
+
+.its-rank-bars-fill {
+  flex-shrink: 0;
+  height: 100%;
+  transition: width 0.3s ease-out, opacity 0.15s;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.its-rank-bars-cur-val {
+  font-size: var(--its-fs-xs);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--its-ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.its-rank-bars-cur-sub {
+  margin-left: 0.375rem;
+  font-weight: 500;
+  color: var(--its-sub);
+}
+
+// 비교 기간: 같은 색의 얇고 옅은 막대를 아래에. 줄 높이는 값 글자에 맞추고 막대는 가운데
+.its-rank-bars-prev {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 0.75rem;
+}
+
+.its-rank-bars-prev-fill {
+  position: relative;
+  flex-shrink: 0;
+  height: 0.25rem;
+  opacity: 0.35;
+
+  &.solid {
+    opacity: 1;
+  }
+
+  &:hover {
+    opacity: 0.55;
+  }
+
+  // 4px 막대도 툴팁이 잘 뜨게 위아래로 투명한 영역을 넓힌다 (위는 굵은 막대를 가리지 않게 조금만)
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -0.125rem 0 -0.375rem;
+  }
+}
+
+.its-rank-bars-prev-val {
+  font-size: var(--its-fs-xs);
+  line-height: 1;
+  color: var(--its-sub);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.its-rank-bars-prev-sub {
+  margin-left: 0.375rem;
+  opacity: 0.75;
+}
+
+.its-rank-bars-values {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  min-width: 5.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.its-rank-bars-col {
+  width: 2.5rem;
+  text-align: right;
+  color: var(--its-ink2);
+
+  &.strong {
+    font-weight: 600;
+    color: var(--its-ink);
+  }
+}
+
+.its-rank-bars-delta {
+  width: 3.75rem;
+  text-align: right;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .its-rank-bars-fill {
     transition: none;
   }
 }

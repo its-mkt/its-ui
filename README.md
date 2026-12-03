@@ -3,8 +3,9 @@
 아이티스 사내 디자인 시스템이자 React 컴포넌트 라이브러리. **아이티스 광고 인사이트**의 디자인 규칙(토큰·각진 모서리·조작부 크기)과 공용 컴포넌트를 다른 서비스에서도 쓰도록 묶었고, 광고 인사이트에 없던 범용 UI는 **Radix UI** 위에 같은 디자인을 입혀 더했다.
 
 - 문서 사이트: https://its.itket.com/its-ui/ (its-mkt 계정 Pages 도메인) (로컬: `yarn dev` → http://localhost:5000)
-- 패키지: https://www.npmjs.com/package/@its-mkt/its-ui (공개 npm — 토큰 없이 설치)
+- 패키지: https://www.npmjs.com/package/@its-mkt/its-ui (공개 npm, 토큰 없이 설치)
 - React 전용 (React 18 이상)
+- 라이선스: **사내 전용** ([LICENSE](./LICENSE)). 설치 편의를 위해 공개 npm 에 있지만 아이티스 서비스에서만 쓴다
 
 ## 설치
 
@@ -24,8 +25,26 @@ import { Button, Card, ToastHost, TipHost, showToast } from '@its-mkt/its-ui';
 <TipHost />    {/* data-tip 툴팁 자리, 앱에 한 번 */}
 ```
 
-2.0.0 없이 1.n.n 으로만 올려서 minor 에 하위호환을 깨는 변경이 들어갈 수 있다 — 올리기 전에 CHANGELOG 의 BREAKING 을 본다.
+2.0.0 없이 1.n.n 으로만 올려서 minor 에 하위호환을 깨는 변경이 들어갈 수 있다. 올리기 전에 CHANGELOG 의 BREAKING 을 본다.
 SCSS 믹스인(반응형 기준 폭·터치 영역)은 `@use '@its-mkt/its-ui/scss/mixins';`.
+
+### HTML · JS 에서 쓰기 (React 없이)
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@its-mkt/its-ui@1.2.0/dist/style.css">
+
+<button class="its-btn acc">저장</button>
+<span class="its-status ok">정상</span>
+```
+
+CDN CSS 한 줄 + 클래스로 모양만 있는 컴포넌트(버튼·카드·뱃지·표·입력칸 등)와 토큰을 쓴다. 동작(열고 닫기 등)은 페이지 JS 로 붙인다. 문서 사이트 「Getting Started」 참고.
+
+| 환경 | 쓰는 방법 | 쓸 수 있는 것 |
+|---|---|---|
+| React 18 이상 (Vite·Next.js 등) | `yarn add @its-mkt/its-ui` | 모든 컴포넌트·훅·토큰 |
+| HTML·JS (정적 페이지·jQuery·고도몰 스킨) | CDN CSS + 클래스 | 모양 컴포넌트·토큰 |
+
+브라우저: Chrome 111 · Safari 16.4 · Firefox 121 이상 (`color-mix()`·`:has()` 사용).
 
 ## 들어 있는 것
 
@@ -35,19 +54,23 @@ SCSS 믹스인(반응형 기준 폭·터치 영역)은 `@use '@its-mkt/its-ui/sc
 |---|---|---|
 | App Shell | AppShell · AppHeader · AppBrand · AppSidebar · NavSection · NavItem · HeaderNav · useAppShell | 신규 |
 | Layout | Card | 광고 인사이트 |
-| Layout | Accordion · Separator | Radix |
+| Layout | Accordion · Collapsible · Separator | Radix |
 | Navigation | TabBar/TabButton · Pagination | 광고 인사이트 |
 | Navigation | AnchorNav | 신규 |
+| Navigation | Tabs | Radix |
 | Buttons | Button · ButtonLink · ExtLink · MoreButton · ShowMoreButton | 광고 인사이트 |
 | Buttons | CopyButton | 신규 |
-| Forms | TextInput · Dropdown · SegmentedControl · MonthPicker · DatePicker | 광고 인사이트 |
-| Forms | Field · Textarea · Checkbox · RadioGroup · Switch | Radix |
+| Buttons | Toggle | Radix |
+| Forms | TextInput · Dropdown · SegmentedControl · MonthPicker · DatePicker · LoginForm/LoginError/LoginIcon · SaveBar | 광고 인사이트 |
+| Forms | Field · Textarea · Checkbox · RadioGroup · Switch · Slider | Radix |
+| Forms | FileDrop | pagefy |
+| Forms | NumberInput | 신규 |
 | Overlay | Modal · Tooltip · TipHost · ActionMenu · SearchDialog | 광고 인사이트 |
 | Overlay | ConfirmDialog · Popover · Tip | Radix |
-| Data Display | StatusBadge · Chip · Avatar · 표(Th · SortableTh · SortIcon · NumTd · TotalRow · EmptyRow) | 광고 인사이트 |
+| Data Display | StatusBadge · Chip · Avatar · 표(Th · SortableTh · SortIcon · NumTd · TotalRow · EmptyRow · TableFootnote · GroupAccordionRow · GroupChildRow · IconLabel) | 광고 인사이트 |
 | Data Display | Delta | 신규 |
-| Charts | MultiChart · RowBarsChart · KpiCard/KpiSection · Legend/LegendItem/CompareLegend | 광고 인사이트 |
-| Feedback | Notice · showToast/ToastHost · EmptyState · Skel 계열 | 광고 인사이트 |
+| Charts | MultiChart · RowBarsChart · RankBars · BarSeriesChart · KpiCard/KpiSection · Legend/LegendItem/CompareLegend | 광고 인사이트 |
+| Feedback | Notice · showToast/ToastHost · EmptyState · Skel 계열 · LiveStatus | 광고 인사이트 |
 | Feedback | Progress | Radix |
 | Feedback | Spinner | 신규 |
 | Typography & Icons | Muted · PendingTag | 광고 인사이트 |

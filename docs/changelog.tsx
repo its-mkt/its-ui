@@ -12,13 +12,13 @@ interface Release {
 }
 
 /**
- * CHANGELOG.md 를 버전 목록으로 읽는다 — `## 버전 — 날짜`, `### 섹션`, `- 항목` 만 알아본다.
+ * CHANGELOG.md 를 버전 목록으로 읽는다: `## 버전 - 날짜`(옛 형식 `—` 도 읽는다), `### 섹션`, `- 항목` 만 알아본다.
  * 첫 `##` 앞(제목·작성 규칙)은 문서 사이트에 보이지 않는다
  */
 const parse = (md: string): Release[] => {
   const releases: Release[] = [];
   for (const line of md.split(/\r?\n/)) {
-    const ver = line.match(/^## (.+?)(?:\s+—\s+(.+))?$/);
+    const ver = line.match(/^## (.+?)(?:\s+[-—]\s+(.+))?$/);
     if (ver) {
       releases.push({ version: ver[1].trim(), date: ver[2]?.trim(), note: [], sections: [] });
       continue;
