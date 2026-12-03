@@ -15,9 +15,9 @@ import { Demo, PropsTable, Usage } from './lib';
 
 const MONTHS = ['6월', '7월', '8월', '9월', '10월', '11월'];
 const SERIES: ChartSeries[] = [
-  { k: '검색', c: '--its-chart-1', v: [420, 465, 510, 488, 530, 312] },
-  { k: '쇼핑', c: '--its-chart-2', v: [260, 240, 298, 320, 355, 201] },
-  { k: '디스플레이', c: '--its-chart-3', v: [120, 150, 132, 160, 148, 95] },
+  { k: '의류', c: '--its-chart-1', v: [420, 465, 510, 488, 530, 312] },
+  { k: '가전', c: '--its-chart-2', v: [260, 240, 298, 320, 355, 201] },
+  { k: '식품', c: '--its-chart-3', v: [120, 150, 132, 160, 148, 95] },
 ];
 
 export const MultiChartDoc: React.FC = () => (
@@ -31,23 +31,23 @@ export const MultiChartDoc: React.FC = () => (
       plain
       code={`
 const series: ChartSeries[] = [
-  { k: '검색', c: '--its-chart-1', v: [420, 465, 510, 488, 530, 312] },
-  { k: '쇼핑', c: '--its-chart-2', v: [260, 240, 298, 320, 355, 201] },
-  { k: '디스플레이', c: '--its-chart-3', v: [120, 150, 132, 160, 148, 95] },
+  { k: '의류', c: '--its-chart-1', v: [420, 465, 510, 488, 530, 312] },
+  { k: '가전', c: '--its-chart-2', v: [260, 240, 298, 320, 355, 201] },
+  { k: '식품', c: '--its-chart-3', v: [120, 150, 132, 160, 148, 95] },
 ];
 
 <MultiChart
-  id="trend" title="월별 광고비" unit="만원"
+  id="trend" title="월별 매출" unit="만원"
   labels={['6월', '7월', '8월', '9월', '10월', '11월']}
   series={series}
   partialLast   // 11월은 진행 중 — 평균 점선 계산에서 뺀다
 />
 <TipHost />    // 기간 칸 툴팁이 이 자리를 쓴다 (앱에 한 번)`}
     >
-      <MultiChart id="doc-trend" title="월별 광고비" unit="만원" labels={MONTHS} series={SERIES} partialLast />
+      <MultiChart id="doc-trend" title="월별 매출" unit="만원" labels={MONTHS} series={SERIES} partialLast />
     </Demo>
-    <Demo title="데이터 없음" plain code={`<MultiChart id="empty" title="월별 광고비" unit="만원" labels={[]} series={[]} />`}>
-      <MultiChart id="doc-empty" title="월별 광고비" unit="만원" labels={[]} series={[]} />
+    <Demo title="데이터 없음" plain code={`<MultiChart id="empty" title="월별 매출" unit="만원" labels={[]} series={[]} />`}>
+      <MultiChart id="doc-empty" title="월별 매출" unit="만원" labels={[]} series={[]} />
     </Demo>
     <PropsTable
       rows={[
@@ -71,9 +71,9 @@ const DEVICE_SERIES: RowBarsSeries[] = [
 ];
 const DEVICE_ROWS: RowBarsRow[] = [
   { key: 'visit', label: '방문', values: { pc: 3820, mo: 9140 }, sub: '합계 12,960' },
-  { key: 'click', label: '클릭', values: { pc: 1210, mo: 2675 }, sub: '합계 3,885' },
-  { key: 'cost', label: '광고비', values: { pc: 4_200_000, mo: 6_150_000 }, format: (v) => `${Math.round(v / 10000).toLocaleString('ko-KR')}만원` },
-  { key: 'ctr', label: '클릭률', values: { pc: 3.2, mo: 2.9 }, format: (v) => `${v.toFixed(1)}%` },
+  { key: 'click', label: '주문', values: { pc: 1210, mo: 2675 }, sub: '합계 3,885' },
+  { key: 'cost', label: '매출', values: { pc: 4_200_000, mo: 6_150_000 }, format: (v) => `${Math.round(v / 10000).toLocaleString('ko-KR')}만원` },
+  { key: 'ctr', label: '구매 전환율', values: { pc: 3.2, mo: 2.9 }, format: (v) => `${v.toFixed(1)}%` },
 ];
 
 export const RowBarsChartDoc: React.FC = () => (
@@ -90,7 +90,7 @@ export const RowBarsChartDoc: React.FC = () => (
   series={[{ key: 'pc', label: 'PC', color: '--its-chart-1' }, { key: 'mo', label: '모바일', color: '--its-chart-2' }]}
   rows={[
     { key: 'visit', label: '방문', values: { pc: 3820, mo: 9140 }, sub: '합계 12,960' },
-    { key: 'click', label: '클릭', values: { pc: 1210, mo: 2675 }, sub: '합계 3,885' },
+    { key: 'click', label: '주문', values: { pc: 1210, mo: 2675 }, sub: '합계 3,885' },
   ]}
 />`}
     >
@@ -105,8 +105,8 @@ export const RowBarsChartDoc: React.FC = () => (
   mode="compare"
   series={series}
   rows={[
-    { key: 'cost', label: '광고비', values: { pc: 4200000, mo: 6150000 }, format: (v) => \`\${Math.round(v / 10000)}만원\` },
-    { key: 'ctr', label: '클릭률', values: { pc: 3.2, mo: 2.9 }, format: (v) => \`\${v.toFixed(1)}%\` },
+    { key: 'cost', label: '매출', values: { pc: 4200000, mo: 6150000 }, format: (v) => \`\${Math.round(v / 10000)}만원\` },
+    { key: 'ctr', label: '구매 전환율', values: { pc: 3.2, mo: 2.9 }, format: (v) => \`\${v.toFixed(1)}%\` },
   ]}
 />`}
     >
@@ -137,32 +137,32 @@ export const KpiCardDoc: React.FC = () => (
       title="증감 · 보조 줄 · 링크"
       code={`
 <KpiSection>
-  <KpiCard label="광고비" value="1,035만원" cur={1035} prev={958} cmpLabel="전월 대비" />
-  <KpiCard label="클릭" value="3,885" cur={3885} prev={4120} cmpLabel="전월 대비"
+  <KpiCard label="매출" value="1,035만원" cur={1035} prev={958} cmpLabel="전월 대비" />
+  <KpiCard label="방문" value="3,885" cur={3885} prev={4120} cmpLabel="전월 대비"
     detail={<KpiDetailItems items={[['PC', 1210], ['모바일', 2675]]} />} />
-  <KpiCard label="클릭률" value="3.0%" cur={3.0} prev={3.0} cmpLabel="전월 대비" deltaUnit="pp" />
-  <KpiCard label="견적" value={<KpiSubValue main="48건" sub="/3건" />} sub="판매 전환 6.3%"
-    href="#/table" tip="견적 화면에서 자세히 보기|월별 견적을 담당자별로 봅니다." />
+  <KpiCard label="구매 전환율" value="3.0%" cur={3.0} prev={3.0} cmpLabel="전월 대비" deltaUnit="pp" />
+  <KpiCard label="주문" value={<KpiSubValue main="48건" sub="/3건" />} sub="구매 전환 6.3%"
+    href="#/table" tip="주문 화면에서 자세히 보기|월별 주문을 상품별로 봅니다." />
 </KpiSection>`}
     >
       <div style={{ width: '100%' }}>
         <KpiSection>
-          <KpiCard label="광고비" value="1,035만원" cur={1035} prev={958} cmpLabel="전월 대비" />
+          <KpiCard label="매출" value="1,035만원" cur={1035} prev={958} cmpLabel="전월 대비" />
           <KpiCard
-            label="클릭"
+            label="방문"
             value="3,885"
             cur={3885}
             prev={4120}
             cmpLabel="전월 대비"
             detail={<KpiDetailItems items={[['PC', 1210], ['모바일', 2675]]} />}
           />
-          <KpiCard label="클릭률" value="3.0%" cur={3.0} prev={3.0} cmpLabel="전월 대비" deltaUnit="pp" />
+          <KpiCard label="구매 전환율" value="3.0%" cur={3.0} prev={3.0} cmpLabel="전월 대비" deltaUnit="pp" />
           <KpiCard
-            label="견적"
+            label="주문"
             value={<KpiSubValue main="48건" sub="/3건" />}
-            sub="판매 전환 6.3%"
+            sub="구매 전환 6.3%"
             href="#/table"
-            tip="견적 화면에서 자세히 보기|월별 견적을 담당자별로 봅니다."
+            tip="주문 화면에서 자세히 보기|월별 주문을 상품별로 봅니다."
           />
         </KpiSection>
       </div>

@@ -94,7 +94,7 @@ const EXAMPLES: { title: string; react: string; html: string }[] = [
     title: '안내 박스',
     react: 'Notice',
     html: `<div class="its-notice ok" role="status"><span>연결했습니다.</span></div>
-<div class="its-notice warn" role="alert"><span>Google Ads 연결이 끊겼습니다.</span></div>
+<div class="its-notice warn" role="alert"><span>결제 서비스 연결이 끊겼습니다.</span></div>
 <div class="its-notice error" role="alert"><span>저장하지 못했습니다.</span></div>`,
   },
   {
@@ -121,10 +121,10 @@ const EXAMPLES: { title: string; react: string; html: string }[] = [
     react: 'Th · NumTd · TotalRow',
     html: `<div class="its-card its-table-wrap">
   <table>
-    <thead><tr><th>매체</th><th class="its-num">광고비</th></tr></thead>
+    <thead><tr><th>카테고리</th><th class="its-num">매출</th></tr></thead>
     <tbody>
-      <tr><td>네이버</td><td class="its-num">1,240,000원</td></tr>
-      <tr><td>구글</td><td class="its-num">860,000원</td></tr>
+      <tr><td>의류</td><td class="its-num">1,240,000원</td></tr>
+      <tr><td>가전</td><td class="its-num">860,000원</td></tr>
       <tr class="its-total-row"><td>합계</td><td class="its-num">2,100,000원</td></tr>
     </tbody>
   </table>

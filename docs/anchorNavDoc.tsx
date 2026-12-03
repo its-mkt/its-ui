@@ -4,7 +4,7 @@ import { Demo, PropsTable, Usage } from './lib';
 
 const SAMPLE = [
   { id: 'anchor-demo-summary', label: '요약' },
-  { id: 'anchor-demo-media', label: '매체별 광고비', level: 2 as const },
+  { id: 'anchor-demo-media', label: '카테고리별 매출', level: 2 as const },
   { id: 'anchor-demo-trend', label: '월별 추이', level: 2 as const },
   { id: 'anchor-demo-note', label: '참고' },
 ];
@@ -37,7 +37,7 @@ export const AnchorNavDoc: React.FC = () => (
 <AnchorNav
   items={[
     { id: 'summary', label: '요약' },
-    { id: 'media', label: '매체별 광고비', level: 2 },
+    { id: 'media', label: '카테고리별 매출', level: 2 },
     { id: 'trend', label: '월별 추이', level: 2 },
     { id: 'note', label: '참고' },
   ]}

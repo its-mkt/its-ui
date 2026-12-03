@@ -3,13 +3,13 @@ import { BarChart3, Database, DollarSign, FileText, LayoutGrid } from 'lucide-re
 import { AppBrand, AppHeader, AppShell, AppSidebar, Avatar, Button, HeaderNav, NavItem, NavSection, Muted } from '../src';
 import { Demo, PropsTable, Usage } from './lib';
 
-/** 대시보드형 예시 — 광고 인사이트처럼 사이드바가 위~아래, 헤더는 본문 위 */
+/** 대시보드형 예시 — 메뉴가 많은 관리 화면처럼 사이드바가 위~아래, 헤더는 본문 위 */
 const DashboardSample: React.FC = () => {
   const [view, setView] = useState('overview');
   const items = [
     { id: 'overview', label: '종합 요약', icon: LayoutGrid },
-    { id: 'ads', label: '매체 광고비', icon: DollarSign },
-    { id: 'quotes', label: '견적 상세', icon: FileText },
+    { id: 'ads', label: '매출 현황', icon: DollarSign },
+    { id: 'quotes', label: '주문 내역', icon: FileText },
   ];
   const title = items.find((i) => i.id === view)?.label ?? '설정';
   return (
@@ -18,7 +18,7 @@ const DashboardSample: React.FC = () => {
         mainId=""
         header={
           <AppHeader
-            titlePrefix="광고 대시보드"
+            titlePrefix="스토어 관리"
             title={title}
             actions={
               <>
@@ -29,7 +29,7 @@ const DashboardSample: React.FC = () => {
           />
         }
         sidebar={
-          <AppSidebar brand={<AppBrand size="sm" icon={BarChart3} name="ad-insight" />} footer={<span>마케팅팀 · v26.12.01</span>}>
+          <AppSidebar brand={<AppBrand size="sm" icon={BarChart3} name="my-store" />} footer={<span>운영팀 · v1.0.0</span>}>
             <NavSection title="대시보드">
               {items.map((it) => (
                 <NavItem key={it.id} icon={it.icon} label={it.label} active={view === it.id} onClick={() => setView(it.id)} />
@@ -84,7 +84,7 @@ export const AppShellDoc: React.FC = () => (
     <Usage
       when={[
         '서비스 화면의 바깥 틀(헤더 · 사이드바 · 본문)을 서비스마다 같은 모양으로 맞출 때',
-        'sidebar-first: 메뉴가 많은 대시보드 (광고 인사이트) · header-first: 문서·안내 사이트 (이 문서 사이트)',
+        'sidebar-first: 메뉴가 많은 대시보드 (관리자 화면) · header-first: 문서·안내 사이트 (이 문서 사이트)',
       ]}
       not={[
         '헤더·사이드바는 따로 만든 AppHeader · AppSidebar 를 header · sidebar 에 넣습니다 — 셸은 자리 배치와 휴대폰 서랍만 맡습니다',
@@ -96,8 +96,8 @@ export const AppShellDoc: React.FC = () => (
       plain
       code={`
 <AppShell
-  header={<AppHeader titlePrefix="광고 대시보드" title="종합 요약" actions={<SearchButton />} />}
-  sidebar={<AppSidebar brand={…} footer="마케팅팀 · v26.12.01">{/* NavSection · NavItem */}</AppSidebar>}
+  header={<AppHeader titlePrefix="스토어 관리" title="종합 요약" actions={<SearchButton />} />}
+  sidebar={<AppSidebar brand={…} footer="운영팀 · v1.0.0">{/* NavSection · NavItem */}</AppSidebar>}
 >
   {화면}
 </AppShell>`}
@@ -159,14 +159,14 @@ export const AppHeaderDoc: React.FC = () => {
         plain
         code={`
 <AppHeader
-  titlePrefix="광고 대시보드"
+  titlePrefix="스토어 관리"
   title="종합 요약"
   actions={<><Button iconOnly icon="search" aria-label="검색" /><Avatar name="kwon" /></>}
 />`}
       >
         <div className="doc-shell-demo">
           <AppHeader
-            titlePrefix="광고 대시보드"
+            titlePrefix="스토어 관리"
             title="종합 요약"
             actions={
               <>
@@ -231,11 +231,11 @@ export const AppSidebarDoc: React.FC = () => {
         title="묶음 · 건수 · 아래 정보"
         plain
         code={`
-<AppSidebar brand={<AppBrand size="sm" icon={BarChart3} name="ad-insight" />} footer="마케팅팀 · v26.12.01">
+<AppSidebar brand={<AppBrand size="sm" icon={BarChart3} name="my-store" />} footer="운영팀 · v1.0.0">
   <NavSection title="대시보드">
     <NavItem icon={LayoutGrid} label="종합 요약" active onClick={…} />
-    <NavItem icon={DollarSign} label="매체 광고비" onClick={…} />
-    <NavItem icon="file" label="견적 상세" onClick={…} />   {/* 세트에 있는 아이콘은 이름 글자로, 메뉴 아이콘은 lucide 에서 */}
+    <NavItem icon={DollarSign} label="매출 현황" onClick={…} />
+    <NavItem icon="file" label="주문 내역" onClick={…} />   {/* 세트에 있는 아이콘은 이름 글자로, 메뉴 아이콘은 lucide 에서 */}
   </NavSection>
   <NavSection title="설정 · 연동">
     <NavItem icon="users" label="계정 관리" count={3} onClick={…} />
@@ -244,11 +244,11 @@ export const AppSidebarDoc: React.FC = () => {
 </AppSidebar>`}
       >
         <div className="doc-shell-demo doc-sidebar-demo">
-          <AppSidebar brand={<AppBrand size="sm" icon={BarChart3} name="ad-insight" />} footer={<span>마케팅팀 · v26.12.01</span>}>
+          <AppSidebar brand={<AppBrand size="sm" icon={BarChart3} name="my-store" />} footer={<span>운영팀 · v1.0.0</span>}>
             <NavSection title="대시보드">
               <NavItem icon={LayoutGrid} label="종합 요약" active={view === 'overview'} onClick={() => setView('overview')} />
-              <NavItem icon={DollarSign} label="매체 광고비" active={view === 'ads'} onClick={() => setView('ads')} />
-              <NavItem icon="file" label="견적 상세" active={view === 'quotes'} onClick={() => setView('quotes')} />
+              <NavItem icon={DollarSign} label="매출 현황" active={view === 'ads'} onClick={() => setView('ads')} />
+              <NavItem icon="file" label="주문 내역" active={view === 'quotes'} onClick={() => setView('quotes')} />
             </NavSection>
             <NavSection title="설정 · 연동">
               <NavItem icon={Database} label="데이터 연결" active={view === 'data'} onClick={() => setView('data')} />
@@ -264,7 +264,7 @@ export const AppSidebarDoc: React.FC = () => {
         code={`
 import { Link } from 'react-router-dom';
 
-<NavItem as={Link} to="/ads" icon={DollarSign} label="매체 광고비" active={pathname === '/ads'} />`}
+<NavItem as={Link} to="/sales" icon={DollarSign} label="매출 현황" active={pathname === '/ads'} />`}
       >
         <Muted>as 로 넘긴 요소에 나머지 속성(to 등)을 그대로 넘깁니다. 누르면 휴대폰 서랍이 자동으로 닫힙니다 (closeOnSelect).</Muted>
       </Demo>

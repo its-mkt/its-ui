@@ -375,12 +375,12 @@ const PopoverDoc: React.FC = () => {
       <Demo title="필터 패널"
         code={`
 <Popover trigger={<Button icon="filter">필터</Button>} title="표시 조건" showClose>
-  <Checkbox label="광고 유입만" checked={only} onCheckedChange={(v) => setOnly(v === true)} />
+  <Checkbox label="신규 회원만" checked={only} onCheckedChange={(v) => setOnly(v === true)} />
 </Popover>`}
       >
         <Popover trigger={<Button icon="filter">필터</Button>} title="표시 조건" showClose>
           <div style={{ display: 'grid', gap: '0.5rem' }}>
-            <Checkbox label="광고 유입만" checked={only} onCheckedChange={(v) => setOnly(v === true)} />
+            <Checkbox label="신규 회원만" checked={only} onCheckedChange={(v) => setOnly(v === true)} />
             <Checkbox label="휴대폰만" />
           </div>
         </Popover>
@@ -461,13 +461,13 @@ const NoticeDoc: React.FC = () => (
       plain
       code={`
 <Notice tone="ok">연결했습니다. 내일부터 데이터가 쌓입니다.</Notice>
-<Notice tone="warn">Google Ads 연결이 끊겼습니다. 다시 로그인해 주세요.</Notice>
+<Notice tone="warn">결제 서비스 연결이 끊겼습니다. 다시 로그인해 주세요.</Notice>
 <Notice tone="error">저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.</Notice>
 <Notice tone="info" role="note">매일 오전 6시에 전날 데이터를 받습니다.</Notice>`}
     >
       <div style={{ width: '100%' }}>
         <Notice tone="ok">연결했습니다. 내일부터 데이터가 쌓입니다.</Notice>
-        <Notice tone="warn">Google Ads 연결이 끊겼습니다. 다시 로그인해 주세요.</Notice>
+        <Notice tone="warn">결제 서비스 연결이 끊겼습니다. 다시 로그인해 주세요.</Notice>
         <Notice tone="error">저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.</Notice>
         <Notice tone="info" role="note">
           매일 오전 6시에 전날 데이터를 받습니다.
@@ -554,9 +554,9 @@ const TooltipDoc: React.FC = () => (
   <span className="ellipsis">{longName}</span>
 </Tooltip>`}
     >
-      <Tooltip content="아주 긴 캠페인 이름 — 2026 겨울 시즌 브랜드 검색 확장 캠페인">
+      <Tooltip content="아주 긴 상품 이름. 2026 겨울 시즌 경량 구스다운 롱패딩 (블랙, 남녀공용)">
         <span style={{ display: 'block', maxWidth: '12rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-          아주 긴 캠페인 이름 — 2026 겨울 시즌 브랜드 검색 확장 캠페인
+          아주 긴 상품 이름. 2026 겨울 시즌 경량 구스다운 롱패딩 (블랙, 남녀공용)
         </span>
       </Tooltip>
     </Demo>
@@ -564,10 +564,10 @@ const TooltipDoc: React.FC = () => (
       title="커서 옆 값 툴팁"
       code={`
 // 앱에 한 번: <TipHost />
-<span data-tip="광고비|1,240,000원">막대에 마우스</span>
-<Th tip="CTR|클릭 ÷ 노출 × 100">CTR</Th>`}
+<span data-tip="매출|1,240,000원">막대에 마우스</span>
+<Th tip="구매 전환율|주문 ÷ 방문 × 100">전환율</Th>`}
     >
-      <span data-tip="광고비|1,240,000원" style={{ padding: '0.5rem 1rem', background: 'var(--its-accbg)', color: 'var(--its-accink)' }}>
+      <span data-tip="매출|1,240,000원" style={{ padding: '0.5rem 1rem', background: 'var(--its-accbg)', color: 'var(--its-accink)' }}>
         여기에 마우스를 올려 보세요
       </span>
     </Demo>
@@ -592,7 +592,7 @@ const EmptyDoc: React.FC = () => (
       plain
       code={`
 <EmptyState
-  message="조건에 맞는 견적이 없습니다."
+  message="조건에 맞는 주문이 없습니다."
   description="기간이나 필터를 바꿔 보세요."
   action={<Button size="sm" onClick={reset}>필터 초기화</Button>}
 />
@@ -601,7 +601,7 @@ const EmptyDoc: React.FC = () => (
     >
       <Card name="empty-demo">
         <EmptyState
-          message="조건에 맞는 견적이 없습니다."
+          message="조건에 맞는 주문이 없습니다."
           description="기간이나 필터를 바꿔 보세요."
           action={<Button size="sm" onClick={() => showToast('필터를 초기화했습니다.')}>필터 초기화</Button>}
         />
@@ -726,13 +726,13 @@ const CheckboxDoc: React.FC = () => {
         code={`
 <Checkbox label="전체 선택" checked={a} onCheckedChange={setA} />
 <Checkbox label="일부 선택 상태" checked="indeterminate" />
-<Checkbox label="광고 유입만" description="자연 검색 유입은 빼고 봅니다." />
+<Checkbox label="신규 회원만" description="기존 회원은 빼고 봅니다." />
 <Checkbox label="사용할 수 없음" disabled />`}
       >
         <div style={{ display: 'grid', gap: '0.625rem' }}>
           <Checkbox label="전체 선택" checked={a} onCheckedChange={setA} />
           <Checkbox label="일부 선택 상태" checked="indeterminate" />
-          <Checkbox label="광고 유입만" description="자연 검색 유입은 빼고 봅니다." />
+          <Checkbox label="신규 회원만" description="기존 회원은 빼고 봅니다." />
           <Checkbox label="사용할 수 없음" disabled />
         </div>
       </Demo>
@@ -801,11 +801,11 @@ const SwitchDoc: React.FC = () => {
       <Usage when={['누르는 즉시 적용되는 켜기/끄기']} not={['저장 버튼을 눌러야 적용 → Checkbox']} />
       <Demo title="켜고 끄기·라벨 위치"
         code={`
-<Switch label="새 견적 알림" checked={on} onCheckedChange={setOn} />
+<Switch label="새 주문 알림" checked={on} onCheckedChange={setOn} />
 <Switch label="이름 먼저" labelFirst defaultChecked />`}
       >
         <div style={{ display: 'grid', gap: '0.75rem' }}>
-          <Switch label="새 견적 알림" checked={notice} onCheckedChange={setNotice} />
+          <Switch label="새 주문 알림" checked={notice} onCheckedChange={setNotice} />
           <Switch label="이름 먼저" labelFirst defaultChecked />
           <Switch label="사용할 수 없음" disabled />
         </div>
@@ -832,27 +832,27 @@ const DropdownDoc: React.FC = () => {
       <Demo title="목록에서 고르기"
         code={`
 <Dropdown
-  aria-label="매체"
+  aria-label="카테고리"
   value={v}
   onChange={setV}
   options={[
-    { value: 'all', label: '전체 매체' },
-    { value: 'g', label: 'Google', hint: '12' },
-    { value: 'n', label: '네이버', hint: '8' },
-    { value: 'm', label: 'Meta', disabled: true },
+    { value: 'all', label: '전체 카테고리' },
+    { value: 'g', label: '의류', hint: '12' },
+    { value: 'n', label: '가전', hint: '8' },
+    { value: 'm', label: '식품', disabled: true },
   ]}
 />
 {/* 표처럼 스크롤 영역 안에서는 fixedMenu */}`}
       >
         <Dropdown
-          aria-label="매체"
+          aria-label="카테고리"
           value={v}
           onChange={setV}
           options={[
-            { value: 'all', label: '전체 매체' },
-            { value: 'g', label: 'Google', hint: '12' },
-            { value: 'n', label: '네이버', hint: '8' },
-            { value: 'm', label: 'Meta', disabled: true },
+            { value: 'all', label: '전체 카테고리' },
+            { value: 'g', label: '의류', hint: '12' },
+            { value: 'n', label: '가전', hint: '8' },
+            { value: 'm', label: '식품', disabled: true },
           ]}
         />
       </Demo>
@@ -979,22 +979,22 @@ const TabsDoc: React.FC = () => {
       <Demo title="탭 + 내용 패널"
         code={`
 <Tabs
-  aria-label="견적 상태"
+  aria-label="주문 상태"
   items={[
-    { value: 'all', label: '전체', count: 128, content: <p>전체 견적 128건</p> },
-    { value: 'new', label: '신규', count: 12, content: <p>새로 들어온 견적 12건</p> },
-    { value: 'done', label: '완료', count: 0, content: <p>완료된 견적이 없습니다.</p>, disabled: true },
+    { value: 'all', label: '전체', count: 128, content: <p>전체 주문 128건</p> },
+    { value: 'new', label: '신규', count: 12, content: <p>새로 들어온 주문 12건</p> },
+    { value: 'done', label: '완료', count: 0, content: <p>완료된 주문이 없습니다.</p>, disabled: true },
   ]}
 />
 {/* 탭을 누르거나 ←→ 로 옮긴다. 밖에서 다룰 때: value · onValueChange */}`}
       >
         <div style={{ width: '100%' }}>
           <Tabs
-            aria-label="견적 상태"
+            aria-label="주문 상태"
             items={[
-              { value: 'all', label: '전체', count: 128, content: <Text tone="sub">전체 견적 128건</Text> },
-              { value: 'new', label: '신규', count: 12, content: <Text tone="sub">새로 들어온 견적 12건</Text> },
-              { value: 'done', label: '완료', count: 0, content: <Text tone="sub">완료된 견적이 없습니다.</Text>, disabled: true },
+              { value: 'all', label: '전체', count: 128, content: <Text tone="sub">전체 주문 128건</Text> },
+              { value: 'new', label: '신규', count: 12, content: <Text tone="sub">새로 들어온 주문 12건</Text> },
+              { value: 'done', label: '완료', count: 0, content: <Text tone="sub">완료된 주문이 없습니다.</Text>, disabled: true },
             ]}
           />
         </div>
@@ -1039,20 +1039,20 @@ const SliderDoc: React.FC = () => {
       <Demo title="값 하나·범위"
         code={`
 <Slider label="예산 비중" showValue format={(v) => \`\${v}%\`} value={ratio} onValueChange={setRatio} />
-<Slider label="클릭률 범위" showValue format={(v) => \`\${v}%\`} defaultValue={[2, 8]} min={0} max={10} step={0.5}
-  thumbLabels={['최소 클릭률', '최대 클릭률']} />`}
+<Slider label="할인율 범위" showValue format={(v) => \`\${v}%\`} defaultValue={[2, 8]} min={0} max={10} step={0.5}
+  thumbLabels={['최소 할인율', '최대 할인율']} />`}
       >
         <div style={{ display: 'grid', gap: '1.25rem', width: '100%', maxWidth: '22rem' }}>
           <Slider label="예산 비중" showValue format={(v) => `${v}%`} value={ratio} onValueChange={setRatio} />
           <Slider
-            label="클릭률 범위"
+            label="할인율 범위"
             showValue
             format={(v) => `${v}%`}
             defaultValue={[2, 8]}
             min={0}
             max={10}
             step={0.5}
-            thumbLabels={['최소 클릭률', '최대 클릭률']}
+            thumbLabels={['최소 할인율', '최대 할인율']}
           />
           <Slider label="사용할 수 없음" defaultValue={[30]} disabled />
         </div>
@@ -1080,7 +1080,7 @@ const CollapsibleDoc: React.FC = () => (
     <Demo title="자세히 보기·버튼 바꾸기"
       code={`
 <Collapsible label="자세히 보기" openLabel="접기">
-  <p>집계 기준: 광고 계정 시간대 기준 하루 단위.</p>
+  <p>집계 기준: 한국 시간 기준 하루 단위.</p>
 </Collapsible>
 
 <Collapsible trigger={<Button size="xs" icon="filter">고급 필터</Button>}>
@@ -1089,11 +1089,11 @@ const CollapsibleDoc: React.FC = () => (
     >
       <div style={{ display: 'grid', gap: '1rem', width: '100%' }}>
         <Collapsible label="자세히 보기" openLabel="접기">
-          <Text tone="sub">집계 기준: 광고 계정 시간대 기준 하루 단위. 전날 데이터는 매일 오전 6시에 들어옵니다.</Text>
+          <Text tone="sub">집계 기준: 한국 시간 기준 하루 단위. 전날 데이터는 매일 오전 6시에 들어옵니다.</Text>
         </Collapsible>
         <Collapsible trigger={<Button size="xs" icon="filter">고급 필터</Button>}>
           <div style={{ display: 'grid', gap: '0.5rem' }}>
-            <Checkbox label="중지된 캠페인 포함" />
+            <Checkbox label="판매 중지 상품 포함" />
             <Checkbox label="비용 0원 제외" defaultChecked />
           </div>
         </Collapsible>
@@ -1306,14 +1306,14 @@ const ChipDoc: React.FC = () => (
     <Usage when={['연결·매핑 흐름도에서 항목 이름을 나란히 보여 줄 때']} />
     <Demo title="기본·강조·흐림"
       code={`
-<Chip>네이버 · 노트북</Chip>
+<Chip>의류 · 아우터</Chip>
 <Chip tone="accent">표준 · 노트북</Chip>
-<Chip muted>구글 · 미분류</Chip>`}
+<Chip muted>기타 · 미분류</Chip>`}
     >
-      <Chip>네이버 · 노트북</Chip>
+      <Chip>의류 · 아우터</Chip>
       <Chip tone="accent">표준 · 노트북</Chip>
       <Chip muted>
-        구글 · 미분류
+        기타 · 미분류
       </Chip>
     </Demo>
     <PropsTable
@@ -1412,7 +1412,7 @@ const TextDoc: React.FC = () => (
 <Text as="p" truncate={2}>두 줄까지만 보입니다 …</Text>`}
     >
       <div style={{ display: 'grid', gap: '0.75rem', width: '100%', maxWidth: '16rem' }}>
-        <Text truncate>[브랜드] 2026 겨울 시즌 신상품 기획전 — 검색 광고 캠페인 A그룹</Text>
+        <Text truncate>[브랜드] 2026 겨울 시즌 신상품 기획전 — 아우터 · 니트 · 액세서리 모음</Text>
         <Text as="p" truncate={2} tone="sub" size="xs">
           두 줄까지만 보이고 나머지는 … 로 자릅니다. 카드 안 설명처럼 길이가 들쭉날쭉한 글을 같은 높이로 맞출 때 씁니다. 이 문장은 일부러 길게
           썼습니다.
@@ -1453,19 +1453,19 @@ const HeadingDoc: React.FC = () => (
     />
     <Demo title="단계별 제목"
       code={`
-<Heading level={1}>광고 성과</Heading>
+<Heading level={1}>판매 현황</Heading>
 <Heading
   level={2}
   description="최근 7일 · 매일 오전 9시 갱신"
   actions={<Button size="sm" icon="download">내려받기</Button>}
 >
-  매체별 요약
+  카테고리별 요약
 </Heading>
-<Heading level={3}>키워드</Heading>
+<Heading level={3}>상품</Heading>
 <Heading level={4}>세부 설정</Heading>`}
     >
       <div style={{ display: 'grid', gap: '1rem', width: '100%' }}>
-        <Heading level={1}>광고 성과</Heading>
+        <Heading level={1}>판매 현황</Heading>
         <Heading
           level={2}
           description="최근 7일 · 매일 오전 9시 갱신"
@@ -1475,9 +1475,9 @@ const HeadingDoc: React.FC = () => (
             </Button>
           }
         >
-          매체별 요약
+          카테고리별 요약
         </Heading>
-        <Heading level={3}>키워드</Heading>
+        <Heading level={3}>상품</Heading>
         <Heading level={4}>세부 설정</Heading>
       </div>
     </Demo>
@@ -1767,9 +1767,9 @@ const [range, setRange] = useState<DayRange | null>(null);
 /* ───────── 표 ───────── */
 type Row = { name: string; imp: number; clk: number; cost: number | null };
 const ROWS: Row[] = [
-  { name: '브랜드 검색', imp: 182400, clk: 6210, cost: 1240000 },
-  { name: '노트북 일반', imp: 96300, clk: 2110, cost: 830000 },
-  { name: '리마케팅', imp: 54100, clk: 980, cost: null },
+  { name: '무선 키보드', imp: 18240, clk: 621, cost: 30429000 },
+  { name: '블루투스 스피커', imp: 9630, clk: 211, cost: 18779000 },
+  { name: '데스크 램프', imp: 5410, clk: 98, cost: null },
 ];
 
 const TableDoc: React.FC = () => {
@@ -1789,15 +1789,15 @@ const TableDoc: React.FC = () => {
         code={`
 const { sortKey, sortOrder, toggleSort } = useSort<'imp' | 'clk' | 'cost'>('imp');
 
-<Card name="kw" title="키워드" tableWrap>
+<Card name="kw" title="상품" tableWrap>
   <table className="its-table-hover">
     <thead>
       <tr>
-        <Th>키워드</Th>
-        <SortableTh className="its-num" sortKey="imp" activeKey={sortKey} order={sortOrder} onSort={toggleSort}>노출</SortableTh>
+        <Th>상품</Th>
+        <SortableTh className="its-num" sortKey="imp" activeKey={sortKey} order={sortOrder} onSort={toggleSort}>방문</SortableTh>
         <SortableTh className="its-num" sortKey="clk" activeKey={sortKey} order={sortOrder} onSort={toggleSort}
-          tip="클릭|광고를 눌러 사이트에 들어온 수">클릭</SortableTh>
-        <SortableTh className="its-num" sortKey="cost" activeKey={sortKey} order={sortOrder} onSort={toggleSort}>광고비</SortableTh>
+          tip="주문|결제까지 마친 수">주문</SortableTh>
+        <SortableTh className="its-num" sortKey="cost" activeKey={sortKey} order={sortOrder} onSort={toggleSort}>매출</SortableTh>
       </tr>
     </thead>
     <tbody>
@@ -1818,7 +1818,7 @@ const { sortKey, sortOrder, toggleSort } = useSort<'imp' | 'clk' | 'cost'>('imp'
       >
         <Card
           name="kw"
-          title="키워드"
+          title="상품"
           tableWrap
           tools={
             <Button size="xs" onClick={() => setEmpty((x) => !x)}>
@@ -1829,9 +1829,9 @@ const { sortKey, sortOrder, toggleSort } = useSort<'imp' | 'clk' | 'cost'>('imp'
           <table className="its-table-hover" style={{ minWidth: '32rem' }}>
             <thead>
               <tr>
-                <Th>키워드</Th>
+                <Th>상품</Th>
                 <SortableTh className="its-num" sortKey="imp" activeKey={sortKey} order={sortOrder} onSort={toggleSort}>
-                  노출
+                  방문
                 </SortableTh>
                 <SortableTh
                   className="its-num"
@@ -1839,18 +1839,18 @@ const { sortKey, sortOrder, toggleSort } = useSort<'imp' | 'clk' | 'cost'>('imp'
                   activeKey={sortKey}
                   order={sortOrder}
                   onSort={toggleSort}
-                  tip="클릭|광고를 눌러 사이트에 들어온 수"
+                  tip="주문|결제까지 마친 수"
                 >
-                  클릭
+                  주문
                 </SortableTh>
                 <SortableTh className="its-num" sortKey="cost" activeKey={sortKey} order={sortOrder} onSort={toggleSort}>
-                  광고비
+                  매출
                 </SortableTh>
               </tr>
             </thead>
             <tbody>
               {empty ? (
-                <EmptyRow colSpan={4} message="기간 안에 수집된 키워드가 없습니다." />
+                <EmptyRow colSpan={4} message="기간 안에 팔린 상품이 없습니다." />
               ) : (
                 <>
                   {sorted.map((r) => (
